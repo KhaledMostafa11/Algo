@@ -1,0 +1,28 @@
+NC-spectrum graph:
+ x0 [ 0]     0.000 Da
+ x1 [ 1]    71.037 Da
+ x2 [ 2]   132.027 Da
+ y2 [ 3]   174.046 Da
+ y1 [ 4]   235.036 Da
+ y0 [ 5]   289.073 Da
+x0 -> x1: A
+x0 -> y2: CA, SS, AC
+x0 -> y0: FAA, AFA, CVS, VCS, CSV, SCV, WC, VSC, SVC, AAF, CW
+x1 -> y2: C
+x1 -> y0: MS, DC, CD, SM
+x2 -> y1: C
+y2 -> y0: D
+
+M table:
+         0   1   2
+   0     1   0   0
+   1     1   0   1
+   2     0   0   0
+
+Backtracking:
+Path 1:
+  x0 -> x1 (A)
+  x1 -> y2 (C)
+  y2 -> y0 (D)
+
+Sequences: ACD

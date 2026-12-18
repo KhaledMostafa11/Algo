@@ -1,0 +1,49 @@
+Imports: PASS (10 modules)
+Unit checks: PASS
+Brute-force comparison passed: 200 random DAGs (seed=252).
+clean.json   clean  PASS table=[[1, 0, 0], [1, 0, 1], [0, 0, 0]] candidates=ACD correct=True
+Backtracking and DP steps:
+M(0, 0) = 1: empty left and right paths
+M(1,0)=1 because M(0,0)=1 and x0 -> x1 is an edge
+M(1,2)=1 from M(1,0) and y2->y0
+Graph edge x0 -> x1: A
+Graph edge x0 -> y2: CA, SS, AC
+Graph edge x0 -> y0: FAA, AFA, CVS, VCS, CSV, SCV, WC, VSC, SVC, AAF, CW
+Graph edge x1 -> y2: C
+Graph edge x1 -> y0: MS, DC, CD, SM
+Graph edge x2 -> y1: C
+Graph edge y2 -> y0: D
+clean.json   scored PASS table=[[1.0, 0.0, 2.0], [2.0, 0.0, 3.0], [0.0, 0.0, 0.0]] candidates=ACD correct=True
+Backtracking and DP steps:
+Q(0,0)=1 (reachable marker)
+Q(1,0) improved to 2.000 via x0 -> x1
+Q(0,2) improved to 2.000 via y2 -> y0
+Q(1,2) improved to 3.000 via y2 -> y0
+missing.json clean  PASS table=[[1, 0], [1, 0]] candidates=ACD,ADC,AMS,ASM correct=True
+Backtracking and DP steps:
+M(0, 0) = 1: empty left and right paths
+M(1,0)=1 because M(0,0)=1 and x0 -> x1 is an edge
+Graph edge x0 -> x1: A
+Graph edge x0 -> y0: FAA, AFA, CVS, VCS, CSV, SCV, WC, VSC, SVC, AAF, CW
+Graph edge x1 -> y0: MS, DC, CD, SM
+missing.json scored PASS table=[[1.0, 0.0], [2.0, 0.0]] candidates=AMS,ADC,ACD,ASM correct=True
+Backtracking and DP steps:
+Q(0,0)=1 (reachable marker)
+Q(1,0) improved to 2.000 via x0 -> x1
+noisy.json   clean  PASS (expected no recovery on noisy input) table=[[1, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]] candidates=- correct=False
+Backtracking and DP steps:
+M(0, 0) = 1: empty left and right paths
+Graph edge x0 -> x3: A
+Graph edge x0 -> y4: CA, SS, AC
+Graph edge x0 -> y0: FAA, AFA, CVS, VCS, CSV, SCV, WC, VSC, SVC, AAF, CW
+Graph edge x3 -> y4: C
+Graph edge x3 -> y0: MS, DC, CD, SM
+Graph edge x4 -> y3: C
+Graph edge y4 -> y0: D
+noisy.json   scored PASS table=[[1.0, 0.0, 0.0, 0.0, 2.0], [0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0], [2.0, 0.0, 0.0, 0.0, 3.0], [0.0, 0.0, 0.0, 0.0, 0.0]] candidates=ACD correct=True
+Backtracking and DP steps:
+Q(0,0)=1 (reachable marker)
+Q(3,0) improved to 2.000 via x0 -> x3
+Q(0,4) improved to 2.000 via y4 -> y0
+Q(3,4) improved to 3.000 via y4 -> y0
+Integration cases: PASS
