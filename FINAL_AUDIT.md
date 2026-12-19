@@ -1,8 +1,24 @@
 # Final audit and official compliance
 
+## Current integration (2026-12-20)
+
+The current source is `final-gui-integration`, based on merged team commit
+`1894e4e` from updated `main`. The older `review-and-bonus` branch was not merged
+again. `backup/final-gui-integration-start-1894e4e` preserves the starting point.
+Local integration commits are authorized; pushing and merging into main await
+the user's final review. Historical handoff receipts describe their own snapshots.
+
+The teammate's separate experimental real-pilot model and bounded Top-K prototype
+remain intact. The redesigned GUI calls the existing clean/scored solvers and both
+model predictors. It adds editable intensities, simulator orientation/error/seed,
+an AI results tab, real log-based table replay, recorded predecessor witnesses,
+Pause/Reset, asynchronous batch checks and explicit ambiguity/domain warnings.
+See `INTEGRATION_REPORT.md` for exact verification and preserved scientific results.
+
+
 ## Scope and Git boundary
 
-Official source: `SBES 252 - Project 2.pdf`, two pages, copied byte-for-byte from the supplied PDF. DP remains the primary algorithm. Existing team modules, APIs, legacy examples and tests are the foundation. No merge or push was performed; main remains at original commit aa6053ce9412577e1fe357e9c53793dcf032d472. Work is on review-and-bonus. See `git log --oneline` for local implementation/deliverable commits.
+Official source: `SBES 252 - Project 2.pdf`, two pages, copied byte-for-byte from the supplied PDF. DP remains the primary algorithm. Existing team modules, APIs, legacy examples and tests are the foundation. The team previously merged main at 1894e4e. This integration stays on final-gui-integration and performs no push or merge into main. See `git log --oneline` for local implementation/deliverable commits.
 
 The statement calls GUI visualization mandatory. ML, real data, Top-K, modified-residue detection and the optimized clean algorithm are not mandatory statement requirements. The user separately requested the implemented lightweight confidence bonus and a real-data attempt.
 
@@ -27,11 +43,11 @@ PASS is scoped to the evidence below. Human uniqueness, authorship, live deliver
 | 1c complete functional program | PARTIAL | Mass/simulator/pairing bugs | Fix exact matching and model conventions | PASS within documented scope | peptide_dp/masses.py:46-50; peptide_dp/simulator.py:9-35 | Full tests and clean ZIP CLI |
 | 1c clean documented consistent code | PARTIAL | Dense original code and missing setup | Preserve modules; add docstrings, guides, requirements | PASS | SOURCE_MAP.md; requirements.txt; README.md | Diff/source review |
 | 1c DP computation | PASS | Preserve useful implementation | Retain M/Q core | PASS | dp_core.py; dp_scored.py | Randomized exhaustive checks |
-| 1c backtracking visualization or printed steps | PASS | Improve validity and termination | Validate paths and terminate playback | PASS | peptide_dp/gui.py:15-153; example_output.txt | Live Tk callbacks and CLI |
+| 1c backtracking visualization or printed steps | PASS | Improve validity and termination | Validate paths and terminate playback | PASS | peptide_dp/gui.py (current callbacks in SOURCE_MAP.md); example_output.txt | Live Tk callbacks and CLI |
 | 1c multiple test cases | PASS | Only one peptide in original fixtures | Add clean/noisy/missing/ambiguous/real examples | PASS | data/demo_*.json; results/demo_expected.json | Demo manifest and test suite |
 | 1c GUI visualization (mandatory) | UNVERIFIED | Tcl failed inside sandbox; playback loop | Run outside sandbox; fix layout/playback; thread solver | PASS for tested desktop actions | gui.py; gui_smoke.py; results/gui_verification.json | Actual Tk solve, confidence, Next/Previous, Play; screenshot inspected |
 | 1d at least three correctness cases | PASS | Broaden beyond ACD | Preserve three fixtures and add regressions | PASS | tests/test_project.py; tests/test_regressions.py | Full check runner |
-| 1d edge cases and errors | PARTIAL | Missing duplicate/mass/negative-score coverage | Add regression counterexamples and validation | PASS within documented input scope | tests/test_regressions.py | 21 tests plus subcases |
+| 1d edge cases and errors | PARTIAL | Missing duplicate/mass/negative-score coverage | Add regression counterexamples and validation | PASS within documented input scope | tests/test_regressions.py | 28 tests plus subcases |
 | 1d parameter comparisons | PASS counts; PARTIAL interpretation | Simulator defects and list-membership called accuracy | Rerun 1700 corrected trials with explicit metrics | PASS | results/individual_trials.csv; parameter_sweeps.csv | 17 settings x100 peptides |
 | 1e report 5-7 pages and nine required topics | PARTIAL content; PASS length | Recurrences absent; stale results/diagram | Seven-page measured report with actual equations | PASS | deliverables/peptide_sequencing_report.pdf | Page count, text and all-page render review |
 | 1f 10-15 minute presentation | PARTIAL preparation | Portrait pages; generic notes | 14 landscape slides and substantive timed notes | PASS prepared; live duration UNVERIFIED | presentation.pptx/PDF; PRESENTATION_GUIDE.md | All-slide render and rehearsal timing estimate |
@@ -46,7 +62,7 @@ PASS is scoped to the evidence below. Human uniqueness, authorship, live deliver
 
 Fixed inconsistent suffix observations; exact label generation/tolerance; paired ordering at ties; finite signed scores; graph metadata preservation; streaming backtracking and explicit limits; truthful candidate metrics; GUI responsiveness, table layout and animation termination. PROJECT_GUIDE section 7 explains original failure, fix and regression evidence.
 
-- 21 regression tests pass, preserving original assertions.
+- 28 automated tests (23 backend + five GUI adapter tests) pass, preserving original assertions.
 - A storage-interrupted regeneration is guarded by compressed atomic dataset output and row/group/split manifest checks; incomplete data is rejected before fitting. The full dataset and evaluation were regenerated successfully.
 - Existing independent clean check: 200 random DAGs, seed 252.
 - Added independent scored check: 1000 DAGs with signed finite scores, seed 101.

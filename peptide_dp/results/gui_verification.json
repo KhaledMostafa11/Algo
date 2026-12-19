@@ -1,9 +1,44 @@
 {
+  "backend_parity_cases": [
+    "demo_clean.json/clean/Default",
+    "demo_clean.json/scored/Default",
+    "demo_clean.json/scored/Short edges",
+    "demo_clean.json/scored/Intensity",
+    "demo_noisy.json/clean/Default",
+    "demo_noisy.json/scored/Default",
+    "demo_noisy.json/scored/Short edges",
+    "demo_noisy.json/scored/Intensity",
+    "demo_missing.json/clean/Default",
+    "demo_missing.json/scored/Default",
+    "demo_missing.json/scored/Short edges",
+    "demo_missing.json/scored/Intensity",
+    "demo_ambiguous.json/clean/Default",
+    "demo_ambiguous.json/scored/Default",
+    "demo_ambiguous.json/scored/Short edges",
+    "demo_ambiguous.json/scored/Intensity",
+    "demo_real.json/clean/Default",
+    "demo_real.json/scored/Default",
+    "demo_real.json/scored/Short edges",
+    "demo_real.json/scored/Intensity"
+  ],
   "confidence_displayed": true,
-  "errors": [],
-  "remaining_after_callbacks": 0,
-  "screenshot": "deliverables/gui_verified.png",
+  "replay_exact_final_table": true,
+  "play_pause_reset_terminate": true,
   "real_model_displayed": true,
   "real_score_marked_in_sample": true,
-  "real_screenshot": "deliverables/gui_real_model_verified.png"
+  "real_synthetic_suppressed": true,
+  "simulator_controls": true,
+  "intensity_edits_preserved": true,
+  "invalid_input_and_list_json_rejected": true,
+  "run_all_examples": true,
+  "resizing_checked": true,
+  "errors": [],
+  "remaining_playback_timer": null,
+  "screenshots": [
+    "deliverables/gui_verified.png",
+    "deliverables/gui_ai_verified.png",
+    "deliverables/gui_table_verified.png",
+    "deliverables/gui_real_model_verified.png"
+  ],
+  "passed": true
 }

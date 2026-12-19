@@ -1,35 +1,80 @@
-# GUI guide
+# Integrated GUI guide
 
-Run the app from the repository folder:
+Run from the repository root with a Python installation including Tcl/Tk:
 
 ```powershell
 python main.py --gui
 ```
 
-The window opens with `demo_clean.json` selected, loaded, and solved so the graph and candidate list are visible right away. Spectrum and method controls are grouped in a scrollable left panel; the graph and result tabs stay visible on the right. The interface uses a pale blue background, dark headings, white work areas, and a coral Run button. The GUI shows the DP solving process; it does not train a model.
+No pip packages, network, GPU or retraining are needed for the application.
+Optional screenshot verification uses Pillow: `python -m peptide_dp.gui_smoke`.
 
-## The four steps in the window
+The supplied design is retained: a blue header, rounded white cards, coral Run
+button, scrollable sidebar, residue chips, graph and segmented result tabs.
+The opening clean PEPTIDE example is solved automatically. Method and simulation
+controls below the fold are reachable by the sidebar scrollbar or mouse wheel.
 
-- **1. Spectrum**: select a bundled example and press `Load sample`, open a single-spectrum JSON, or enter precursor mass **W** and comma-separated fragment masses. The GUI does not open MGF files or the full pilot list directly. `demo_real.json` is a real Casanovo pilot spectrum; the other examples are teaching cases.
-- **2. Method**: `clean` lists valid candidates. `scored` ranks paths using the selected path score. **Tolerance delta** is the full mass tolerance width; the default 0.1 Da allows a difference up to 0.05 Da. Keep the sample's **Mass convention** when solving a prepared example. The candidate-set estimate is not sequencing accuracy: the synthetic option is calibrated on simulated data, and the real-pilot option is experimental.
-- **Optional: make a test spectrum**: enter a peptide and choose how many peaks to omit or add as noise, then press `Simulate`.
-- **Run** solves the current spectrum. **Run all examples** checks the bundled examples against their known simulated answers.
+## Inputs and controls
 
-## Results
+- Spectrum: load a bundled example or one spectrum JSON object with `W`, `peaks`,
+  optional `intensities`, and `mass_model`. A full pilot list and raw MGF cannot
+  be opened here. Use `real_data.py` for metadata-based MGF conversion.
+- W: neutral precursor mass in physical mode, not raw precursor m/z. Keep the
+  supplied mass convention. Physical b/y fragment interpretations assume charge 1.
+- Intensities: optional numeric list aligned with the current fragment list.
+  Editing W, peaks or convention retains the supplied intensity field and validates
+  lengths. Blank intensities use the backend's unit defaults. Unchanged real scans
+  retain their identity; edits remove scan/truth identifiers and preserve domain.
+- Method: `clean` requires exactly one interpretation per observation. `scored`
+  permits omission and returns one graph path maximizing Default, Short edges or
+  Intensity score. Scores are graph preferences, not biological probabilities.
+- Delta: full tolerance width in (0,2] Da. At 0.1, the accepted error is 0.05 Da.
+- Test spectrum: peptide, missing count, noise count, prefix/suffix/alternating
+  orientation, measurement error (0-0.1 Da) and seed call the existing simulator.
+- Run: solves and infers in a worker. Run all examples also uses a worker and
+  reports I/L-normalized reference inclusion. Its report is a bundled demo check;
+  graph/table retain the last individual solve. It does not write experiment files.
 
-- **Spectrum graph**: dots are possible fragment positions and arcs are residue links. Red arcs show one selected candidate path. Alternative links are hidden initially; check `Show alternative links` to display them.
-- **Candidates**: candidate sequences first, then path score, output limit, and model estimate when available. A candidate list contains possibilities; it does not confirm which peptide is biologically correct.
-- **DP table**: `clean` shows M reachability cells; `scored` shows Q scores. `-inf` means no path reached that cell.
-- **Step-by-step**: recurrence updates and backtracking. Use `Previous step`, `Next step`, and `Play`; the current cell and graph edge are highlighted where available.
+## Results and replay
 
-## Suggested demo
+Displayed candidate shows the first returned string, without biological ranking.
+Tiles show actual candidate count, graph path score and model availability/estimate.
+Candidate output includes runtime, truncation and ambiguity warnings.
 
-1. Choose `demo_clean.json`, press `Load sample`, set `clean`, and press `Run`.
-2. Point to the graph path, M table, candidate output, and DP log.
-3. Change to `scored` and press `Run` to show Q scores and the noisy-input method.
-4. Choose `demo_real.json`, press `Load sample`, set `scored`, and press `Run`. The candidate list includes the sample reference `IAHYNKR`. The synthetic confidence option is suppressed for this real spectrum.
-5. Select `Real pilot (experimental)` to see the separately trained pilot-model score. This sample was in training, so the GUI labels the score in-sample and shows its grouped-CV Brier against the prevalence baseline. Do not present it as validated confidence.
+The graph uses the returned solver graph and path. Coordinates and x/y names are
+real. Alternative links reveal other interpretations/edges. An edge label ending
+`/+` has additional labels in the log or candidate expansion. Crowded alternative
+labels can overlap; hide alternatives during a live demo. Chips use a simplified
+residue-color grouping and provide no additional sequence evidence.
 
-## What the model messages mean
+The DP table initially shows the completed actual M or Q. Reset begins replay at
+the base case. Next/Previous reveal the actual logged updates and highlight their
+cell and edge. Intermediate Q uses the solver log's three-decimal precision;
+the final step restores the exact returned table (displayed to two decimals).
+Step-by-step also lists actual reconstructed paths and recorded predecessor
+witnesses. Play advances once per 450 ms. Pause cancels the timer; Reset and
+manual navigation also cancel it. Playback stops at the final step.
 
-The synthetic model estimates whether the correct peptide appears anywhere in the returned candidate set. It does not choose or generate the sequence. The real-pilot model was fit to 102 nonempty real feature rows, of which only 8 were positive. Its four-fold peptide-group CV Brier score is 0.082; the fold-training-prevalence baseline is 0.072, where lower is better. The real-pilot score is experimental and did not beat that baseline. The model and evaluation are kept separate from the synthetic model.
+## AI results
+
+The persistent summary announces availability; the AI results tab contains model
+name/version, domain, scope, saved evaluation and warnings. It predicts recovery
+anywhere in the bounded default candidate set. It cannot rank individual peptides.
+
+Synthetic (default) uses the saved logistic JSON/scaler and enforces physical
+masses, default scored DP, delta .1 and supported predicted lengths 5-10. Known
+Casanovo experimental inputs suppress synthetic percentages. Unmarked external
+JSON cannot be automatically authenticated as synthetic: declare real domain
+using the existing `source` metadata and do not interpret arbitrary-file estimates
+as validated real confidence. No domain detector has been established.
+
+Real pilot (experimental) uses the separate teammate model. Its 102 nonempty
+training rows contain only eight positive groups. Four-fold grouped CV Brier
+0.0824 is worse than prevalence 0.0723. Recognized training scans are explicitly
+in-sample. Scores are exploratory and do not establish real-data calibration.
+Missing/invalid models produce availability messages while DP remains usable.
+Top-K is a preserved opt-in Python experiment, not a GUI mode; these confidence
+artifacts are incompatible with its multi-path union.
+
+See DEMO_GUIDE.md for the live script, SOURCE_MAP.md for current functions,
+and peptide_dp/results/gui_verification.json for executed desktop evidence.

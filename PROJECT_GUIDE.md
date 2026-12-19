@@ -1,5 +1,21 @@
 # Project guide and discussion study roadmap
 
+## Current integration (2026-12-20)
+
+The current source is `final-gui-integration`, based on merged team commit
+`1894e4e` from updated `main`. The older `review-and-bonus` branch was not merged
+again. `backup/final-gui-integration-start-1894e4e` preserves the starting point.
+Local integration commits are authorized; pushing and merging into main await
+the user's final review. Historical handoff receipts describe their own snapshots.
+
+The teammate's separate experimental real-pilot model and bounded Top-K prototype
+remain intact. The redesigned GUI calls the existing clean/scored solvers and both
+model predictors. It adds editable intensities, simulator orientation/error/seed,
+an AI results tab, real log-based table replay, recorded predecessor witnesses,
+Pause/Reset, asynchronous batch checks and explicit ambiguity/domain warnings.
+See `INTEGRATION_REPORT.md` for exact verification and preserved scientific results.
+
+
 ## 1. Biomedical background
 
 An amino acid is a molecular building block. A peptide is an ordered chain of amino-acid residues joined by peptide bonds. Residue masses exclude terminal water. Neutral peptide mass equals the sum of residue masses plus water. A precursor is the intact peptide ion selected for fragmentation. A fragment ion is a charged product of breaking that peptide. A mass spectrum lists mass-to-charge (m/z) positions and intensities.
@@ -42,10 +58,15 @@ peptide_dp/
   dp_scored.py                  scored table and validated best graph path
   brute_force.py                independent clean enumerator/random DAGs
   real_data.py                  pinned MGF acquisition and physical conversion
-  main.py, gui.py                interfaces
+  main.py, gui.py                interfaces and real Tk callbacks
+  ui_kit.py                     supplied visual theme/cards/sprites only
+  gui_bridge.py                 validated fields, logged replay, saved evaluation
+  dp_scored_topk.py              opt-in bounded multi-path union (not GUI default)
   gui_smoke.py                   optional actual desktop verification
   tests/                        original assertions and regression comparisons
   ml/                           features, grouped data, training, JSON inference
+    train_real_pilot.py          separate exploratory grouped-CV pilot fit
+    confidence_model_real_pilot.json  preserved experimental artifact
   data/                         legacy examples, physical demos, processed pilot
   results/                      measured CSVs, charts and GUI receipt
   deliverables/                 final report, PPTX/PDF and verified GUI image
@@ -131,7 +152,7 @@ Default score is one point per supported edge plus a small minimum-intensity bon
 
 ### Backtracking and output limits
 
-M stores predecessor witnesses and streams histories. Its defaults are a 100-path limit, 100,000 predecessor-visit budget and 1,000 candidate strings. Q stores one best parent and expands at most 100 strings on its chosen path. Explicit flags report possible truncation. No Top-K graph-path claim is made. Budgets constrain enumeration, not construction of the DP table.
+M stores predecessor witnesses and streams histories. Its defaults are a 100-path limit, 100,000 predecessor-visit budget and 1,000 candidate strings. Q stores one best parent and expands at most 100 strings on its chosen path. Explicit flags report possible truncation. Default scored solving remains one-path; `dp_scored_topk.py` provides a separate experimental bounded union. Budgets constrain enumeration, not construction of the DP table.
 
 ### Correctness and complexity
 

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "presentation-finalization.v1",
-  "finalSha256": "2ee12a8952e4371bb96bc38ce996e5420502469f1899e5d914544a1c5472a6e2",
-  "byteCount": 237202,
+  "finalSha256": "376319170dd398bbb960541d33437b6dcbea211ce0c11dcfdee4d7dc95eaa6e3",
+  "byteCount": 264757,
   "packageIntegrity": {
     "chart_count": 0,
     "claim_boundary": "Structural package checks only; no slide text, notes, formulas, chart values, or native PowerPoint execution were inspected.",
@@ -130,9 +130,9 @@
     "performed": true,
     "passed": true,
     "slideCount": 14,
-    "sha256": "2ee12a8952e4371bb96bc38ce996e5420502469f1899e5d914544a1c5472a6e2",
-    "runtimeNodeModules": "<local-authoring-runtime>/node_modules",
-    "nodeExecutable": "<local-authoring-runtime>/node.exe"
+    "sha256": "376319170dd398bbb960541d33437b6dcbea211ce0c11dcfdee4d7dc95eaa6e3",
+    "runtimeNodeModules": "C:\\Users\\DELL\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\node_modules",
+    "nodeExecutable": "C:\\Users\\DELL\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe"
   },
   "nativeTableArithmetic": {
     "performed": true,
@@ -158,7 +158,7 @@
     "native_chart_count": 0,
     "native_powerpoint_verified": false,
     "passed": true,
-    "presentation_sha256": "2ee12a8952e4371bb96bc38ce996e5420502469f1899e5d914544a1c5472a6e2",
+    "presentation_sha256": "376319170dd398bbb960541d33437b6dcbea211ce0c11dcfdee4d7dc95eaa6e3",
     "review_items": [],
     "schema_version": "presentation-native-chart-titles.v1",
     "slide_count": 14,
@@ -185,6 +185,5 @@
     "sourceChartOwnersExplicitlyDeclared": false,
     "validatorRan": false,
     "passed": true
-  },
-  "handoff_note": "Machine-specific runtime locations redacted; validation outcomes and final presentation SHA-256 preserved."
+  }
 }

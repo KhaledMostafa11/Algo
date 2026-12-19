@@ -1,5 +1,21 @@
 # AI technical handoff: peptide DP and confidence baseline
 
+## Current integration (2026-12-20)
+
+The current source is `final-gui-integration`, based on merged team commit
+`1894e4e` from updated `main`. The older `review-and-bonus` branch was not merged
+again. `backup/final-gui-integration-start-1894e4e` preserves the starting point.
+Local integration commits are authorized; pushing and merging into main await
+the user's final review. Historical handoff receipts describe their own snapshots.
+
+The teammate's separate experimental real-pilot model and bounded Top-K prototype
+remain intact. The redesigned GUI calls the existing clean/scored solvers and both
+model predictors. It adds editable intensities, simulator orientation/error/seed,
+an AI results tab, real log-based table replay, recorded predecessor witnesses,
+Pause/Reset, asynchronous batch checks and explicit ambiguity/domain warnings.
+See `INTEGRATION_REPORT.md` for exact verification and preserved scientific results.
+
+
 ## 0. Read this first: preservation boundary
 
 This repository is **De Novo Peptide Sequencing from Tandem Mass Spectra Using Dynamic Programming**, a university team project for **SBES 252**. It contains a corrected implementation, actual experimental records, an optional synthetic confidence model, final submission materials and study guides.
@@ -8,11 +24,11 @@ Repository: https://github.com/KhaledMostafa11/Algo
 
 Preserved branch: `review-and-bonus`.
 
-Scientific implementation baseline: **`1962e12784d6399c1f1e31365061fce002d3d869`**. Its preceding correction/ML commit is `ee382b6`; original team work is `aa6053ce9412577e1fe357e9c53793dcf032d472`, which remains local/remote `main` at handoff preparation. Handoff changes add documentation, frozen data copies, feature export/verification utilities and packaging. They do **not** retrain a model, alter an algorithm, tune a parameter or start an improvement experiment.
+Scientific implementation baseline: **`1962e12784d6399c1f1e31365061fce002d3d869`**. Its preceding correction/ML commit is `ee382b6`; original team work is `aa6053ce9412577e1fe357e9c53793dcf032d472`, which was main at the historical handoff (current main is 1894e4e). Handoff changes add documentation, frozen data copies, feature export/verification utilities and packaging. They do **not** retrain a model, alter an algorithm, tune a parameter or start an improvement experiment.
 
 Read the final handoff commit with `git log -1 --format=fuller`; do not mistake the scientific baseline hash above for a promise that later handoff documents already existed at that commit. Current verification evidence is `handoff/verification.json`. `DATA_MANIFEST.md` describes exact files, hashes, licensing and publication status. `NEXT_AGENT_PROMPT.md` is the execution prompt for the subsequent improvement phase.
 
-For improvements create **`real-data-improvements` from the latest `review-and-bonus`**, keeping this baseline intact. Do not merge into `main`, force push or create a PR without separate authorization. Team members will review and create their own PR.
+Continue GUI work on **`final-gui-integration` from merged main 1894e4e**; never remerge the older review-and-bonus branch. Do not merge into `main`, force push or create a PR without separate authorization. Team members will review and create their own PR.
 
 ## A. Course context, scientific background and objectives
 

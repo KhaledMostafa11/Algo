@@ -130,7 +130,9 @@ def run():
                 assert 'Bundled reference checks' in app['texts']['candidates'].get('1.0', 'end')
                 evidence['run_all_examples'] = True
                 root.geometry('1100x760'); root.update()
-                assert app['graph_canvas'].winfo_ismapped()
+                # Window-manager mapping is asynchronous after a native resize.
+                wait(lambda: bool(app['graph_canvas'].winfo_ismapped()))
+                capture('gui_small_verified.png', 'candidates')
                 evidence['resizing_checked'] = True
                 evidence['errors'] = errors; evidence['remaining_playback_timer'] = state['timer']
                 evidence['screenshots'] = ['deliverables/' + n for n in ('gui_verified.png', 'gui_ai_verified.png', 'gui_table_verified.png', 'gui_real_model_verified.png')]

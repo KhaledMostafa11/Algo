@@ -1,5 +1,21 @@
 # Discussion questions and answers
 
+## Current integration (2026-12-20)
+
+The current source is `final-gui-integration`, based on merged team commit
+`1894e4e` from updated `main`. The older `review-and-bonus` branch was not merged
+again. `backup/final-gui-integration-start-1894e4e` preserves the starting point.
+Local integration commits are authorized; pushing and merging into main await
+the user's final review. Historical handoff receipts describe their own snapshots.
+
+The teammate's separate experimental real-pilot model and bounded Top-K prototype
+remain intact. The redesigned GUI calls the existing clean/scored solvers and both
+model predictors. It adds editable intensities, simulator orientation/error/seed,
+an AI results tab, real log-based table replay, recorded predecessor witnesses,
+Pause/Reset, asynchronous batch checks and explicit ambiguity/domain warnings.
+See `INTEGRATION_REPORT.md` for exact verification and preserved scientific results.
+
+
 These answers describe the final implementation and measured evidence.
 
 ## Biomedical background
@@ -119,3 +135,22 @@ These answers describe the final implementation and measured evidence.
 **53. What next?** Representative real data, charge/deisotoping support, modifications, stronger scoring and independent grouped real calibration.
 
 **54. What needs human confirmation?** Team idea uniqueness, authorship compliance, final speaker timing and the actual online presentation/submission. The PDF's written weekday/date also disagree.
+
+## Integrated GUI discussion
+
+**Does Displayed candidate mean best biological sequence?** No. It is the first
+returned string. Scored DP maximizes one graph-path score; edge-label expansion
+can produce several strings, and clean enumeration is not a ranker.
+
+**Why does Q change during replay?** The solver records every improvement.
+Intermediate displays replay those rounded log values; the last step uses exact
+returned Q. The GUI never executes a second DP algorithm to invent table states.
+
+**What changed after the original handoff?** The teammate added a separate real
+pilot fit and an opt-in bounded five-path Q experiment. The pilot fit did not
+beat prevalence in grouped CV. Top-K improved saved candidate-set inclusion but
+requires new validation/calibration before using confidence on its union.
+
+**Did GUI integration retrain or improve sequencing accuracy?** No. The saved
+scientific artifacts and algorithms remain unchanged. Verification establishes
+interface/backend parity and control behavior, not a new biological result.

@@ -1,10 +1,26 @@
 # Data and model handoff manifest
 
+## Current integration (2026-12-20)
+
+The current source is `final-gui-integration`, based on merged team commit
+`1894e4e` from updated `main`. The older `review-and-bonus` branch was not merged
+again. `backup/final-gui-integration-start-1894e4e` preserves the starting point.
+Local integration commits are authorized; pushing and merging into main await
+the user's final review. Historical handoff receipts describe their own snapshots.
+
+The teammate's separate experimental real-pilot model and bounded Top-K prototype
+remain intact. The redesigned GUI calls the existing clean/scored solvers and both
+model predictors. It adds editable intensities, simulator orientation/error/seed,
+an AI results tab, real log-based table replay, recorded predecessor witnesses,
+Pause/Reset, asynchronous batch checks and explicit ambiguity/domain warnings.
+See `INTEGRATION_REPORT.md` for exact verification and preserved scientific results.
+
+
 ## Integrity convention and publication
 
 All paths are relative to the repository root. The table records actual local working bytes and published Git-normalized bytes. Existing Windows CRLF text is normalized to LF by .gitattributes when committed/cloned; its Git bytes/SHA can therefore differ from local working bytes without changing data. Gzip, MGF, PDF, PNG and PPTX are byte-preserved. SHA-256 below refers to the **published Git content**, suitable for a fresh clone. Frozen compressed/raw snapshot hashes are also in snapshot_metadata.json.
 
-Yes means included in the final review-and-bonus handoff commit, either already tracked or added for this handoff. No Git LFS is used. A model/scaler pickle does not exist: scaling and weights are together in confidence_model.json. Baseline score/dummy fitted artifacts, real-trained models and real calibrators do not exist; saved comparison metrics do.
+Yes means tracked or included in the final local integration commit. Historical handoff receipts retain their original snapshot meanings. No Git LFS is used. A model/scaler pickle does not exist: scaling and weights are together in confidence_model.json. Baseline score/dummy fitted artifacts and real calibrators do not exist. A separate experimental real-pilot logistic artifact now exists; its grouped CV did not beat prevalence.
 
 | Artifact | Path | Local bytes | Git bytes | SHA-256 (published) | Git tracked |
 |---|---|---:|---:|---|---|
@@ -12,37 +28,37 @@ Yes means included in the final review-and-bonus handoff commit, either already 
 | Raw annotated experimental sample | `peptide_dp/data/handoff/casanovo_sample.mgf` | 283459 | 283459 | `8e0df940632be956f0e2a6bb079d6ae4a3ba25bb299d7be8e0d7cb361d4bccad` | Yes |
 | Real feature/label table | `peptide_dp/data/handoff/real_ml_features.csv` | 29570 | 29570 | `2299e64aa193af37d24deae5befb400f9120364a2db7b362e679ac07c89da721` | Yes |
 | Snapshot schemas/counts/hashes | `peptide_dp/data/handoff/snapshot_metadata.json` | 2078 | 2078 | `4c9b6a01a87d18f1b5396ef559edc656dc718fcc0edde23d6b0c80e109d73252` | Yes |
-| Processed experimental inputs | `peptide_dp/data/real_pilot.json` | 233822 | 224756 | `1be814796b1019595bc7ff6e1fdf592b4b9f0661ebc1896b4e39e136268cec40` | Yes |
-| Real acquisition/filter manifest | `peptide_dp/data/real_metadata.json` | 1608 | 1579 | `0144063a1a9cabb1653747fa702b4f9f5518401d14c0f0e9177914cce2bf6598` | Yes |
+| Processed experimental inputs | `peptide_dp/data/real_pilot.json` | 224756 | 224756 | `1be814796b1019595bc7ff6e1fdf592b4b9f0661ebc1896b4e39e136268cec40` | Yes |
+| Real acquisition/filter manifest | `peptide_dp/data/real_metadata.json` | 1579 | 1579 | `0144063a1a9cabb1653747fa702b4f9f5518401d14c0f0e9177914cce2bf6598` | Yes |
 | Upstream license | `peptide_dp/data/CASANOVO_LICENSE.txt` | 11342 | 11342 | `906edb891a16f6bf5852adc53046a393d4a934026b584fffa29ef65b49db4311` | Yes |
-| Selected logistic/scaler artifact | `peptide_dp/ml/confidence_model.json` | 1966 | 1880 | `191e095fea86ad4cd62a2ae81e89778f632efbb8b926959d630f8969bbdb1d9b` | Yes |
-| Synthetic generation/split metadata | `peptide_dp/ml/dataset_metadata.json` | 740 | 710 | `0f2042d78a26c9e456cccd26c6659d507dea9588d7ce12fab1bc5a54d18b14b0` | Yes |
-| Frozen model evaluation | `peptide_dp/ml/evaluation.json` | 15225 | 14627 | `c0347e24ef96385d16544068440688d71496b2b5efe6dd2260e641cf2b14ee29` | Yes |
-| Recorded numerical environment | `peptide_dp/results/training_environment.json` | 147 | 140 | `3e861a880e8e5e27d6505da30521eeafc419e4e4d971bb712ce6281ed06e45f6` | Yes |
-| Recorded PDF environment | `peptide_dp/results/authoring_environment.json` | 97 | 92 | `3c77a23fdcf129b36954883b5b5d9ecffa426972998fdd69403a2826b88066d2` | Yes |
-| Numerical dependency pins | `requirements-training.txt` | 102 | 98 | `bf04382cbc07f697c807b8431f35e2dbee1d3c18f9c1d361f2d7639186974054` | Yes |
-| Existing aggregate DP sweeps | `peptide_dp/results/parameter_sweeps.csv` | 1181 | 1163 | `cb2476639131e0a976e322d2fb8666353db9cafb4419e3401d6a0cc6f5a184ab` | Yes |
-| Existing individual DP trials | `peptide_dp/results/individual_trials.csv` | 108401 | 106700 | `3db712ea3cc0ae5c0630acb90ad84416e1b9e6522ed2b0d4a09466a4d64d291f` | Yes |
-| Legacy-case result table | `peptide_dp/results.csv` | 461 | 454 | `808e9f62e3b2544179ba912d52390242cac0b4c8b8d0bacb4758ec3d804956a2` | Yes |
-| Verified demo previews | `peptide_dp/results/demo_expected.json` | 990 | 931 | `b00ce318e58389540ec9f195e13a0f77ebde6e6e3367402842dad399d910eedd` | Yes |
-| Historical actual GUI receipt | `peptide_dp/results/gui_verification.json` | 138 | 133 | `3351721eff4f567dc52bb50d5592526ad57c02aafa52f981bbcee5ad1a4898e9` | Yes |
-| Portable PPTX validation receipt | `peptide_dp/results/presentation_validation.json` | 4981 | 4981 | `390ae62caab158f4dc4834b70d02584844695e2031d2bf24ecfb3eda2c831709` | Yes |
+| Selected logistic/scaler artifact | `peptide_dp/ml/confidence_model.json` | 1880 | 1880 | `191e095fea86ad4cd62a2ae81e89778f632efbb8b926959d630f8969bbdb1d9b` | Yes |
+| Synthetic generation/split metadata | `peptide_dp/ml/dataset_metadata.json` | 710 | 710 | `0f2042d78a26c9e456cccd26c6659d507dea9588d7ce12fab1bc5a54d18b14b0` | Yes |
+| Frozen model evaluation | `peptide_dp/ml/evaluation.json` | 14627 | 14627 | `c0347e24ef96385d16544068440688d71496b2b5efe6dd2260e641cf2b14ee29` | Yes |
+| Recorded numerical environment | `peptide_dp/results/training_environment.json` | 140 | 140 | `3e861a880e8e5e27d6505da30521eeafc419e4e4d971bb712ce6281ed06e45f6` | Yes |
+| Recorded PDF environment | `peptide_dp/results/authoring_environment.json` | 92 | 92 | `3c77a23fdcf129b36954883b5b5d9ecffa426972998fdd69403a2826b88066d2` | Yes |
+| Numerical dependency pins | `requirements-training.txt` | 98 | 98 | `bf04382cbc07f697c807b8431f35e2dbee1d3c18f9c1d361f2d7639186974054` | Yes |
+| Existing aggregate DP sweeps | `peptide_dp/results/parameter_sweeps.csv` | 1163 | 1163 | `cb2476639131e0a976e322d2fb8666353db9cafb4419e3401d6a0cc6f5a184ab` | Yes |
+| Existing individual DP trials | `peptide_dp/results/individual_trials.csv` | 106700 | 106700 | `3db712ea3cc0ae5c0630acb90ad84416e1b9e6522ed2b0d4a09466a4d64d291f` | Yes |
+| Legacy-case result table | `peptide_dp/results.csv` | 458 | 458 | `59f52f8975db0ade5f569cfe08df1e2aee418c9c79a0e44cc53c9b41ee069e79` | Yes |
+| Verified demo previews | `peptide_dp/results/demo_expected.json` | 931 | 931 | `b00ce318e58389540ec9f195e13a0f77ebde6e6e3367402842dad399d910eedd` | Yes |
+| Current desktop GUI receipt | `peptide_dp/results/gui_verification.json` | 1528 | 1485 | `d3edf1e43048005ce1b9989dabcd7c721c0032112791afb28a420b5c9fe93514` | Yes |
+| Portable PPTX validation receipt | `peptide_dp/results/presentation_validation.json` | 4974 | 4974 | `bf66e53a5c3008cf7af4eacd1b2de3bec67835a77c9c90b3ad99d703d7646a2f` | Yes |
 | Baseline preservation inventory | `handoff/baseline_inventory.json` | 23398 | 23398 | `b2f73da2eaf7b25c92edf14649e3419cc5fd52b15058170fa6529cbfdbbafbc8` | Yes |
-| Current handoff verification | `handoff/verification.json` | 6864 | 6864 | `38f7699a1bbcd5d43c420d842de9f391728898d8af1d23b14020db8c137451ce` | Yes |
-| Final report | `peptide_dp/deliverables/peptide_sequencing_report.pdf` | 149743 | 149743 | `f83ebf2aecaca8522befda6335dd3d5ec067423f648768ca095722c8ecb956c7` | Yes |
-| Editable presentation | `peptide_dp/deliverables/presentation.pptx` | 237202 | 237202 | `2ee12a8952e4371bb96bc38ce996e5420502469f1899e5d914544a1c5472a6e2` | Yes |
-| Presentation PDF | `peptide_dp/deliverables/presentation.pdf` | 212213 | 212213 | `0fb488c9f6575776426ff1ca3fed0bebf25adbf69338e60056ed4379ae8cfc65` | Yes |
-| Presentation content source | `peptide_dp/deliverables/slide_content.json` | 8769 | 8618 | `a42c00a3d24c4f7cce8d7389f13c9c2c31145c02d55197e065a5feb54ea85f58` | Yes |
-| Actual GUI screenshot | `peptide_dp/deliverables/gui_verified.png` | 68863 | 68863 | `82d8be8ee551056652de929deb3c944a6fe878b421ea0992348cae8c89c50e28` | Yes |
+| Historical handoff verification | `handoff/verification.json` | 6864 | 6864 | `38f7699a1bbcd5d43c420d842de9f391728898d8af1d23b14020db8c137451ce` | Yes |
+| Final report | `peptide_dp/deliverables/peptide_sequencing_report.pdf` | 150171 | 150171 | `480fc3ce49264b9a903ca39feaeed2d2d842d197e94348d3168ffd0c0d7e2a5e` | Yes |
+| Editable presentation | `peptide_dp/deliverables/presentation.pptx` | 264757 | 264757 | `376319170dd398bbb960541d33437b6dcbea211ce0c11dcfdee4d7dc95eaa6e3` | Yes |
+| Presentation PDF | `peptide_dp/deliverables/presentation.pdf` | 235101 | 235101 | `a735e2c2f7ee1a586eceda928d065785a4eb4b309ca0c504ae67f7d45e13044c` | Yes |
+| Presentation content source | `peptide_dp/deliverables/slide_content.json` | 9314 | 9163 | `2e6e14d7c5526ea952fd6dc4a4d022c9b7ab5a3d74b9577140cea72e49509113` | Yes |
+| Actual GUI screenshot | `peptide_dp/deliverables/gui_verified.png` | 95728 | 95728 | `0ca47ab4a32836bebf06dde4f674a256790485874e4b7d80c0b6277cf8aea81d` | Yes |
 | Official statement | `SBES 252 - Project 2.pdf` | 137081 | 137081 | `2f69601ce25848ed66a8eb31a9520c11b215ee5e09c935cb57e955a0a3eae71b` | Yes |
 | Prepared input clean | `peptide_dp/data/clean.json` | 81 | 80 | `d0df6600ff07120497ecb2cac601553a318c6eaf8ccdbf1cdf23056a8e5b7dd9` | Yes |
 | Prepared input missing | `peptide_dp/data/missing.json` | 68 | 67 | `72a2b003f7a7262612262b442a7f148ec1384ac0d39b24edaed2ec62ab02d40e` | Yes |
 | Prepared input noisy | `peptide_dp/data/noisy.json` | 100 | 99 | `be5df435d014675ee8238c94fe2fb527d7ac7bad5258144fa3ff1e276c22443b` | Yes |
-| Prepared input demo_clean | `peptide_dp/data/demo_clean.json` | 588 | 553 | `8118db9f8b79e71cf0113d11e5272991d9f11973c914ccf28dff89d8a6b52952` | Yes |
-| Prepared input demo_noisy | `peptide_dp/data/demo_noisy.json` | 760 | 713 | `d99ed84a63610077ca40f4d086bd80172ba2f8571b1e012b6c4da516b76cfe59` | Yes |
-| Prepared input demo_missing | `peptide_dp/data/demo_missing.json` | 370 | 348 | `9aceddd73d9bbe3e06cfd565d99e0fbe99ecab0dc296241a3d52defc5bc10474` | Yes |
-| Prepared input demo_ambiguous | `peptide_dp/data/demo_ambiguous.json` | 417 | 392 | `ee6ba135311bd49367a21b5845e0d2ddce3559a034b7f84c210d6fd326b320d1` | Yes |
-| Prepared input demo_real | `peptide_dp/data/demo_real.json` | 1474 | 1412 | `1dca0a72a32442e2a898106901845c1fdb33564b5bda34028600012399380368` | Yes |
+| Prepared input demo_clean | `peptide_dp/data/demo_clean.json` | 553 | 553 | `8118db9f8b79e71cf0113d11e5272991d9f11973c914ccf28dff89d8a6b52952` | Yes |
+| Prepared input demo_noisy | `peptide_dp/data/demo_noisy.json` | 713 | 713 | `d99ed84a63610077ca40f4d086bd80172ba2f8571b1e012b6c4da516b76cfe59` | Yes |
+| Prepared input demo_missing | `peptide_dp/data/demo_missing.json` | 348 | 348 | `9aceddd73d9bbe3e06cfd565d99e0fbe99ecab0dc296241a3d52defc5bc10474` | Yes |
+| Prepared input demo_ambiguous | `peptide_dp/data/demo_ambiguous.json` | 392 | 392 | `ee6ba135311bd49367a21b5845e0d2ddce3559a034b7f84c210d6fd326b320d1` | Yes |
+| Prepared input demo_real | `peptide_dp/data/demo_real.json` | 1412 | 1412 | `1dca0a72a32442e2a898106901845c1fdb33564b5bda34028600012399380368` | Yes |
 
 ## Source, terms, purpose and regeneration
 
@@ -128,6 +144,10 @@ No new spectra were added. On `real-data-improvements`, the opt-in Top-K compari
 | `peptide_dp/results/real_failure_audit.md` | 3,384 bytes | `e5b59ff6acc326c9fab4e3656b106d48ae90ffecc9a6a8936c8261cb01039b3a` | Diagnostic interpretation of existing 103-spectrum pilot |
 | `peptide_dp/ml/confidence_model_real_pilot.json` | 4,157 bytes | `7f3256ab13cb6418ab70e6b2e749e7b0d69fdfa0efb39b46eee6eaa323497bf1` | Separate experimental logistic fit on 102 nonempty real feature rows; 8 positives |
 | `peptide_dp/results/real_model_evaluation.json` | 1,526 bytes | `24f3605ee63c04c61c68f8cce8b44288f949c4667119833a46fea332ed90e92a` | Four-fold peptide-group CV; Brier compared with fold prevalence |
+| Current integration preservation receipt | `peptide_dp/results/integration_verification.json` | 6275 | 6275 | `4485171c06fa596bdd4990af503a2067f235ca347e82f8aa3a590253467c3e71` | Yes |
+| Synthetic AI screenshot | `peptide_dp/deliverables/gui_ai_verified.png` | 105710 | 105710 | `5aa62604ea776679d7dfe249970b45404248501b669f314db7ef56b86234dc7f` | Yes |
+| DP table screenshot | `peptide_dp/deliverables/gui_table_verified.png` | 106294 | 106294 | `66e7a22a6d81db34ea164f2128603cd71f459383fea27455841c2a7765c85b19` | Yes |
+| Real-pilot AI screenshot | `peptide_dp/deliverables/gui_real_model_verified.png` | 123796 | 123796 | `525c4d309e1f247461d99a156a9fe8d53e02bda8ed7443c4a0858a49f4aa3a61` | Yes |
 
 Reproduce the comparison after restoring the ignored synthetic working table: `python tools/restore_handoff_data.py`, then `python tools/compare_topk.py`. The real pilot is reused diagnostic data, not an independent validation set.
 

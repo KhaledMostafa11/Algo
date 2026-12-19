@@ -1,5 +1,21 @@
 # De Novo Peptide Sequencing with Dynamic Programming
 
+## Current integration (2026-12-20)
+
+The current source is `final-gui-integration`, based on merged team commit
+`1894e4e` from updated `main`. The older `review-and-bonus` branch was not merged
+again. `backup/final-gui-integration-start-1894e4e` preserves the starting point.
+Local integration commits are authorized; pushing and merging into main await
+the user's final review. Historical handoff receipts describe their own snapshots.
+
+The teammate's separate experimental real-pilot model and bounded Top-K prototype
+remain intact. The redesigned GUI calls the existing clean/scored solvers and both
+model predictors. It adds editable intensities, simulator orientation/error/seed,
+an AI results tab, real log-based table replay, recorded predecessor witnesses,
+Pause/Reset, asynchronous batch checks and explicit ambiguity/domain warnings.
+See `INTEGRATION_REPORT.md` for exact verification and preserved scientific results.
+
+
 University SBES 252 project: an NC-spectrum graph with clean Boolean DP, scored
 noisy-spectrum DP, backtracking, Tkinter visualization and optional supervised
 **candidate-set confidence**. DP remains the sequencer.
@@ -8,8 +24,7 @@ noisy-spectrum DP, backtracking, Tkinter visualization and optional supervised
 
 - [AI_HANDOFF.md](AI_HANDOFF.md): self-contained context, algorithms, exact code
   references, datasets, model contract, measured results and reproduction.
-- [NEXT_AGENT_PROMPT.md](NEXT_AGENT_PROMPT.md): copyable next-agent prompt. Future
-  improvements belong on `real-data-improvements`, preserving `review-and-bonus`.
+- [NEXT_AGENT_PROMPT.md](NEXT_AGENT_PROMPT.md): copyable next-agent prompt. Current integration work belongs on `final-gui-integration`.
 - [DATA_MANIFEST.md](DATA_MANIFEST.md): actual artifact paths, sizes, checksums,
   licensing, publication and restoration instructions.
 - [GUI_GUIDE.md](GUI_GUIDE.md): what every GUI control and panel does, with a
@@ -20,12 +35,12 @@ noisy-spectrum DP, backtracking, Tkinter visualization and optional supervised
 
 Scientific baseline: `1962e12784d6399c1f1e31365061fce002d3d869`; handoff commits
 add documentation, portable data and packaging, without algorithm changes,
-model fitting or new parameter experiments. Main remains the original team work.
+model fitting or new parameter experiments. Updated main contains the merged teammate implementation at 1894e4e.
 
 ## Clone and restore the exact prepared data
 
 ```powershell
-git clone -b real-data-improvements https://github.com/KhaledMostafa11/Algo.git
+git clone -b main https://github.com/KhaledMostafa11/Algo.git
 Set-Location Algo
 python tools/restore_handoff_data.py
 python tools/restore_handoff_data.py --verify-only

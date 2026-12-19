@@ -47,6 +47,11 @@ Q(3,0) improved to 1.000 via x0 -> x3
 Q(0,4) improved to 1.000 via y4 -> y0
 Q(3,4) improved to 2.000 via y4 -> y0
 Integration cases: PASS
+test_edit_invalidates_reference_and_scan_but_keeps_real_domain (test_gui_bridge.GuiBridgeTests.test_edit_invalidates_reference_and_scan_but_keeps_real_domain) ... ok
+test_invalid_fields_rejected (test_gui_bridge.GuiBridgeTests.test_invalid_fields_rejected) ... ok
+test_replay_keeps_intermediate_q_improvements (test_gui_bridge.GuiBridgeTests.test_replay_keeps_intermediate_q_improvements) ... ok
+test_replay_updates_and_final_match_real_solver (test_gui_bridge.GuiBridgeTests.test_replay_updates_and_final_match_real_solver) ... ok
+test_unchanged_real_input_preserves_identity_and_intensities (test_gui_bridge.GuiBridgeTests.test_unchanged_real_input_preserves_identity_and_intensities) ... ok
 test_all_short_labels_independent (test_regressions.RegressionTests.test_all_short_labels_independent) ... ok
 test_duplicate_pair_identity (test_regressions.RegressionTests.test_duplicate_pair_identity) ... ok
 test_exact_labels (test_regressions.RegressionTests.test_exact_labels) ... ok
@@ -61,8 +66,10 @@ test_partial_dataset_rejected (test_regressions.RegressionTests.test_partial_dat
 test_path_validation (test_regressions.RegressionTests.test_path_validation) ... ok
 test_random_missing (test_regressions.RegressionTests.test_random_missing) ... ok
 test_random_spectra_bruteforce (test_regressions.RegressionTests.test_random_spectra_bruteforce) ... ok
+test_real_pilot_model_is_separate_and_marked_in_sample (test_regressions.RegressionTests.test_real_pilot_model_is_separate_and_marked_in_sample) ... ok
 test_returned_metadata (test_regressions.RegressionTests.test_returned_metadata) ... ok
 test_scored_bruteforce (test_regressions.RegressionTests.test_scored_bruteforce) ... ok
+test_scored_topk_is_bounded_and_keeps_baseline (test_regressions.RegressionTests.test_scored_topk_is_bounded_and_keeps_baseline) ... ok
 test_scores (test_regressions.RegressionTests.test_scores) ... ok
 test_simulator_orientations (test_regressions.RegressionTests.test_simulator_orientations) ... ok
 test_single_and_empty (test_regressions.RegressionTests.test_single_and_empty) ... ok
@@ -70,6 +77,6 @@ test_tolerance (test_regressions.RegressionTests.test_tolerance) ... ok
 test_truncation (test_regressions.RegressionTests.test_truncation) ... ok
 
 ----------------------------------------------------------------------
-Ran 21 tests in 0.152s
+Ran 28 tests in 0.164s
 
 OK

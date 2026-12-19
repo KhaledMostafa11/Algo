@@ -49,5 +49,7 @@ for(const [i,s] of content.entries()){
  slide.speakerNotes.text='Notes\n'+s.notes+'\n\nSources\nFinal source: peptide_dp/deliverables/slide_content.json and PROJECT_GUIDE.md. Experiment values: results/parameter_sweeps.csv and ml/evaluation.json.';
  const png=await presentation.export({slide,format:'png',scale:1});await fs.writeFile(path.join(build,`slide-${i+1}.png`),new Uint8Array(await png.arrayBuffer()));
 }
-await (await PresentationFile.exportPptx(presentation)).save(path.join(out,'presentation.pptx'));
+const draft=path.join(build,'presentation-draft.pptx');
+await (await PresentationFile.exportPptx(presentation)).save(draft);
+await fs.copyFile(draft,path.join(out,'presentation.pptx'));
 console.log('Exported',content.length,'editable slides and per-slide renders.');
