@@ -39,27 +39,23 @@ def run_gui():
 
     root.configure(background=COLORS["background"])
     style = ttk.Style(root)
-    try:
-        style.theme_use("clam")
-    except tk.TclError:
-        pass
-    style.configure(".", font=("Segoe UI", 10), foreground=COLORS["text"], background=COLORS["background"])
+    available_themes = style.theme_names()
+    theme = next((name for name in ("vista", "winnative", "clam") if name in available_themes), "default")
+    style.theme_use(theme)
+    style.configure(".", font=("Segoe UI", 10), foreground=COLORS["text"])
     style.configure("TFrame", background=COLORS["background"])
     style.configure("TLabel", background=COLORS["background"], foreground=COLORS["text"])
     style.configure("Hint.TLabel", foreground=COLORS["muted"])
-    style.configure("TLabelframe", background=COLORS["background"], bordercolor=COLORS["border"],
-                    relief="solid", borderwidth=1)
+    style.configure("TLabelframe", background=COLORS["background"], bordercolor=COLORS["border"], padding=3)
     style.configure("TLabelframe.Label", background=COLORS["background"],
                     foreground=COLORS["navy"], font=("Segoe UI", 10, "bold"))
-    style.configure("TButton", padding=(10, 5), background=COLORS["white"], foreground=COLORS["text"])
-    style.map("TButton", background=[("active", "#e4edfa")])
-    style.configure("Accent.TButton", padding=(12, 6), background=COLORS["coral"], foreground=COLORS["white"])
-    style.map("Accent.TButton", background=[("active", "#df6d58")])
-    style.configure("TEntry", fieldbackground=COLORS["white"], foreground=COLORS["text"])
-    style.configure("TCombobox", fieldbackground=COLORS["white"], foreground=COLORS["text"])
+    style.configure("TButton", padding=(10, 6), font=("Segoe UI", 10))
+    style.configure("Accent.TButton", padding=(12, 7), font=("Segoe UI", 10, "bold"))
+    style.configure("TEntry", fieldbackground=COLORS["white"], foreground=COLORS["text"], padding=5)
+    style.configure("TCombobox", fieldbackground=COLORS["white"], foreground=COLORS["text"], padding=4)
     style.configure("TCheckbutton", background=COLORS["background"], foreground=COLORS["text"])
     style.configure("TNotebook", background=COLORS["background"], borderwidth=0)
-    style.configure("TNotebook.Tab", padding=(10, 5), background="#e2eaf5", foreground=COLORS["text"])
+    style.configure("TNotebook.Tab", padding=(12, 7), font=("Segoe UI", 10))
     style.map("TNotebook.Tab", background=[("selected", COLORS["white"])])
     style.configure("Status.TLabel", background="#e1e9eb", foreground=COLORS["muted"], padding=(8, 5))
 
@@ -97,8 +93,6 @@ def run_gui():
     side_canvas = tk.Canvas(sidebar_shell, background=COLORS["background"], highlightthickness=0, width=340)
     side_scroll = ttk.Scrollbar(sidebar_shell, orient="vertical", command=side_canvas.yview)
     side_canvas.configure(yscrollcommand=side_scroll.set)
-    side_canvas.pack(side="left", fill="both", expand=True)
-    side_scroll.pack(side="right", fill="y")
     sidebar = ttk.Frame(side_canvas)
     sidebar_window = side_canvas.create_window((0, 0), window=sidebar, anchor="nw")
 
@@ -115,6 +109,8 @@ def run_gui():
     ttk.Button(actions, text="Run", style="Accent.TButton", command=lambda: run_solver()).pack(
         fill="x", pady=(0, 5))
     ttk.Button(actions, text="Run all examples", command=lambda: run_all()).pack(fill="x")
+    side_canvas.pack(side="left", fill="both", expand=True)
+    side_scroll.pack(side="right", fill="y")
 
     input_box = ttk.LabelFrame(sidebar, text="1. Spectrum", padding=10)
     input_box.pack(fill="x", pady=(0, 8))
