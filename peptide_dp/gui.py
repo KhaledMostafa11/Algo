@@ -184,6 +184,11 @@ def run_gui():
                      background=COLORS["white"], foreground=COLORS["text"], insertbackground=COLORS["teal"],
                      selectbackground="#d4e8e8", relief="flat", highlightthickness=1,
                      highlightbackground=COLORS["border"])
+    output.tag_configure("section", font=("Segoe UI", 10, "bold"), foreground=COLORS["navy"])
+    output.tag_configure("primary", font=("Segoe UI", 15, "bold"), foreground=COLORS["teal"], spacing1=3, spacing3=3)
+    output.tag_configure("candidate", font=("Segoe UI", 11, "bold"), foreground=COLORS["text"], spacing1=2)
+    output.tag_configure("confidence", foreground=COLORS["muted"], background="#eef4f4", lmargin1=7,
+                         lmargin2=7, rmargin=7, spacing1=4, spacing3=4)
     output.pack(side="left", fill="both", expand=True)
     out_scroll = ttk.Scrollbar(summary_tab, orient="vertical", command=output.yview)
     out_scroll.pack(side="right", fill="y")
@@ -314,7 +319,8 @@ def run_gui():
                                       f"{confidence['scope']}\n\n")
                         else:
                             notice = "ML: " + confidence["message"] + "\n\n"
-                    output.insert("1.0", notice)
+                    output.insert("end", "\nModel estimate\n", "section")
+                    output.insert("end", notice, "confidence")
                     output.see("1.0")
 
             threading.Thread(target=worker, daemon=True).start()
@@ -340,9 +346,21 @@ def run_gui():
             table_text.insert("end", "\n")
         found = ", ".join(result["sequences"]) or "(no candidate found)"
         output.delete("1.0", "end")
-        output.insert("end", f"Algorithm: {selected}\nCandidates: {found}\nScore: {result.get('score', 'n/a')}\n")
-        output.insert("end", f"Candidate count: {len(result['sequences'])}; output truncated: {result.get('truncated', False)}\n")
-        output.insert("end", "\nThe graph highlights one candidate path. Use the other tabs to inspect the DP table and steps.\n")
+        output.insert("end", "SEQUENCING RESULT\n", "section")
+        output.insert("end", f"{selected.title()} algorithm\n\n")
+        output.insert("end", "Candidate sequences\n", "section")
+        if result["sequences"]:
+            for index, sequence in enumerate(result["sequences"], start=1):
+                output.insert("end", f"{index}. {sequence}\n", "primary" if index == 1 else "candidate")
+        else:
+            output.insert("end", "No candidate sequence found.\n", "candidate")
+        path_score = result.get("score")
+        score_text = f"{path_score:.2f}" if isinstance(path_score, (int, float)) else "n/a"
+        output.insert("end", f"\nPath score: {score_text}\n")
+        output.insert("end", f"Candidates returned: {len(result['sequences'])}; output truncated: "
+                              f"{'yes' if result.get('truncated', False) else 'no'}\n")
+        output.insert("end", "\nThe graph shows one candidate path. Open DP table or Step-by-step to inspect the calculation.\n",
+                      "confidence")
         log.delete("1.0", "end")
         log.insert("end", "\n".join(result["steps"]) + "\n\nBacktracking:\n")
         if selected == "clean":

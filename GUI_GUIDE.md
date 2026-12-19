@@ -18,7 +18,7 @@ The window opens with `demo_clean.json` selected, loaded, and solved so the grap
 ## Results
 
 - **Spectrum graph**: dots are possible fragment positions and arcs are residue links. Red arcs show one selected candidate path. Alternative links are hidden initially; check `Show alternative links` to display them.
-- **Candidates**: model note (when available), candidate sequences, path score, and whether output was truncated. A candidate list contains possibilities; it does not confirm which peptide is biologically correct.
+- **Candidates**: candidate sequences first, then path score, output limit, and model estimate when available. A candidate list contains possibilities; it does not confirm which peptide is biologically correct.
 - **DP table**: `clean` shows M reachability cells; `scored` shows Q scores. `-inf` means no path reached that cell.
 - **Step-by-step**: recurrence updates and backtracking. Use `Previous step`, `Next step`, and `Play`; the current cell and graph edge are highlighted where available.
 
