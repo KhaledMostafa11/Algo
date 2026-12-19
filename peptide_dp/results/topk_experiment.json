@@ -1,0 +1,33 @@
+{
+  "method": "experimental top five Q paths; candidate union capped at 100",
+  "baseline": "frozen one-path scored DP, delta=0.1",
+  "synthetic_test": {
+    "rows": 2625,
+    "groups": 525,
+    "baseline_recovered": 2061,
+    "topk_union_recovered": 2213,
+    "topk_best_path_recovered": 2061,
+    "empty_baseline": 9,
+    "path_limit_reached_rows": 2467,
+    "candidate_limit_reached_rows": 2271,
+    "median_union_size": 100,
+    "groups_recovered_baseline": 494,
+    "groups_recovered_topk": 511,
+    "elapsed_seconds": 4.572
+  },
+  "real_pilot_diagnostic_only": {
+    "rows": 103,
+    "groups": 100,
+    "baseline_recovered": 8,
+    "topk_union_recovered": 16,
+    "topk_best_path_recovered": 8,
+    "empty_baseline": 1,
+    "path_limit_reached_rows": 102,
+    "candidate_limit_reached_rows": 67,
+    "median_union_size": 100,
+    "groups_recovered_baseline": 8,
+    "groups_recovered_topk": 16,
+    "elapsed_seconds": 3.544
+  },
+  "warning": "The 103-spectrum real pilot has already been examined; it is not independent validation."
+}

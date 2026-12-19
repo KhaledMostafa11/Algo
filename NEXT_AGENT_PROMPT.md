@@ -35,7 +35,7 @@ Current evidence: 17,500 synthetic spectra from 3,500 peptide groups. On 2,616 n
 5. Diagnose real-data sequencing failures before changing the classifier. Inspect actual successful/failed spectra and separate absent candidate generation from confidence failure. Establish measurable hypotheses and freeze a comparison population/configuration.
 6. Independently verify precursor charge neutralization, fragment charge assumptions, b/y ion chemistry, isotope/neutral-loss behavior and both coordinate conventions. Physical input uses neutral `W=z*(precursor_mz-H)`, coordinates `f-H` and `W+H-f`, endpoint `W-water`. Do not feed incompatible raw m/z into the approximate legacy model or assume current conversions are wrong without evidence.
 7. Investigate real-spectrum preprocessing and DP settings: fixed mass bounds, strongest-40 retention, unknown fragment charge, tolerance, missing experimental evidence, intensity normalization, scoring, edge-gap bounds and candidate truncation. Use annotation-independent inference preprocessing. Truth may supply labels or transparent eligibility, never hidden correct-peak selection or an answer-derived spectrum.
-8. Evaluate scientifically justified scoring improvements while retaining DP. Top-K is currently absent; add it only if an evaluated need justifies the extra complexity. Report candidate-set recall separately from any explicitly defined top-1 measure.
+8. Evaluate scientifically justified scoring improvements while retaining DP. The frozen baseline returns one best path; this branch now has an opt-in top-five path union. It has not been promoted because most outputs reach the candidate cap and real validation is too small. Report candidate-set recall separately from best-path recovery and any explicitly defined top-ranked measure.
 9. Expand to approximately **2,000-5,000 usable annotated experimental spectra** when practical. Verify source, license, file size, peptide annotations and compatibility before downloading. Prefer practical subsets over multi-gigabyte archives. Keep raw heavy data out of Git and document all exclusions and provenance. Do not imply the small current sample represents a full benchmark.
 10. Improve simulation realism only when justified by real observations and compatible mass conventions. Preserve the frozen synthetic snapshot and baseline simulator results for comparisons.
 
@@ -56,3 +56,12 @@ Current evidence: 17,500 synthetic spectra from 3,500 peptide groups. On 2,616 n
 20. Finish with an evidence-based comparison against the frozen baseline, exact data/model/artifact paths, reproducible commands, unresolved issues and actual Git status. Keep all experimental work on `real-data-improvements`. Push or create a PR only if separately authorized.
 
 Start by reading the handoff and verifying the baseline; then investigate real-data failures and carry justified improvements through testing and deliverables.
+
+
+## Current branch update
+
+Baseline verification, the real pilot failure audit, and an opt-in Top-K path experiment are complete on `real-data-improvements`. Read `AI_HANDOFF.md`, `DATA_MANIFEST.md`, `peptide_dp/results/real_failure_audit.md`, and `peptide_dp/results/topk_experiment.json` before making changes. The prototype and test are in `peptide_dp/dp_scored_topk.py` and `peptide_dp/tests/test_regressions.py`; reproduction is `python tools/restore_handoff_data.py` followed by `python tools/compare_topk.py`.
+
+## Next concrete development task
+
+The five-path union increased candidate-set recovery on the synthetic peptide-group holdout and the reused real pilot, but 2,271/2,625 synthetic rows and 67/103 real rows reached the 100-candidate cap. The best-path recovery did not change. Investigate how to control candidate set size and rank candidates without hiding alternatives. Keep the default solver and GUI unchanged until an independent annotated experimental set supports a change. Seek a larger licensed real set and separate peptide groups before any tuning or model fitting. Do not refit confidence on the 103-spectrum pilot. Report candidate-set recovery separately from top-ranked recovery, plus empty outputs, caps, truncation, runtime and limitations.

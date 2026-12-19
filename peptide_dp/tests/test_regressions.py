@@ -86,6 +86,33 @@ class RegressionTests(unittest.TestCase):
         r=solve_scored(x,.1,lambda g,a,b:-2.)
         self.assertTrue(validate_path(r['graph'],r['path']));self.assertLess(r['score'],0)
         with self.assertRaises(ValueError):solve_scored(x,.1,lambda g,a,b:float('nan'))
+    def test_scored_topk_is_bounded_and_keeps_baseline(self):
+        from peptide_dp.dp_scored_topk import solve_scored_topk
+        x=simulate_spectrum('PEPTIDE',noise_peaks=3,seed=45,mass_model='physical')
+        baseline=solve_scored(x,.1)
+        single=solve_scored_topk(x,.1,max_paths=1)
+        self.assertEqual(single['path'],baseline['path'])
+        self.assertEqual(single['sequences'],baseline['sequences'])
+        many=solve_scored_topk(x,.1,max_paths=4,max_candidates=20)
+        self.assertLessEqual(len(many['paths']),4)
+        self.assertLessEqual(len(many['sequences']),20)
+        self.assertTrue(all(validate_path(many['graph'],path) for path in many['paths']))
+        self.assertIn('experimental',many['score_name'])
+        with self.assertRaises(ValueError):solve_scored_topk(x,.1,max_paths=0)
+        small=simulate_spectrum('ACD',noise_peaks=1,seed=2)
+        bounded=solve_scored_topk(small,.1,max_paths=3)
+        graph=bounded['graph'];edges=graph.edges();scores=[]
+        def visit(node,used,total):
+            if node==graph.Y(0):
+                scores.append(total);return
+            for a,b in edges:
+                if a!=node:continue
+                peak=graph.nodes[b][2]
+                if peak is not None and peak in used:continue
+                visit(b,used|({peak} if peak is not None else set()),
+                      total+default_score(graph,a,b))
+        visit(graph.X(0),set(),0.0)
+        self.assertEqual(bounded['path_scores'],sorted(scores,reverse=True)[:3])
     def test_no_truth_leak(self):
         x=simulate_spectrum('PEPTIDE',noise_peaks=3,seed=4,mass_model='physical');a=solve_scored(x,.1)
         features=extract_features(x,a);x.pop('truth');x.pop('simulation');b=solve_scored(x,.1)

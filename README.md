@@ -77,8 +77,16 @@ pilot suppresses unvalidated experimental probabilities.
 `run_all_checks` writes the legacy results CSV; `gui_smoke` updates desktop
 verification artifacts. Run these in a clean copy when preserving every frozen
 result byte. The handoff verification captured the checks without altering the
-baseline CSV. Current results: **21 tests and 1,300 independent graph comparisons
+baseline CSV. Current results: **22 tests and 1,300 independent graph comparisons
 pass**, and all five prepared scored demos match their saved expected outputs.
+
+An optional experimental candidate expansion is available as
+`peptide_dp.dp_scored_topk.solve_scored_topk(spectrum, .1, max_paths=5)`.
+It unions candidates from the five best Q paths, with a 100-candidate cap. It is
+not used by the GUI or default CLI, and the saved confidence model does not apply
+to its union. Run `python tools/compare_topk.py` to reproduce the comparison.
+The experiment did not change the default because most outputs hit the cap and
+the real pilot is too small to validate a score change.
 
 ## Existing results and scientific limits
 

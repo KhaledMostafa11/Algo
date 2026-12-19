@@ -133,6 +133,10 @@ The software and prepared package are ready for final team review and rehearsal 
 
 Study masses -> simulator -> graph -> clean M -> scored Q -> brute-force tests -> real conversion -> features -> grouping/training -> inference -> GUI. SOURCE_MAP gives function line ranges.
 
+## Experimental branch addition
+
+`peptide_dp/dp_scored_topk.py` adds an opt-in bounded union of the best five scored Q paths. It preserves the original solver and GUI behavior. `python tools/compare_topk.py` reproduces the comparison in `peptide_dp/results/topk_experiment.json`: synthetic test candidate-set recovery rose from 2,061 to 2,213 rows across 525 peptide groups; the 103-spectrum real pilot rose from 8 to 16, while best-path recovery stayed 8. The 100-candidate cap was reached on 2,271/2,625 synthetic test rows and 67/103 real rows. This is a candidate coverage experiment, not a top-ranked accuracy or calibration result, and the real pilot is reused diagnostic data. The option is not promoted to the default, GUI, report or saved confidence model. The regression suite checks max-path-one parity and the top-three path scores against exhaustive enumeration on a small graph.
+
 ## Reproduction
 
 Use root README exact PowerShell commands. Basic CLI, tests and saved-model inference run offline with the standard library. Tk is needed only for desktop visualization; scientific training/authoring dependencies are optional. Regenerate data before training, figures after experiments/evaluation, content/documents afterwards, then refresh guides/audit and package. The editable PPTX authoring tool is optional and is not required to run the delivered project.

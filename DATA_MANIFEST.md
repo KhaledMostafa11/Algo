@@ -118,6 +118,17 @@ Restore raw working path `peptide_dp/data/raw/casanovo_sample.mgf` from the trac
 
 Large source investigated, not downloaded: https://zenodo.org/records/6791263 , archive size 2408256469 bytes. MassIVE MSV000090982 was investigated, not imported as a complete dataset. No multi-gigabyte archive or Casanovo neural weights are committed.
 
+## New branch diagnostics
+
+No new spectra or trained model were added. On `real-data-improvements`, the opt-in Top-K path comparison and the real pilot failure audit are:
+
+| Artifact | Size | SHA-256 | Scope |
+|---|---:|---|---|
+| `peptide_dp/results/topk_experiment.json` | 1,074 bytes | `0fee0757669b305faeb8706985b0980b65ec6f64db9b1fb70eb97d2c96bb46fb` | Replayed frozen synthetic test groups and existing real pilot; no training or data changes |
+| `peptide_dp/results/real_failure_audit.md` | 3,384 bytes | `e5b59ff6acc326c9fab4e3656b106d48ae90ffecc9a6a8936c8261cb01039b3a` | Diagnostic interpretation of existing 103-spectrum pilot |
+
+Reproduce the comparison after restoring the ignored synthetic working table: `python tools/restore_handoff_data.py`, then `python tools/compare_topk.py`. The real pilot is reused diagnostic data, not an independent validation set.
+
 ## What is excluded and why
 
 - `.venv/`, `__pycache__/`, `.cache/`, environment/credential files: not project artifacts.
