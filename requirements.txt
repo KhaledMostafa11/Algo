@@ -1,0 +1,8 @@
+# Optional training, plots, and document generation; DP core uses stdlib.
+numpy>=1.24,<3
+scipy>=1.10,<2
+scikit-learn>=1.3,<2
+matplotlib>=3.7,<4
+reportlab>=4,<5
+pypdf>=5,<7
+Pillow>=10,<13

@@ -1,0 +1,23 @@
+{
+  "W": 307.083805,
+  "mass_model": "physical",
+  "peaks": [
+    134.044781
+  ],
+  "intensities": [
+    1.0
+  ],
+  "truth": "ACD",
+  "simulation": {
+    "seed": 252,
+    "missing_positions": [
+      1
+    ],
+    "noise_peaks": 0,
+    "measurement_error": 0.0,
+    "orientation": "alternating",
+    "peak_provenance": [
+      "fragment"
+    ]
+  }
+}

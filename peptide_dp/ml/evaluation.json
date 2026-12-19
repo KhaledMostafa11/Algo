@@ -1,0 +1,599 @@
+{
+  "selected_model": "logistic",
+  "selection": "validation Brier, full model requires .002 improvement over score baseline",
+  "versions": {
+    "python": "3.11.3",
+    "sklearn": "1.8.0",
+    "numpy": "2.4.4"
+  },
+  "group_overlap": 0,
+  "group_counts": {
+    "train": 2450,
+    "validation": 525,
+    "test": 525
+  },
+  "nonempty_counts": {
+    "train": 12212,
+    "validation": 2615,
+    "test": 2616
+  },
+  "validation": {
+    "normalized_score": {
+      "n": 2615,
+      "positives": 2030,
+      "prevalence": 0.7762906309751434,
+      "accuracy": 0.7762906309751434,
+      "precision": 0.7762906309751434,
+      "recall": 1.0,
+      "f1": 0.8740581270182992,
+      "confusion_matrix": [
+        [
+          0,
+          585
+        ],
+        [
+          0,
+          2030
+        ]
+      ],
+      "brier": 0.17247241918387385,
+      "log_loss": 0.5282009446716349,
+      "roc_auc": 0.5583015451980969,
+      "pr_auc": 0.8091131539323422,
+      "calibration": {
+        "predicted": [
+          0.7544433035685828,
+          0.7837246384443689,
+          0.7942641196466371,
+          0.8019157300093426,
+          0.8077174192163805,
+          0.8122648679372756
+        ],
+        "observed": [
+          0.7364341085271318,
+          0.7848360655737705,
+          0.7693965517241379,
+          0.7698019801980198,
+          0.8081761006289309,
+          0.9101796407185628
+        ]
+      },
+      "coverage": [
+        {
+          "fraction": 0.25,
+          "n": 654,
+          "candidate_set_recovery": 0.8409785932721713
+        },
+        {
+          "fraction": 0.5,
+          "n": 1308,
+          "candidate_set_recovery": 0.7981651376146789
+        },
+        {
+          "fraction": 0.75,
+          "n": 1962,
+          "candidate_set_recovery": 0.7895005096839959
+        },
+        {
+          "fraction": 1.0,
+          "n": 2615,
+          "candidate_set_recovery": 0.7762906309751434
+        }
+      ],
+      "C": 1.0
+    },
+    "logistic": {
+      "n": 2615,
+      "positives": 2030,
+      "prevalence": 0.7762906309751434,
+      "accuracy": 0.8619502868068833,
+      "precision": 0.8805289557683539,
+      "recall": 0.951231527093596,
+      "f1": 0.9145157470992186,
+      "confusion_matrix": [
+        [
+          323,
+          262
+        ],
+        [
+          99,
+          1931
+        ]
+      ],
+      "brier": 0.09851931254201139,
+      "log_loss": 0.3216385964776746,
+      "roc_auc": 0.8891878236705822,
+      "pr_auc": 0.9596234224855518,
+      "calibration": {
+        "predicted": [
+          0.17050625685176746,
+          0.5574344019574515,
+          0.7738068399574799,
+          0.8806386752592584,
+          0.931537186847834,
+          0.9607012324200016,
+          0.980241916869091,
+          0.9929733898626874
+        ],
+        "observed": [
+          0.1651376146788991,
+          0.5688073394495413,
+          0.7400611620795107,
+          0.8837920489296636,
+          0.9570552147239264,
+          0.926605504587156,
+          0.9755351681957186,
+          0.9938837920489296
+        ]
+      },
+      "coverage": [
+        {
+          "fraction": 0.25,
+          "n": 654,
+          "candidate_set_recovery": 0.9847094801223242
+        },
+        {
+          "fraction": 0.5,
+          "n": 1308,
+          "candidate_set_recovery": 0.963302752293578
+        },
+        {
+          "fraction": 0.75,
+          "n": 1962,
+          "candidate_set_recovery": 0.9128440366972477
+        },
+        {
+          "fraction": 1.0,
+          "n": 2615,
+          "candidate_set_recovery": 0.7762906309751434
+        }
+      ],
+      "C": 1.0
+    },
+    "constant_prevalence": {
+      "n": 2615,
+      "positives": 2030,
+      "prevalence": 0.7762906309751434,
+      "accuracy": 0.7762906309751434,
+      "precision": 0.7762906309751434,
+      "recall": 1.0,
+      "f1": 0.8740581270182992,
+      "confusion_matrix": [
+        [
+          0,
+          585
+        ],
+        [
+          0,
+          2030
+        ]
+      ],
+      "brier": 0.17373732843033338,
+      "log_loss": 0.5317794561148361,
+      "roc_auc": 0.5,
+      "pr_auc": 0.7762906309751434,
+      "calibration": {
+        "predicted": [
+          0.7848837209302824
+        ],
+        "observed": [
+          0.7762906309751434
+        ]
+      },
+      "coverage": [
+        {
+          "fraction": 0.25,
+          "n": 654,
+          "candidate_set_recovery": 0.7844036697247706
+        },
+        {
+          "fraction": 0.5,
+          "n": 1308,
+          "candidate_set_recovery": 0.7951070336391437
+        },
+        {
+          "fraction": 0.75,
+          "n": 1962,
+          "candidate_set_recovery": 0.7844036697247706
+        },
+        {
+          "fraction": 1.0,
+          "n": 2615,
+          "candidate_set_recovery": 0.7762906309751434
+        }
+      ]
+    }
+  },
+  "synthetic_test": {
+    "normalized_score": {
+      "n": 2616,
+      "positives": 2061,
+      "prevalence": 0.7878440366972477,
+      "accuracy": 0.7878440366972477,
+      "precision": 0.7878440366972477,
+      "recall": 1.0,
+      "f1": 0.8813341885824246,
+      "confusion_matrix": [
+        [
+          0,
+          555
+        ],
+        [
+          0,
+          2061
+        ]
+      ],
+      "brier": 0.1659256798767766,
+      "log_loss": 0.5135187947478086,
+      "roc_auc": 0.5410051973370751,
+      "pr_auc": 0.8063676186892609,
+      "calibration": {
+        "predicted": [
+          0.7332529441208863,
+          0.7683220607391389,
+          0.7837246384443689,
+          0.7942641196466366,
+          0.8019157300093425,
+          0.8077174192163799,
+          0.8122648679372754
+        ],
+        "observed": [
+          0.6887052341597796,
+          0.8211920529801324,
+          0.8162790697674419,
+          0.7681159420289855,
+          0.7785547785547785,
+          0.8218390804597702,
+          0.8379888268156425
+        ]
+      },
+      "coverage": [
+        {
+          "fraction": 0.25,
+          "n": 654,
+          "candidate_set_recovery": 0.8195718654434251
+        },
+        {
+          "fraction": 0.5,
+          "n": 1308,
+          "candidate_set_recovery": 0.7958715596330275
+        },
+        {
+          "fraction": 0.75,
+          "n": 1962,
+          "candidate_set_recovery": 0.8022426095820592
+        },
+        {
+          "fraction": 1.0,
+          "n": 2616,
+          "candidate_set_recovery": 0.7878440366972477
+        }
+      ]
+    },
+    "logistic": {
+      "n": 2616,
+      "positives": 2061,
+      "prevalence": 0.7878440366972477,
+      "accuracy": 0.8738532110091743,
+      "precision": 0.8886394252357431,
+      "recall": 0.9602134885977681,
+      "f1": 0.9230410447761194,
+      "confusion_matrix": [
+        [
+          307,
+          248
+        ],
+        [
+          82,
+          1979
+        ]
+      ],
+      "brier": 0.09161265346640263,
+      "log_loss": 0.30297721753206175,
+      "roc_auc": 0.8962385966752779,
+      "pr_auc": 0.9641943989066589,
+      "calibration": {
+        "predicted": [
+          0.18064847384193566,
+          0.5928893916621504,
+          0.7915946299114881,
+          0.884342782876975,
+          0.9322445992977363,
+          0.9620045974227733,
+          0.9808392543012759,
+          0.9925011158801669
+        ],
+        "observed": [
+          0.15902140672782875,
+          0.5779816513761468,
+          0.7920489296636085,
+          0.9204892966360856,
+          0.926605504587156,
+          0.963302752293578,
+          0.9755351681957186,
+          0.9877675840978594
+        ]
+      },
+      "coverage": [
+        {
+          "fraction": 0.25,
+          "n": 654,
+          "candidate_set_recovery": 0.981651376146789
+        },
+        {
+          "fraction": 0.5,
+          "n": 1308,
+          "candidate_set_recovery": 0.963302752293578
+        },
+        {
+          "fraction": 0.75,
+          "n": 1962,
+          "candidate_set_recovery": 0.9276248725790011
+        },
+        {
+          "fraction": 1.0,
+          "n": 2616,
+          "candidate_set_recovery": 0.7878440366972477
+        }
+      ]
+    },
+    "constant_prevalence": {
+      "n": 2616,
+      "positives": 2061,
+      "prevalence": 0.7878440366972477,
+      "accuracy": 0.7878440366972477,
+      "precision": 0.7878440366972477,
+      "recall": 1.0,
+      "f1": 0.8813341885824246,
+      "confusion_matrix": [
+        [
+          0,
+          555
+        ],
+        [
+          0,
+          2061
+        ]
+      ],
+      "brier": 0.16715457400727396,
+      "log_loss": 0.5168252260951245,
+      "roc_auc": 0.5,
+      "pr_auc": 0.7878440366972477,
+      "calibration": {
+        "predicted": [
+          0.7848837209302824
+        ],
+        "observed": [
+          0.7878440366972477
+        ]
+      },
+      "coverage": [
+        {
+          "fraction": 0.25,
+          "n": 654,
+          "candidate_set_recovery": 0.7951070336391437
+        },
+        {
+          "fraction": 0.5,
+          "n": 1308,
+          "candidate_set_recovery": 0.7889908256880734
+        },
+        {
+          "fraction": 0.75,
+          "n": 1962,
+          "candidate_set_recovery": 0.7910295616717635
+        },
+        {
+          "fraction": 1.0,
+          "n": 2616,
+          "candidate_set_recovery": 0.7878440366972477
+        }
+      ]
+    }
+  },
+  "selected_brier_group_bootstrap_95ci": [
+    0.08309502395399272,
+    0.10194433101953851
+  ],
+  "calibration": "Held-out reliability curves evaluated; no claim of perfect calibration or real-domain calibration.",
+  "real_pilot": {
+    "evaluated_spectra": 103,
+    "excluded_training_overlap": 0,
+    "no_candidate": 1,
+    "strict_recovered": 8,
+    "il_recovered": 8,
+    "nonempty": 102,
+    "real_training": false,
+    "limitation": "103-or-fewer convenience spectra, not representative; unknown fragment charges remain noise. No real calibration fit.",
+    "models": {
+      "normalized_score": {
+        "n": 102,
+        "positives": 8,
+        "prevalence": 0.0784313725490196,
+        "accuracy": 0.0784313725490196,
+        "precision": 0.0784313725490196,
+        "recall": 1.0,
+        "f1": 0.14545454545454545,
+        "confusion_matrix": [
+          [
+            0,
+            94
+          ],
+          [
+            0,
+            8
+          ]
+        ],
+        "brier": 0.43502092294582995,
+        "log_loss": 1.0833435766095825,
+        "roc_auc": 0.4893617021276596,
+        "pr_auc": 0.09172163206992572,
+        "calibration": {
+          "predicted": [
+            0.6472917755318798,
+            0.6633512933974838,
+            0.6689934120733215,
+            0.6727408768119367,
+            0.6819379999254244,
+            0.6916889244432894,
+            0.6994768178671128,
+            0.716419164057539
+          ],
+          "observed": [
+            0.07692307692307693,
+            0.15384615384615385,
+            0.08333333333333333,
+            0.0,
+            0.07692307692307693,
+            0.0,
+            0.15384615384615385,
+            0.07692307692307693
+          ]
+        },
+        "coverage": [
+          {
+            "fraction": 0.25,
+            "n": 26,
+            "candidate_set_recovery": 0.11538461538461539
+          },
+          {
+            "fraction": 0.5,
+            "n": 51,
+            "candidate_set_recovery": 0.0784313725490196
+          },
+          {
+            "fraction": 0.75,
+            "n": 77,
+            "candidate_set_recovery": 0.06493506493506493
+          },
+          {
+            "fraction": 1.0,
+            "n": 102,
+            "candidate_set_recovery": 0.0784313725490196
+          }
+        ]
+      },
+      "logistic": {
+        "n": 102,
+        "positives": 8,
+        "prevalence": 0.0784313725490196,
+        "accuracy": 0.13725490196078433,
+        "precision": 0.08333333333333333,
+        "recall": 1.0,
+        "f1": 0.15384615384615385,
+        "confusion_matrix": [
+          [
+            6,
+            88
+          ],
+          [
+            0,
+            8
+          ]
+        ],
+        "brier": 0.8487743859878865,
+        "log_loss": 8.491446368642922,
+        "roc_auc": 0.7659574468085106,
+        "pr_auc": 0.2504845426312818,
+        "calibration": {
+          "predicted": [
+            0.5373942297060406,
+            0.9947982334372398,
+            0.9991985895294789,
+            0.9999059851786927,
+            0.999980342043947,
+            0.9999935541382108,
+            0.9999990199534372,
+            0.999999836914342
+          ],
+          "observed": [
+            0.0,
+            0.0,
+            0.0,
+            0.07692307692307693,
+            0.15384615384615385,
+            0.0,
+            0.07692307692307693,
+            0.3076923076923077
+          ]
+        },
+        "coverage": [
+          {
+            "fraction": 0.25,
+            "n": 26,
+            "candidate_set_recovery": 0.19230769230769232
+          },
+          {
+            "fraction": 0.5,
+            "n": 51,
+            "candidate_set_recovery": 0.13725490196078433
+          },
+          {
+            "fraction": 0.75,
+            "n": 77,
+            "candidate_set_recovery": 0.1038961038961039
+          },
+          {
+            "fraction": 1.0,
+            "n": 102,
+            "candidate_set_recovery": 0.0784313725490196
+          }
+        ]
+      },
+      "constant_prevalence": {
+        "n": 102,
+        "positives": 8,
+        "prevalence": 0.0784313725490196,
+        "accuracy": 0.0784313725490196,
+        "precision": 0.0784313725490196,
+        "recall": 1.0,
+        "f1": 0.14545454545454545,
+        "confusion_matrix": [
+          [
+            0,
+            94
+          ],
+          [
+            0,
+            8
+          ]
+        ],
+        "brier": 0.5713548128824272,
+        "log_loss": 1.4350583786167415,
+        "roc_auc": 0.5,
+        "pr_auc": 0.0784313725490196,
+        "calibration": {
+          "predicted": [
+            0.7848837209302333
+          ],
+          "observed": [
+            0.0784313725490196
+          ]
+        },
+        "coverage": [
+          {
+            "fraction": 0.25,
+            "n": 26,
+            "candidate_set_recovery": 0.15384615384615385
+          },
+          {
+            "fraction": 0.5,
+            "n": 51,
+            "candidate_set_recovery": 0.09803921568627451
+          },
+          {
+            "fraction": 0.75,
+            "n": 77,
+            "candidate_set_recovery": 0.07792207792207792
+          },
+          {
+            "fraction": 1.0,
+            "n": 102,
+            "candidate_set_recovery": 0.0784313725490196
+          }
+        ]
+      }
+    },
+    "real_training_reason": "Small external pilot; preserve independent evaluation rather than fit a model to this convenience sample."
+  }
+}

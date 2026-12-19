@@ -1,0 +1,26 @@
+{
+  "W": 470.346805,
+  "mass_model": "physical",
+  "peaks": [
+    114.091336,
+    245.185961
+  ],
+  "intensities": [
+    1.0,
+    1.0
+  ],
+  "truth": "ILIL",
+  "simulation": {
+    "seed": 252,
+    "missing_positions": [
+      3
+    ],
+    "noise_peaks": 0,
+    "measurement_error": 0.0,
+    "orientation": "alternating",
+    "peak_provenance": [
+      "fragment",
+      "fragment"
+    ]
+  }
+}
