@@ -1,0 +1,36 @@
+{
+  "W": 799.359945,
+  "mass_model": "physical",
+  "peaks": [
+    98.060036,
+    148.060431,
+    324.155386,
+    376.171431,
+    538.287126,
+    574.271871
+  ],
+  "intensities": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "truth": "PEPTIDE",
+  "simulation": {
+    "seed": 252,
+    "missing_positions": [],
+    "noise_peaks": 0,
+    "measurement_error": 0.0,
+    "orientation": "alternating",
+    "peak_provenance": [
+      "fragment",
+      "fragment",
+      "fragment",
+      "fragment",
+      "fragment",
+      "fragment"
+    ]
+  }
+}

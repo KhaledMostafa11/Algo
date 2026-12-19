@@ -1,0 +1,31 @@
+{
+  "seed": 252,
+  "peptide_groups": 3500,
+  "spectra": 17500,
+  "counts": {
+    "train": 12250,
+    "validation": 2625,
+    "test": 2625
+  },
+  "empty_counts": {
+    "train": 38,
+    "validation": 10,
+    "test": 9
+  },
+  "positive_counts_including_empty": {
+    "train": 9585,
+    "validation": 2030,
+    "test": 2061
+  },
+  "mass_model": "physical",
+  "delta": 0.1,
+  "score": "default_score",
+  "max_candidates": 100,
+  "length_range": [
+    5,
+    10
+  ],
+  "split": "70/15/15 by I/L-normalized peptide; all variants share split",
+  "target": "I/L-normalized truth appears in returned candidate set",
+  "training_population": "nonempty scored-DP outputs only; no-candidate frequency reported separately"
+}

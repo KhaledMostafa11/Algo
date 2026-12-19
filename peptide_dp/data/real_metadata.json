@@ -1,0 +1,30 @@
+{
+  "dataset": "Casanovo small preprocessed experimental sample",
+  "url": "https://raw.githubusercontent.com/Noble-Lab/casanovo/ec67e980019a721ec91debe1068692ba78e13ac3/sample_data/sample_preprocessed_spectra.mgf",
+  "revision": "ec67e980019a721ec91debe1068692ba78e13ac3",
+  "sha256": "8e0df940632be956f0e2a6bb079d6ae4a3ba25bb299d7be8e0d7cb361d4bccad",
+  "download_bytes": 283459,
+  "original_format": "annotated MGF; SEQ supplies the reference peptide",
+  "original_spectra": 128,
+  "usable_spectra": 103,
+  "exclusions": {
+    "modified_or_unsupported_annotation": 25
+  },
+  "peak_filter_counts": {
+    "eligible_raw_peaks": 5633,
+    "mass_or_intensity_peak_exclusions": 66,
+    "top40_peak_exclusions": 1704
+  },
+  "retained_peaks": 3863,
+  "raw_peaks": 6929,
+  "usage": "Apache-2.0 repository distribution; preserve LICENSE and attribution",
+  "documentation": "https://casanovo.readthedocs.io/en/latest/getting_started.html",
+  "paper": "https://proceedings.mlr.press/v162/yilmaz22a.html",
+  "scope": "Small convenience sample; original species/run provenance not established here. Not a representative nine-species validation.",
+  "preprocessing": "Metadata-only precursor neutralization; fixed mass-range filter; strongest 40 peaks; intensity normalization. No truth-selected peaks.",
+  "limitations": "Unknown fragment charges, isotopes and neutral losses remain noise. Unmodified annotations only. No real-data training unless class counts justify it.",
+  "large_archive_not_downloaded": {
+    "url": "https://zenodo.org/records/6791263",
+    "bytes": 2408256469
+  }
+}

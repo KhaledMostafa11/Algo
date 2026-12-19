@@ -27,32 +27,50 @@ def compute_M(graph):
     for a,b in graph.edges(): steps.append(f'Graph edge {graph.names[a]} -> {graph.names[b]}: {", ".join(graph.edge_labels(a,b))}')
     return table,steps
 
-def backtrack_M(graph,M,max_solutions=100):
-    """Backtrack from compatible table states and terminal cross edges."""
-    if not isinstance(max_solutions,int) or max_solutions<=0: raise ValueError('max_solutions must be a positive integer')
-    out=[]; parents=getattr(graph,'_m_parents',{})
-    def trace(cell,seen=frozenset()):
-        if cell==(0,0): return [[]]
-        if cell in seen: return []
-        paths=[]
+def validate_path(graph,path,exactly_one=False):
+    """Check endpoints, every edge, and actual observed-peak identities."""
+    if not isinstance(path,(list,tuple)) or any(type(n) is not int or not 0<=n<len(graph.nodes) for n in path):return False
+    if not path or path[0]!=graph.X(0) or path[-1]!=graph.Y(0): return False
+    if any(not graph.has_edge(a,b) for a,b in zip(path,path[1:])): return False
+    used=[graph.nodes[n][2] for n in path if graph.nodes[n][2] is not None]
+    return len(used)==len(set(used)) and (not exactly_one or len(used)==graph.k)
+
+def backtrack_M(graph,M,max_solutions=100,work_limit=100000):
+    """Stream predecessor histories; report limits on the computed graph.
+
+    Both an output limit and a predecessor-visit budget bound enumeration.
+    Truncation means additional solutions may exist, not that they must exist.
+    """
+    if type(max_solutions) is not int or max_solutions<=0: raise ValueError('max_solutions must be positive')
+    if type(work_limit) is not int or work_limit<=0: raise ValueError('work_limit must be positive')
+    out=[];unique=set();parents=getattr(graph,'_m_parents',{});visits=0
+    graph._m_truncated=False
+    def trace(cell):
+        nonlocal visits
+        visits+=1
+        if visits>work_limit:
+            graph._m_truncated=True;return
+        if cell==(0,0):
+            yield [];return
         for previous,a,b in parents.get(cell,[]):
-            for prefix in trace(previous,seen|{cell}): paths.append(prefix+[(a,b)])
-        return paths
+            for prefix in trace(previous): yield prefix+[(a,b)]
+            if visits>work_limit:return
     for i in range(graph.k+1):
         for j in range(graph.k+1):
-            if not M[i][j] or not graph.has_edge(graph.X(i),graph.Y(j)): continue
-            cross=(graph.X(i),graph.Y(j))
+            if not M[i][j] or not graph.has_edge(graph.X(i),graph.Y(j)):continue
             for partial in trace((i,j)):
-                edges=partial+[cross]; edges.sort(key=lambda e:graph.coords[e[0]])
-                path=[graph.X(0)]; valid=True
+                edges=sorted(partial+[(graph.X(i),graph.Y(j))],key=lambda e:graph.coords[e[0]])
+                path=[graph.X(0)]
                 for a,b in edges:
-                    if path[-1]!=a: valid=False; break
+                    if path[-1]!=a:break
                     path.append(b)
-                if not valid or path[-1]!=graph.Y(0): continue
-                used=[graph.nodes[node][2] for node in path if graph.nodes[node][2] is not None]
-                if len(used)!=graph.k or len(set(used))!=graph.k: continue
-                if path not in out: out.append(path)
-                if len(out)>=max_solutions: return out
+                else:
+                    key=tuple(path)
+                    if validate_path(graph,path,True) and key not in unique:
+                        if len(out)==max_solutions:
+                            graph._m_truncated=True;return out
+                        out.append(path);unique.add(key)
+            if visits>work_limit:return out
     return out
 
 def print_table(M):
@@ -69,16 +87,27 @@ def print_backtrack(graph,paths):
     if not paths: lines.append('No feasible path found.')
     print('\n'.join(lines)); return lines
 
-def path_to_sequences(graph,path):
-    if not isinstance(path,(list,tuple)) or any(not isinstance(node,int) or node<0 or node>=len(graph.nodes) for node in path): raise ValueError('path must be a list of valid graph node indices')
-    sequences=['']
-    for a,b in zip(path,path[1:]):
-        labels=graph.edge_labels(a,b)
-        if not labels: return []
-        sequences=[prefix+label for prefix in sequences for label in labels][:100]
-    return sequences
+def path_to_sequences(graph,path,max_sequences=100):
+    """Bounded Cartesian product of exact edge labels, with explicit metadata."""
+    from itertools import product,islice
+    if type(max_sequences) is not int or max_sequences<=0:raise ValueError('max_sequences must be positive')
+    if not isinstance(path,(list,tuple)) or any(type(n) is not int or not 0<=n<len(graph.nodes) for n in path):raise ValueError('invalid path node')
+    if not validate_path(graph,path): return []
+    choices=[graph.edge_labels(a,b) for a,b in zip(path,path[1:])]
+    strings=[''.join(parts) for parts in islice(product(*choices),max_sequences+1)]
+    if len(strings)>max_sequences:graph._sequence_truncated=True
+    return strings[:max_sequences]
 
-def solve_clean(spectrum,delta=0.5):
-    graph=build_graph(spectrum,delta); M,steps=compute_M(graph); paths=backtrack_M(graph,M)
-    seqs=sorted({seq for path in paths for seq in path_to_sequences(graph,path)})
-    return {'M':M,'paths':paths,'sequences':seqs,'steps':steps,'graph':build_graph(spectrum,delta)}
+def solve_clean(spectrum,delta=0.5,max_paths=100,max_candidates=1000,work_limit=100000):
+    if type(max_candidates) is not int or max_candidates<=0:raise ValueError('max_candidates must be positive')
+    graph=build_graph(spectrum,delta);graph._sequence_truncated=False
+    M,steps=compute_M(graph);paths=backtrack_M(graph,M,max_paths,work_limit)
+    seqs=set()
+    for path in paths:
+        seqs.update(path_to_sequences(graph,path,max_candidates))
+        if len(seqs)>max_candidates:
+            graph._sequence_truncated=True;break
+    sequences=sorted(seqs)[:max_candidates]
+    return {'M':M,'paths':paths,'sequences':sequences,'steps':steps,'graph':graph,
+            'truncated':graph._m_truncated or graph._sequence_truncated,
+            'path_truncated':graph._m_truncated,'candidate_truncated':graph._sequence_truncated}

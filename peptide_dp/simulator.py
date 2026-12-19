@@ -1,20 +1,35 @@
-"""Create small reproducible spectra for demonstrations."""
-import random
-from .masses import AMINO_MASSES
+"""Reproducible teaching spectra in the approximate NC coordinate model.
 
-def simulate_spectrum(peptide, missing_ions=(), noise_peaks=0, seed=None):
-    if not peptide or any(a not in AMINO_MASSES for a in peptide): raise ValueError('peptide must contain standard amino-acid letters')
-    if not isinstance(noise_peaks,int) or noise_peaks < 0: raise ValueError('noise_peaks must be a nonnegative integer')
-    if any(not isinstance(i,int) or i<1 or i>=len(peptide) for i in missing_ions): raise ValueError('missing_ions must contain cleavage positions from 1 through peptide length minus 1')
-    residues=[AMINO_MASSES[aa] for aa in peptide]; total=sum(residues); W=total+18.0
-    peaks=[]
+One observation per cleavage avoids counting complementary observations twice.
+These mathematical spectra are not simulated instrument acquisitions.
+"""
+import random
+from .masses import AMINO_MASSES,sequence_mass,PROTON,WATER
+
+def simulate_spectrum(peptide,missing_ions=(),noise_peaks=0,seed=None,
+                      missing_count=0,measurement_error=0.0,orientation='alternating',mass_model='approximate'):
+    if not isinstance(peptide,str) or not peptide or any(a not in AMINO_MASSES for a in peptide):
+        raise ValueError('peptide must contain standard uppercase amino-acid letters')
+    if type(noise_peaks) is not int or noise_peaks<0: raise ValueError('noise_peaks must be a nonnegative integer')
+    if type(missing_count) is not int or not 0<=missing_count<len(peptide): raise ValueError('invalid missing_count')
+    missing=set(missing_ions)
+    if any(type(i) is not int or not 1<=i<len(peptide) for i in missing): raise ValueError('invalid cleavage position')
+    if not isinstance(measurement_error,(int,float)) or not 0<=measurement_error<=0.1: raise ValueError('measurement_error must be in [0,0.1] Da')
+    if orientation not in ('alternating','prefix','suffix'): raise ValueError('unknown fragment orientation')
+    if mass_model not in ('approximate','physical'):raise ValueError('unknown mass_model')
+    rng=random.Random(seed);missing.update(rng.sample(range(1,len(peptide)),missing_count))
+    W=sequence_mass(peptide)+(WATER if mass_model=='physical' else 18.0); observations=[]
     for cut in range(1,len(peptide)):
-        if cut in missing_ions: continue
-        prefix_mass=sum(residues[:cut]); suffix_mass=sum(residues[cut:])
-        # These +1 and terminal offsets follow the paper's approximate NC coordinates.
-        peaks.append(round(prefix_mass+1.0,4))
-        if cut%2==0: peaks.append(round(W-suffix_mass,4))
-    rng=random.Random(seed)
-    for _ in range(noise_peaks): peaks.append(round(rng.uniform(30,max(31,W-20)),4))
-    peaks.sort()
-    return {'W':round(W,4),'peaks':peaks,'intensities':[1.0]*len(peaks),'truth':peptide}
+        if cut in missing: continue
+        prefix=sequence_mass(peptide[:cut])
+        suffix=orientation=='suffix' or (orientation=='alternating' and cut%2==0)
+        if mass_model=='physical':mass=W-prefix+PROTON if suffix else prefix+PROTON
+        else:mass=W-prefix if suffix else prefix+1.0
+        observations.append((round(mass+rng.uniform(-measurement_error,measurement_error),6),'fragment',cut))
+    for _ in range(noise_peaks): observations.append((round(rng.uniform(20,max(21,W-20)),6),'noise',None))
+    observations.sort()
+    return {'W':round(W,6),'mass_model':mass_model,'peaks':[x[0] for x in observations],
+            'intensities':[1.0]*len(observations),'truth':peptide,
+            'simulation':{'seed':seed,'missing_positions':sorted(missing),'noise_peaks':noise_peaks,
+                          'measurement_error':measurement_error,'orientation':orientation,
+                          'peak_provenance':[x[1] for x in observations]}}

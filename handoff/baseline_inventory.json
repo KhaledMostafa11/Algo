@@ -1,0 +1,461 @@
+{
+  "baseline_commit": "1962e12784d6399c1f1e31365061fce002d3d869",
+  "main_commit": "aa6053ce9412577e1fe357e9c53793dcf032d472",
+  "tracked_files": {
+    ".gitattributes": {
+      "working_bytes": 210,
+      "working_sha256": "70ef80ee114a1ebfa40ebc97169c997aa6c61a112d568f9bcd20cf7aea163359",
+      "git_sha256": "70ef80ee114a1ebfa40ebc97169c997aa6c61a112d568f9bcd20cf7aea163359"
+    },
+    ".gitignore": {
+      "working_bytes": 112,
+      "working_sha256": "998e104784563aefa321a703466ea9e589f6640d6c950ff5db94df0dcb26c503",
+      "git_sha256": "998e104784563aefa321a703466ea9e589f6640d6c950ff5db94df0dcb26c503"
+    },
+    "DEMO_GUIDE.md": {
+      "working_bytes": 3933,
+      "working_sha256": "b833e3883e1903478624c8571cf77b7247544e4ea09147197f3233762b3c590f",
+      "git_sha256": "fbc4140d53b11d588a8c4cbd8da77175016aeec6ecfb9631eef80da8ceff4ca2"
+    },
+    "DISCUSSION_QA.md": {
+      "working_bytes": 9165,
+      "working_sha256": "70a21da427eb89eeb3b39cd7a18b0b48f50c560d0013c9f7ff0f708c1186e88a",
+      "git_sha256": "8b6ff43eccc9c2b480918ced5b42492f774ca26c4f9289ba466ecdd4b7181bb1"
+    },
+    "FINAL_AUDIT.md": {
+      "working_bytes": 16227,
+      "working_sha256": "dadda3b7d70b2dc9987acd2e3634e63c276fc376e734f738f8716206c1718f14",
+      "git_sha256": "698c2a7676eceeb96f37c7d68fdf51419c76d1f4607b2b745788b34269cef319"
+    },
+    "PRESENTATION_GUIDE.md": {
+      "working_bytes": 4948,
+      "working_sha256": "74cf0fc5b11a8364585374612aa90dc8c17c86596663af229848e3823b39dd3c",
+      "git_sha256": "616a8a84be798b6520d0fdd5299258ccd4d5e66f10c05a9c57034b4a93e6ed24"
+    },
+    "PROJECT_GUIDE.md": {
+      "working_bytes": 20119,
+      "working_sha256": "11150354b048c9276b208aa75e32037bf3bc1186d9f9f6d51524149080143e49",
+      "git_sha256": "a5a757142d09402d828984a8e8410d3453ce581d5128adeef3dd865e5f763dca"
+    },
+    "README.md": {
+      "working_bytes": 2739,
+      "working_sha256": "2edfc6698ba4244534e01cb454719b54de043fa92716f0930ecb73d60ba208c8",
+      "git_sha256": "e006be5083b11741f1e0630c800698337a27371186f5d43d35d0200818582b3f"
+    },
+    "SBES 252 - Project 2.pdf": {
+      "working_bytes": 137081,
+      "working_sha256": "2f69601ce25848ed66a8eb31a9520c11b215ee5e09c935cb57e955a0a3eae71b",
+      "git_sha256": "2f69601ce25848ed66a8eb31a9520c11b215ee5e09c935cb57e955a0a3eae71b"
+    },
+    "SOURCE_MAP.md": {
+      "working_bytes": 5238,
+      "working_sha256": "996b9139edb49413d9b6d12ced01af9e4aeb37865708b5f9e85f7f4265268b5c",
+      "git_sha256": "57890695a327bd2ab3d24ee680f96e9439058c37e5868995990b18cf415c387e"
+    },
+    "main.py": {
+      "working_bytes": 135,
+      "working_sha256": "d4096291a20913dedda3ea5c1d178c4a914042707376c1b6e551ef8f4a2acfa1",
+      "git_sha256": "447a661145719d78367efc84a659f672ef13a6dd512fa59ce93d1cfa1d8a42c9"
+    },
+    "peptide_dp/DEMO_AND_QA.md": {
+      "working_bytes": 84,
+      "working_sha256": "215373d1ea3ba61d8700b2e12feb8a565137ac3eafe9661f9b6035284389b547",
+      "git_sha256": "aff436ee0859620e5ab74dad973baf430260db350b657ca2bf4be47b567537fe"
+    },
+    "peptide_dp/PRESENTATION_SOURCE.md": {
+      "working_bytes": 223,
+      "working_sha256": "f0f8a41f3df76b8714f7899d3d30ddcede62c7c5aa8c51bf7df527fb486137bf",
+      "git_sha256": "17ce9b161592c67f283c47f982dfa34d983c7f53070d6d9c674df9e2aa144b76"
+    },
+    "peptide_dp/README.md": {
+      "working_bytes": 90,
+      "working_sha256": "f505793833b4e52770bfaa71fe81941715f0ccd5e39a872e42c632469a76e19e",
+      "git_sha256": "7929b6a2de75729b295e8e8039abafad2ed455c8d428280ed9d8f2a0bd396cec"
+    },
+    "peptide_dp/REPORT_SOURCE.md": {
+      "working_bytes": 130,
+      "working_sha256": "3eef586c12fe75734e06fc8e044e94e6404b523e5df8e6eb00c83e1a06a71abc",
+      "git_sha256": "125a16216b9d08167db0433b0b58c96902369d5a4f08074f9231886efdc368f1"
+    },
+    "peptide_dp/__init__.py": {
+      "working_bytes": 85,
+      "working_sha256": "7c4a1aaef6f5d540d1647669a2124718c542299727e78f8b9de17492fc2e955a",
+      "git_sha256": "d75d987f874b39fabad95b3861039f9fc349342fe095214f943011a8503b8a9d"
+    },
+    "peptide_dp/brute_force.py": {
+      "working_bytes": 2004,
+      "working_sha256": "2b64a65ce75a61c46fc3eefcf4fc0ed7249e0503113aceacb57f92cd6a87abf2",
+      "git_sha256": "9b50a7a952509a91104cc0f7dde1109f9ad996ba43b1627ef59c8d0101b4d45d"
+    },
+    "peptide_dp/data/CASANOVO_LICENSE.txt": {
+      "working_bytes": 11342,
+      "working_sha256": "906edb891a16f6bf5852adc53046a393d4a934026b584fffa29ef65b49db4311",
+      "git_sha256": "906edb891a16f6bf5852adc53046a393d4a934026b584fffa29ef65b49db4311"
+    },
+    "peptide_dp/data/clean.json": {
+      "working_bytes": 81,
+      "working_sha256": "fc6d0f15d15c491920600c966ca7b9c2f76e9b15cd87c4815b9c69f9287693d7",
+      "git_sha256": "d0df6600ff07120497ecb2cac601553a318c6eaf8ccdbf1cdf23056a8e5b7dd9"
+    },
+    "peptide_dp/data/demo_ambiguous.json": {
+      "working_bytes": 417,
+      "working_sha256": "77686378bbbcd94ab37c96e90a77f9c3a430d72327284c7ff6ec99a9e920f066",
+      "git_sha256": "ee6ba135311bd49367a21b5845e0d2ddce3559a034b7f84c210d6fd326b320d1"
+    },
+    "peptide_dp/data/demo_clean.json": {
+      "working_bytes": 588,
+      "working_sha256": "9939a9b542eb67f5de54a2fd2b3185d73ca8b6bc338beed1b6b6334357e0cdf6",
+      "git_sha256": "8118db9f8b79e71cf0113d11e5272991d9f11973c914ccf28dff89d8a6b52952"
+    },
+    "peptide_dp/data/demo_missing.json": {
+      "working_bytes": 370,
+      "working_sha256": "df198a70ffbfa01181613f2058f4f40d44005a19dea121dcce933bb6c085767b",
+      "git_sha256": "9aceddd73d9bbe3e06cfd565d99e0fbe99ecab0dc296241a3d52defc5bc10474"
+    },
+    "peptide_dp/data/demo_noisy.json": {
+      "working_bytes": 760,
+      "working_sha256": "cf76521a0ea62d8d1e744d45ef80ef0b4761bdd094aca40270a8bed41014aa14",
+      "git_sha256": "d99ed84a63610077ca40f4d086bd80172ba2f8571b1e012b6c4da516b76cfe59"
+    },
+    "peptide_dp/data/demo_real.json": {
+      "working_bytes": 1474,
+      "working_sha256": "87c2291f37ba012405eb8ea6eb4778327f1361801974baebceba3dc8b3e84130",
+      "git_sha256": "1dca0a72a32442e2a898106901845c1fdb33564b5bda34028600012399380368"
+    },
+    "peptide_dp/data/missing.json": {
+      "working_bytes": 68,
+      "working_sha256": "560cd33ead63fb54f9e5ab5f2ca7e7618493f6143ec39cb87ce3d8de99e20b69",
+      "git_sha256": "72a2b003f7a7262612262b442a7f148ec1384ac0d39b24edaed2ec62ab02d40e"
+    },
+    "peptide_dp/data/noisy.json": {
+      "working_bytes": 100,
+      "working_sha256": "826bb0e126949456f3c685337f5f45cfabbb678bc6a1b6357b0dd8b4902e5c59",
+      "git_sha256": "be5df435d014675ee8238c94fe2fb527d7ac7bad5258144fa3ff1e276c22443b"
+    },
+    "peptide_dp/data/real_metadata.json": {
+      "working_bytes": 1608,
+      "working_sha256": "495d02bf296f6f1c8a73564c1c7987935f93c5bc6d2c948e4cba6c171fd79a08",
+      "git_sha256": "0144063a1a9cabb1653747fa702b4f9f5518401d14c0f0e9177914cce2bf6598"
+    },
+    "peptide_dp/data/real_pilot.json": {
+      "working_bytes": 233822,
+      "working_sha256": "3e4858ad116c25da401c1dce42a7b950451092128344c815eab24417712b543a",
+      "git_sha256": "1be814796b1019595bc7ff6e1fdf592b4b9f0661ebc1896b4e39e136268cec40"
+    },
+    "peptide_dp/deliverables/fallback_screenshots/graph-05.png": {
+      "working_bytes": 42828,
+      "working_sha256": "c85a447176df6633ea2f5d1b50b977bdde36c58b1dbf3cb1b5c8b0420c954f35",
+      "git_sha256": "c85a447176df6633ea2f5d1b50b977bdde36c58b1dbf3cb1b5c8b0420c954f35"
+    },
+    "peptide_dp/deliverables/fallback_screenshots/report-3.png": {
+      "working_bytes": 103489,
+      "working_sha256": "89b85ad955db495032e26fc66a798dde84f539eed0dc130e788f3692820dd050",
+      "git_sha256": "89b85ad955db495032e26fc66a798dde84f539eed0dc130e788f3692820dd050"
+    },
+    "peptide_dp/deliverables/fallback_screenshots/report-4.png": {
+      "working_bytes": 152213,
+      "working_sha256": "c136e0fe25077f74d13f7c7bfd6972d2e23874155c3df259d5c7c06981fdcf79",
+      "git_sha256": "c136e0fe25077f74d13f7c7bfd6972d2e23874155c3df259d5c7c06981fdcf79"
+    },
+    "peptide_dp/deliverables/fallback_screenshots/report-5.png": {
+      "working_bytes": 99589,
+      "working_sha256": "39eaa3e410d8894ffedfd08020f4686cc0277a9401d469a11615378de3e99f36",
+      "git_sha256": "39eaa3e410d8894ffedfd08020f4686cc0277a9401d469a11615378de3e99f36"
+    },
+    "peptide_dp/deliverables/fallback_screenshots/results-12.png": {
+      "working_bytes": 55729,
+      "working_sha256": "af7e4ef624080c4c160dac20008baa47f20bc2a71011540d0e7bcc830295929f",
+      "git_sha256": "af7e4ef624080c4c160dac20008baa47f20bc2a71011540d0e7bcc830295929f"
+    },
+    "peptide_dp/deliverables/fallback_screenshots/table-08.png": {
+      "working_bytes": 41557,
+      "working_sha256": "a6f5691fe5b37b69c0f5087595fb0e7e49f86e924722917184c80501fffcd12a",
+      "git_sha256": "a6f5691fe5b37b69c0f5087595fb0e7e49f86e924722917184c80501fffcd12a"
+    },
+    "peptide_dp/deliverables/gui_verified.png": {
+      "working_bytes": 68863,
+      "working_sha256": "82d8be8ee551056652de929deb3c944a6fe878b421ea0992348cae8c89c50e28",
+      "git_sha256": "82d8be8ee551056652de929deb3c944a6fe878b421ea0992348cae8c89c50e28"
+    },
+    "peptide_dp/deliverables/peptide_sequencing_report.pdf": {
+      "working_bytes": 149743,
+      "working_sha256": "f83ebf2aecaca8522befda6335dd3d5ec067423f648768ca095722c8ecb956c7",
+      "git_sha256": "f83ebf2aecaca8522befda6335dd3d5ec067423f648768ca095722c8ecb956c7"
+    },
+    "peptide_dp/deliverables/presentation.pdf": {
+      "working_bytes": 212213,
+      "working_sha256": "0fb488c9f6575776426ff1ca3fed0bebf25adbf69338e60056ed4379ae8cfc65",
+      "git_sha256": "0fb488c9f6575776426ff1ca3fed0bebf25adbf69338e60056ed4379ae8cfc65"
+    },
+    "peptide_dp/deliverables/presentation.pptx": {
+      "working_bytes": 237202,
+      "working_sha256": "2ee12a8952e4371bb96bc38ce996e5420502469f1899e5d914544a1c5472a6e2",
+      "git_sha256": "2ee12a8952e4371bb96bc38ce996e5420502469f1899e5d914544a1c5472a6e2"
+    },
+    "peptide_dp/deliverables/slide_content.json": {
+      "working_bytes": 8769,
+      "working_sha256": "e3c69f1e624d00a7d29973900fca9352065c82146676b8258cc33a131ca7981c",
+      "git_sha256": "a42c00a3d24c4f7cce8d7389f13c9c2c31145c02d55197e065a5feb54ea85f58"
+    },
+    "peptide_dp/dp_core.py": {
+      "working_bytes": 6403,
+      "working_sha256": "02e3911864e27b3a38c0c93f3d65010ee00e4fa7539f2a96be9fa7c0e799f135",
+      "git_sha256": "82ed8b84a2027b25252faa289f2aac94438284493a623cdf756c2af08d053832"
+    },
+    "peptide_dp/dp_scored.py": {
+      "working_bytes": 4326,
+      "working_sha256": "dad328c49c24c7ef78ed4d30eb17deca83440b08d9b95db2cbaa4d51fd5e9045",
+      "git_sha256": "044a85b3166fbaeef0e3e670578360bb2049df94852de9939d9a55e9fa1f954c"
+    },
+    "peptide_dp/example.py": {
+      "working_bytes": 653,
+      "working_sha256": "7a7196a226f11d159177432e82b277231583b82da2595cd5faa349366090b2ee",
+      "git_sha256": "d869bc00b321986b0f3f8537e2905effec53e6361045b2523ee6280c67570c77"
+    },
+    "peptide_dp/example_output.txt": {
+      "working_bytes": 625,
+      "working_sha256": "599704a42bcf0fea55bc8efcf93651b451d672a5b9b9707f1617d763a452e24a",
+      "git_sha256": "2f87f283c29e0bed63b914ea25b6438f2d6d366879fcf727efe96bc4856d04ef"
+    },
+    "peptide_dp/experiments.py": {
+      "working_bytes": 10589,
+      "working_sha256": "3df231bce0742f3aeae98b1b783ddfe928521acf7e7f58acf84e0d001800e2cc",
+      "git_sha256": "7f8bed4da8149f9eb213219454fb0888fcf4e2019cc5f9012a92581908625e7b"
+    },
+    "peptide_dp/graph.py": {
+      "working_bytes": 4938,
+      "working_sha256": "4b0c802fd48fd9c24abea686cd2ee0917a7935894b4a2d46d2e74eef1c4df8e0",
+      "git_sha256": "bc6b3c54561a37a91372fa088da6e1acd8663bad44df830e9c918657b85d883d"
+    },
+    "peptide_dp/gui.py": {
+      "working_bytes": 13067,
+      "working_sha256": "64d6857d76467afc7395a4660c91e75186779b18f4fec0d8b92753a67c28536b",
+      "git_sha256": "d97fcc8c0e142151d8887eca6dfab9827fa8d6de778091b290a5d7cca44d52ef"
+    },
+    "peptide_dp/gui_smoke.py": {
+      "working_bytes": 2984,
+      "working_sha256": "1fb19349390e95de6d139f7aaf5038d089cd39e2aada0cec2826f78b455fd771",
+      "git_sha256": "098b3346a7a49be29891d6e9c7eba5cb0cb680025660bbce4d294256506c8f29"
+    },
+    "peptide_dp/last_checks.txt": {
+      "working_bytes": 4626,
+      "working_sha256": "d83c255eaeff1d78be8fbe2060c71ab8fcaef73f9180e9b822317531ccca69df",
+      "git_sha256": "56cc007409203500ad86b54689282d2f09b5c9d05a09edd4d19eac554cdd9766"
+    },
+    "peptide_dp/main.py": {
+      "working_bytes": 1363,
+      "working_sha256": "0caaf2c387e295f8938f47672f48d10385f36a21e79238fcc70f3d55b8201ee7",
+      "git_sha256": "1f3dc9f7e249db3e555a7dfc3c2ebf5d2ed1b4ef981c55458d7626af472b522c"
+    },
+    "peptide_dp/make_documents.py": {
+      "working_bytes": 20299,
+      "working_sha256": "0750cd26b80ad7d953283df1b3744ca96bfebf8b466bfa8493cc980f1534645d",
+      "git_sha256": "9bcd769e658e9708191144bc0c279b81f03bcd788ae343a2127c845e12f790a2"
+    },
+    "peptide_dp/masses.py": {
+      "working_bytes": 2526,
+      "working_sha256": "e24aaeecc75d45db2b0ee525f8546a4fef4022273a04ec7f7a8a1ebf2a1e6fe2",
+      "git_sha256": "a28dc282947c9d15398477c952263262c7539494731821adf14ccd14fbdc4e77"
+    },
+    "peptide_dp/ml/__init__.py": {
+      "working_bytes": 78,
+      "working_sha256": "313b386a6dd480c125a88b8043f1f02d75c6170758526d5e96601d5dfe5b255d",
+      "git_sha256": "fef7e611ae6477429731083d83694d9868f1d7f7dd4a87f3087fb37e11d12532"
+    },
+    "peptide_dp/ml/confidence_model.json": {
+      "working_bytes": 1966,
+      "working_sha256": "0796f5df49610dfa3d11f340b7ffe8cd762cf0492bdefca86a2dbbf47f12312e",
+      "git_sha256": "191e095fea86ad4cd62a2ae81e89778f632efbb8b926959d630f8969bbdb1d9b"
+    },
+    "peptide_dp/ml/dataset.py": {
+      "working_bytes": 3839,
+      "working_sha256": "1e1a94e3c1e7dd2cd66f714b761164d7f41ec22fb8165c00ed5991734537308b",
+      "git_sha256": "4cd304250007ad64ddfc5d3641677ea84d9f554f5f4d1a33272862cb60162c65"
+    },
+    "peptide_dp/ml/dataset_metadata.json": {
+      "working_bytes": 740,
+      "working_sha256": "f5ff6b6af33e87f9ae0c31e043a245029882839b835e517562dadca9e66fcf20",
+      "git_sha256": "0f2042d78a26c9e456cccd26c6659d507dea9588d7ce12fab1bc5a54d18b14b0"
+    },
+    "peptide_dp/ml/evaluation.json": {
+      "working_bytes": 15225,
+      "working_sha256": "cb8b67525551f565927c9b6ee5998d2cb0fddef2bffc3a5453a71f9354918bb0",
+      "git_sha256": "c0347e24ef96385d16544068440688d71496b2b5efe6dd2260e641cf2b14ee29"
+    },
+    "peptide_dp/ml/features.py": {
+      "working_bytes": 1567,
+      "working_sha256": "c61c318b22f7ecd8c8caa42d71f8b6a34867e335e1a98a25d78ee2ad7223e470",
+      "git_sha256": "cbdb167a12e4f2b1a6be255934eb384c8ee811347b7b2a7dec569789882ff145"
+    },
+    "peptide_dp/ml/inference.py": {
+      "working_bytes": 2533,
+      "working_sha256": "9f2eac4473650827d4e823416cc3def7a239401f3ebeee21cc1b6a3fd0b7253b",
+      "git_sha256": "99599a09e5d811e296d7a080e877af82cba38dba1f2ce0df2fb4662f1aa82a46"
+    },
+    "peptide_dp/ml/train.py": {
+      "working_bytes": 7918,
+      "working_sha256": "98e065bf11f52624795449fc6b849e4e3deb80c86e65d6f230b43440d869f9af",
+      "git_sha256": "0fa9822c8c6bfd13ee4b603830004393c5ff3e8d9565939cd84c58ee68525a69"
+    },
+    "peptide_dp/real_data.py": {
+      "working_bytes": 5969,
+      "working_sha256": "8ba0cd9a5a0e8475bae33b4fdce4b84f8907d430943f6223fe5e7b43ef36a18c",
+      "git_sha256": "562b474d6bc4c0c9056dfb66802541387a88c16681c92330137955bae75a05a3"
+    },
+    "peptide_dp/repo_verified.txt": {
+      "working_bytes": 4626,
+      "working_sha256": "d83c255eaeff1d78be8fbe2060c71ab8fcaef73f9180e9b822317531ccca69df",
+      "git_sha256": "56cc007409203500ad86b54689282d2f09b5c9d05a09edd4d19eac554cdd9766"
+    },
+    "peptide_dp/results.csv": {
+      "working_bytes": 461,
+      "working_sha256": "2c7a375f24b5f9c29530d4c2c033fcfcd3b9e47c3620753c0af41640eb186a48",
+      "git_sha256": "808e9f62e3b2544179ba912d52390242cac0b4c8b8d0bacb4758ec3d804956a2"
+    },
+    "peptide_dp/results/algorithm_on_2_noise_accuracy.png": {
+      "working_bytes": 31557,
+      "working_sha256": "956d69d2a8dbbc300c4183ee113b460eaf699f01e8d41a3efcf3a099a188e70e",
+      "git_sha256": "956d69d2a8dbbc300c4183ee113b460eaf699f01e8d41a3efcf3a099a188e70e"
+    },
+    "peptide_dp/results/authoring_environment.json": {
+      "working_bytes": 97,
+      "working_sha256": "7c4a0ac887859e63dc3aee387af73a17ce0ad87c82d482f47767ad53c0621bf7",
+      "git_sha256": "3c77a23fdcf129b36954883b5b5d9ecffa426972998fdd69403a2826b88066d2"
+    },
+    "peptide_dp/results/delta_accuracy.png": {
+      "working_bytes": 29706,
+      "working_sha256": "1461fba5bb40e783a9a61167ec7cf845f893f2cdd00b5e750c2e3583cddc1f17",
+      "git_sha256": "1461fba5bb40e783a9a61167ec7cf845f893f2cdd00b5e750c2e3583cddc1f17"
+    },
+    "peptide_dp/results/demo_expected.json": {
+      "working_bytes": 990,
+      "working_sha256": "b0b64a889d2dcbf3708aa0e513fc9e0b67210fbc5778f5e067137a09d5a2dd0a",
+      "git_sha256": "b00ce318e58389540ec9f195e13a0f77ebde6e6e3367402842dad399d910eedd"
+    },
+    "peptide_dp/results/gui_verification.json": {
+      "working_bytes": 138,
+      "working_sha256": "7dd54a5288a22fdd0ce5e157475caef8f3ad297e555136f0b6516399cabc59f5",
+      "git_sha256": "3351721eff4f567dc52bb50d5592526ad57c02aafa52f981bbcee5ad1a4898e9"
+    },
+    "peptide_dp/results/individual_trials.csv": {
+      "working_bytes": 108401,
+      "working_sha256": "4d2086f4cd4f63d7baee97aaf35f22a48e709ed8a61bdd77ee717ecb057b61c2",
+      "git_sha256": "3db712ea3cc0ae5c0630acb90ad84416e1b9e6522ed2b0d4a09466a4d64d291f"
+    },
+    "peptide_dp/results/missing_ions_accuracy.png": {
+      "working_bytes": 31629,
+      "working_sha256": "903111706650cd0a67fc76e1fe1ef91b93340a3f262fed9d8b7e6f9a54f1e1a3",
+      "git_sha256": "903111706650cd0a67fc76e1fe1ef91b93340a3f262fed9d8b7e6f9a54f1e1a3"
+    },
+    "peptide_dp/results/ml_coverage.png": {
+      "working_bytes": 50432,
+      "working_sha256": "470fc94c0a5b9cdd31e4f53ef3b6e5f0a16905e6470f57d1fcc8d03f5cf9e8d6",
+      "git_sha256": "470fc94c0a5b9cdd31e4f53ef3b6e5f0a16905e6470f57d1fcc8d03f5cf9e8d6"
+    },
+    "peptide_dp/results/ml_reliability.png": {
+      "working_bytes": 87260,
+      "working_sha256": "58207e63ad51fb32f4f0ba117d69095bba4edb2557b830dae76b164eac5582be",
+      "git_sha256": "58207e63ad51fb32f4f0ba117d69095bba4edb2557b830dae76b164eac5582be"
+    },
+    "peptide_dp/results/noise_peaks_accuracy.png": {
+      "working_bytes": 30985,
+      "working_sha256": "1d406287ecac1a6c161b069a253eb58d11a4164aeda9571dd3821df5f727f80f",
+      "git_sha256": "1d406287ecac1a6c161b069a253eb58d11a4164aeda9571dd3821df5f727f80f"
+    },
+    "peptide_dp/results/parameter_sweeps.csv": {
+      "working_bytes": 1181,
+      "working_sha256": "b52eb906cad20a5095b95b428f021e810ac0637ad543d791062acd928f96eeb0",
+      "git_sha256": "cb2476639131e0a976e322d2fb8666353db9cafb4419e3401d6a0cc6f5a184ab"
+    },
+    "peptide_dp/results/parameter_sweeps.md": {
+      "working_bytes": 1472,
+      "working_sha256": "3b2527e8057af9a0e5aa7d9ede3335a89e6532fd4f927d45c198459f62e1830d",
+      "git_sha256": "4bbc11721bd935ea0dc52e6816806a0e08fc7f70f5e3fa6757af390ef7765e6c"
+    },
+    "peptide_dp/results/presentation_validation.json": {
+      "working_bytes": 4974,
+      "working_sha256": "9a1bc8cd5e0adf0a04b162bfdeb2e26abdbfc9595b62b79071ceb541e731336e",
+      "git_sha256": "9a1bc8cd5e0adf0a04b162bfdeb2e26abdbfc9595b62b79071ceb541e731336e"
+    },
+    "peptide_dp/results/scoring_accuracy.png": {
+      "working_bytes": 31765,
+      "working_sha256": "9f69e11b71934b0d10aa44ec6fbc8f4f7f97d1f62900dc8383af584fdd61e55b",
+      "git_sha256": "9f69e11b71934b0d10aa44ec6fbc8f4f7f97d1f62900dc8383af584fdd61e55b"
+    },
+    "peptide_dp/results/training_environment.json": {
+      "working_bytes": 147,
+      "working_sha256": "c8d8aa7a83363e6afc0d09271128ccfbdb705fbc72ac1c42a83ee4a25d5e1b5f",
+      "git_sha256": "3e861a880e8e5e27d6505da30521eeafc419e4e4d971bb712ce6281ed06e45f6"
+    },
+    "peptide_dp/run_all_checks.py": {
+      "working_bytes": 1052,
+      "working_sha256": "9df8fa1788e1c1235b66340b09f2075c74d4ced4d8d9d0ad64eb697fc2cbdceb",
+      "git_sha256": "3c63d7d2c69e291faedbff59d55c02f8c35c28aa2792514ad358fa624eec322d"
+    },
+    "peptide_dp/simulator.py": {
+      "working_bytes": 2621,
+      "working_sha256": "241de34e1a3fb48797dfe71d0c8fa29e791333a18d84372c197aef096cd5791d",
+      "git_sha256": "768b0a4efcd0de25455d88e9b7b7fd278fd34babd47298ff021449dbde3d2bb5"
+    },
+    "peptide_dp/tests/test_project.py": {
+      "working_bytes": 2268,
+      "working_sha256": "1755f7b066781655014c987d0a3f7320f2b815041f70681307904c000557742f",
+      "git_sha256": "ef88a9278bbae001112582946fa671013d24cab686dd038dc9a0efaf5ba838b8"
+    },
+    "peptide_dp/tests/test_regressions.py": {
+      "working_bytes": 8711,
+      "working_sha256": "1a1be10bc46ea7f360e723aac2e7541a63fb0a3fbc891799dbc0dd02aa37c560",
+      "git_sha256": "73a87f7ad0e1e2948b7caaada75aa2a74f444de4193319e79416f6f437231f85"
+    },
+    "requirements-training.txt": {
+      "working_bytes": 102,
+      "working_sha256": "61687fc79c1d0b5a5beead0d770c1c4ff6a0925bad7efa1a7da3095e33509390",
+      "git_sha256": "bf04382cbc07f697c807b8431f35e2dbee1d3c18f9c1d361f2d7639186974054"
+    },
+    "requirements.txt": {
+      "working_bytes": 195,
+      "working_sha256": "4aa4c575a31d9c043945fb902bc2839f13401aec15cf663c2d24748a5d21008c",
+      "git_sha256": "5f78ab52ca4fdc56c3c7077eed6be87827573e2e7e30a46ec3e47212b6df2372"
+    },
+    "tools/build_audit.py": {
+      "working_bytes": 16541,
+      "working_sha256": "1ea0ea33a321be3c44f2f23f89d5de485623207a57eaae965a061538c6cb93d8",
+      "git_sha256": "d192c2b10f5d1a10ef0cb8103e27e83f14ff193bc7fa8d7861763dd015278c40"
+    },
+    "tools/build_content.py": {
+      "working_bytes": 8233,
+      "working_sha256": "8ff61b32dcceab52b9f84b10e35e40215c1e13f12e775a7d482f26a85802ab31",
+      "git_sha256": "4035a46c8e0dd420ecb95eb28d3b8e21270d89ea12bc7c8e105170f29b1a27c9"
+    },
+    "tools/build_guides.py": {
+      "working_bytes": 2573,
+      "working_sha256": "9d283706fb0f84762579457a86318ee0e9d88236e3a208eeb91b225455b836fa",
+      "git_sha256": "3121b71b9f61d5a34a4baafcd48d88691e77a2e9db810fd6732b640b0adb373a"
+    },
+    "tools/build_slides.mjs": {
+      "working_bytes": 4324,
+      "working_sha256": "230d7747cb0126c4dbcf7d1ed42a0c0535965fca9b32f4c04f7e48888781150a",
+      "git_sha256": "a83913415a84cafa75c6adefe8e2e32205b15f0aabf390f6cc32585db88b6291"
+    },
+    "tools/finalize_slides.mjs": {
+      "working_bytes": 1766,
+      "working_sha256": "2f0b15ee39d36697d74373378276b58005bdf853c3d8374067f8383c341524ac",
+      "git_sha256": "c91f41ee0cce6e92c4fccfcdd9b3f08b63954bc146a7f70e92255adf22871bf4"
+    },
+    "tools/make_figures.py": {
+      "working_bytes": 2440,
+      "working_sha256": "e90bb62d9439781da7cc7147cee8640fd2cd4be36a010693cea075e1916c83fb",
+      "git_sha256": "2906850d82d0aac04b6b136ee5fadec7c8583966570a66bc1e3508d89f6805a1"
+    },
+    "tools/package_submission.py": {
+      "working_bytes": 3320,
+      "working_sha256": "91b097f9a83af5f4f77c06fbe670aad1b4ba23ae889177ae498e3c63648cee13",
+      "git_sha256": "01bea23c22d03212d80d51a756f809b73020b04bc74a66e64e25d90f181e52e3"
+    }
+  },
+  "original_submission_zip": {
+    "bytes": 1580941,
+    "sha256": "9e873dc48e0ff5a1995d5d87403a01cf31155ca45c29fa7a9fbabcca1fabcaa8",
+    "preservation": "Original local bytes retained in ignored build/handoff_backup; published source ZIP is refreshed with handoff materials."
+  }
+}

@@ -8,7 +8,11 @@ from .tests.test_project import run as run_tests
 from .experiments import run_smoke
 from .brute_force import stress_test
 if __name__=='__main__':
-    check_imports(); run_tests(); print('Unit checks: PASS')
+    import unittest
+    check_imports();run_tests()
+    suite=unittest.defaultTestLoader.discover(str(__import__('pathlib').Path(__file__).parent/'tests'))
+    if not unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful():raise SystemExit(1)
+    print('Unit checks: PASS')
     if not stress_test(): raise SystemExit('Brute-force comparison: FAIL')
     cases=run_smoke()
     if not all(row['test_passed'] for row in cases): raise SystemExit('Integration cases: FAIL')

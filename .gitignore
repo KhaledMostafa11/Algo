@@ -1,2 +1,11 @@
 __pycache__/
 *.py[cod]
+.venv/
+.env
+.cache/
+build/
+submission/*
+!submission/source_code.zip
+!submission/package_verification.json
+peptide_dp/data/raw/
+peptide_dp/ml/dataset.jsonl*
