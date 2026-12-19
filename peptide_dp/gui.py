@@ -33,8 +33,8 @@ COLORS = {
 def run_gui():
     root = tk.Tk()
     root.title("Peptide sequencing")
-    root.geometry("1180x1040")
-    root.minsize(900, 820)
+    root.geometry("1360x900")
+    root.minsize(1040, 700)
 
     root.configure(background=COLORS["background"])
     style = ttk.Style(root)
@@ -86,71 +86,92 @@ def run_gui():
     alternatives_var = tk.BooleanVar(value=False)
     status = tk.StringVar(value="Ready. Load an example or enter your own spectrum.")
 
-    setup = ttk.Frame(root, padding=(14, 8, 14, 8))
-    setup.pack(fill="x")
-    input_box = ttk.LabelFrame(setup, text="1. Spectrum", padding=10)
-    input_box.pack(fill="x", pady=(0, 8))
-    ttk.Label(input_box, text="Example").grid(row=0, column=0, sticky="w")
-    ttk.Combobox(input_box, textvariable=case_var, values=cases, state="readonly", width=22).grid(
-        row=0, column=1, padx=(6, 8), sticky="w")
-    ttk.Button(input_box, text="Load sample", command=lambda: load_sample()).grid(row=0, column=2, sticky="w")
-    ttk.Button(input_box, text="Open JSON...", command=lambda: choose_file()).grid(row=0, column=3, padx=(6, 0), sticky="w")
-    ttk.Label(input_box, text="Precursor mass W").grid(row=1, column=0, sticky="w", pady=(9, 0))
-    ttk.Entry(input_box, textvariable=w_var, width=13).grid(row=1, column=1, padx=(6, 8), sticky="w", pady=(9, 0))
-    ttk.Label(input_box, text="Observed fragment masses (comma separated)").grid(
-        row=1, column=2, columnspan=2, sticky="w", pady=(9, 0))
-    ttk.Entry(input_box, textvariable=peaks_var).grid(row=2, column=0, columnspan=4, sticky="ew", pady=(4, 0))
-    ttk.Label(input_box, text="W is the total peptide mass; each peak is a measured fragment mass.",
-              style="Hint.TLabel").grid(row=3, column=0, columnspan=4, sticky="w", pady=(4, 0))
-    input_box.columnconfigure(3, weight=1)
+    body = ttk.Frame(root, padding=(12, 12, 12, 8))
+    body.pack(fill="both", expand=True)
+    sidebar_shell = ttk.Frame(body, width=360)
+    sidebar_shell.pack(side="left", fill="y", padx=(0, 12))
+    sidebar_shell.pack_propagate(False)
+    side_canvas = tk.Canvas(sidebar_shell, background=COLORS["background"], highlightthickness=0, width=340)
+    side_scroll = ttk.Scrollbar(sidebar_shell, orient="vertical", command=side_canvas.yview)
+    side_canvas.configure(yscrollcommand=side_scroll.set)
+    side_canvas.pack(side="left", fill="both", expand=True)
+    side_scroll.pack(side="right", fill="y")
+    sidebar = ttk.Frame(side_canvas)
+    sidebar_window = side_canvas.create_window((0, 0), window=sidebar, anchor="nw")
 
-    options = ttk.LabelFrame(setup, text="2. Method", padding=10)
+    def update_sidebar(_event=None):
+        side_canvas.configure(scrollregion=side_canvas.bbox("all"))
+        side_canvas.itemconfigure(sidebar_window, width=side_canvas.winfo_width())
+
+    sidebar.bind("<Configure>", update_sidebar)
+    side_canvas.bind("<Configure>", update_sidebar)
+    main_area = ttk.Frame(body)
+    main_area.pack(side="left", fill="both", expand=True)
+    actions = ttk.Frame(sidebar_shell, padding=(5, 8, 5, 2))
+    actions.pack(side="bottom", fill="x")
+    ttk.Button(actions, text="Run", style="Accent.TButton", command=lambda: run_solver()).pack(
+        fill="x", pady=(0, 5))
+    ttk.Button(actions, text="Run all examples", command=lambda: run_all()).pack(fill="x")
+
+    input_box = ttk.LabelFrame(sidebar, text="1. Spectrum", padding=10)
+    input_box.pack(fill="x", pady=(0, 8))
+    ttk.Label(input_box, text="Example spectrum").grid(row=0, column=0, sticky="w")
+    ttk.Combobox(input_box, textvariable=case_var, values=cases, state="readonly", width=25).grid(
+        row=1, column=0, sticky="ew", pady=(3, 7))
+    sample_buttons = ttk.Frame(input_box)
+    sample_buttons.grid(row=2, column=0, sticky="ew")
+    ttk.Button(sample_buttons, text="Load sample", command=lambda: load_sample()).pack(side="left", fill="x", expand=True)
+    ttk.Button(sample_buttons, text="Open JSON...", command=lambda: choose_file()).pack(side="left", fill="x", expand=True, padx=(5, 0))
+    ttk.Label(input_box, text="Precursor mass W").grid(row=3, column=0, sticky="w", pady=(9, 0))
+    ttk.Entry(input_box, textvariable=w_var, width=14).grid(row=4, column=0, sticky="ew", pady=(3, 7))
+    ttk.Label(input_box, text="Fragment masses (comma separated)").grid(row=5, column=0, sticky="w")
+    ttk.Entry(input_box, textvariable=peaks_var).grid(row=6, column=0, sticky="ew", pady=(3, 4))
+    ttk.Label(input_box, text="W is the precursor mass. Peaks are measured fragments.",
+              style="Hint.TLabel", wraplength=300).grid(row=7, column=0, sticky="w")
+    input_box.columnconfigure(0, weight=1)
+
+    options = ttk.LabelFrame(sidebar, text="2. Method", padding=10)
     options.pack(fill="x", pady=(0, 8))
     ttk.Label(options, text="Algorithm").grid(row=0, column=0, sticky="w")
-    ttk.Combobox(options, textvariable=algo, values=("clean", "scored"), state="readonly", width=10).grid(
-        row=0, column=1, padx=(6, 14), sticky="w")
-    ttk.Label(options, text="Tolerance delta").grid(row=0, column=2, sticky="w")
-    ttk.Entry(options, textvariable=delta_var, width=7).grid(row=0, column=3, padx=(6, 0), sticky="w")
-    ttk.Label(options, text="Clean lists valid candidates. Scored ranks paths using the score below.",
-              style="Hint.TLabel").grid(row=1, column=0, columnspan=4, sticky="w", pady=(5, 7))
-    ttk.Label(options, text="Mass convention").grid(row=2, column=0, sticky="w")
-    ttk.Combobox(options, textvariable=model_var, values=("physical", "approximate"), state="readonly", width=12).grid(
-        row=2, column=1, padx=(6, 0), sticky="w")
-    ttk.Label(options, text="Path score").grid(row=3, column=0, sticky="w", pady=(5, 0))
-    ttk.Combobox(options, textvariable=score_name, values=list(SCORES), state="readonly", width=12).grid(
-        row=3, column=1, padx=(6, 0), sticky="w", pady=(5, 0))
-    ttk.Label(options, text="Candidate-set estimate").grid(row=4, column=0, sticky="w", pady=(5, 0))
+    ttk.Combobox(options, textvariable=algo, values=("clean", "scored"), state="readonly", width=18).grid(
+        row=1, column=0, sticky="ew", pady=(3, 5))
+    ttk.Label(options, text="Clean lists valid paths. Scored ranks them.", style="Hint.TLabel",
+              wraplength=300).grid(row=2, column=0, sticky="w", pady=(0, 6))
+    ttk.Label(options, text="Tolerance delta").grid(row=3, column=0, sticky="w")
+    ttk.Entry(options, textvariable=delta_var, width=10).grid(row=4, column=0, sticky="ew", pady=(3, 5))
+    ttk.Label(options, text="Mass convention").grid(row=5, column=0, sticky="w")
+    ttk.Combobox(options, textvariable=model_var, values=("physical", "approximate"),
+                 state="readonly", width=18).grid(row=6, column=0, sticky="ew", pady=(3, 5))
+    ttk.Label(options, text="Path score").grid(row=7, column=0, sticky="w")
+    ttk.Combobox(options, textvariable=score_name, values=list(SCORES), state="readonly", width=18).grid(
+        row=8, column=0, sticky="ew", pady=(3, 5))
+    ttk.Label(options, text="Candidate-set estimate").grid(row=9, column=0, sticky="w")
     ttk.Combobox(options, textvariable=confidence_model,
                  values=("Synthetic (default)", "Real pilot (experimental)"),
-                 state="readonly", width=21).grid(row=4, column=1, columnspan=3, padx=(6, 0), sticky="w", pady=(5, 0))
-    ttk.Label(options, text="This estimate is not sequencing accuracy.", style="Hint.TLabel").grid(
-        row=5, column=0, columnspan=4, sticky="w", pady=(4, 0))
+                 state="readonly", width=23).grid(row=10, column=0, sticky="ew", pady=(3, 4))
+    ttk.Label(options, text="This estimate is not sequencing accuracy.", style="Hint.TLabel",
+              wraplength=300).grid(row=11, column=0, sticky="w")
+    options.columnconfigure(0, weight=1)
 
-    simulation = ttk.LabelFrame(setup, text="Optional: make a test spectrum", padding=8)
-    simulation.pack(fill="x")
-    ttk.Label(simulation, text="Peptide").pack(side="left")
-    ttk.Entry(simulation, textvariable=peptide, width=10).pack(side="left", padx=(5, 14))
-    ttk.Label(simulation, text="Missing peaks").pack(side="left")
-    ttk.Entry(simulation, textvariable=missing_var, width=5).pack(side="left", padx=(5, 14))
-    ttk.Label(simulation, text="Extra noise peaks").pack(side="left")
-    ttk.Entry(simulation, textvariable=noise_var, width=5).pack(side="left", padx=5)
-    ttk.Button(simulation, text="Simulate", command=lambda: simulate()).pack(side="left", padx=(8, 0))
+    simulation = ttk.LabelFrame(sidebar, text="Test spectrum", padding=10)
+    simulation.pack(fill="x", pady=(0, 8))
+    ttk.Label(simulation, text="Peptide").grid(row=0, column=0, sticky="w")
+    ttk.Entry(simulation, textvariable=peptide, width=12).grid(row=1, column=0, sticky="ew", pady=(3, 5))
+    ttk.Label(simulation, text="Missing peaks").grid(row=2, column=0, sticky="w")
+    ttk.Entry(simulation, textvariable=missing_var, width=8).grid(row=3, column=0, sticky="ew", pady=(3, 5))
+    ttk.Label(simulation, text="Extra noise peaks").grid(row=4, column=0, sticky="w")
+    ttk.Entry(simulation, textvariable=noise_var, width=8).grid(row=5, column=0, sticky="ew", pady=(3, 6))
+    ttk.Button(simulation, text="Simulate", command=lambda: simulate()).grid(row=6, column=0, sticky="ew")
+    simulation.columnconfigure(0, weight=1)
 
-    actions = ttk.Frame(root, padding=(14, 2, 14, 8))
-    actions.pack(fill="x")
-    ttk.Button(actions, text="Run", style="Accent.TButton", command=lambda: run_solver()).pack(side="left")
-    ttk.Button(actions, text="Run all", command=lambda: run_all()).pack(side="left", padx=6)
-
-    content = ttk.Frame(root, padding=(14, 0, 14, 8))
-    content.pack(fill="both", expand=True)
-    graph_box = ttk.LabelFrame(content, text="3. Spectrum graph", padding=6)
-    results_box = ttk.LabelFrame(content, text="4. Results and working", padding=6)
-    graph_box.pack(side="left", fill="both", expand=True, padx=(0, 6))
-    results_box.pack(side="left", fill="both", expand=True, padx=(6, 0))
-    graph_canvas = tk.Canvas(graph_box, background=COLORS["white"], height=130, highlightthickness=0)
+    graph_box = ttk.LabelFrame(main_area, text="3. Spectrum graph", padding=8)
+    graph_box.pack(fill="x", pady=(0, 8))
+    graph_canvas = tk.Canvas(graph_box, background=COLORS["white"], height=230, highlightthickness=0)
     graph_canvas.pack(fill="both", expand=True)
     ttk.Checkbutton(graph_box, text="Show alternative links (can be dense)", variable=alternatives_var,
                     command=lambda: redraw_graph()).pack(anchor="w", pady=(4, 0))
+    results_box = ttk.LabelFrame(main_area, text="4. Results and working", padding=8)
+    results_box.pack(fill="both", expand=True)
     tabs = ttk.Notebook(results_box)
     tabs.pack(fill="both", expand=True)
     summary_tab = ttk.Frame(tabs, padding=6)

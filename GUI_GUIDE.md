@@ -6,14 +6,14 @@ Run the app from the repository folder:
 python main.py --gui
 ```
 
-The window opens with `demo_clean.json` selected, loaded, and solved so the graph and candidate list are visible right away. The interface uses a dark teal heading, light work area, and restrained accent colors to keep controls and results easy to read. The GUI shows the DP solving process; it does not train a model.
+The window opens with `demo_clean.json` selected, loaded, and solved so the graph and candidate list are visible right away. Spectrum and method controls are grouped in a scrollable left panel; the graph and result tabs stay visible on the right. The interface uses a dark teal heading and a light work area. The GUI shows the DP solving process; it does not train a model.
 
 ## The four steps in the window
 
 - **1. Spectrum**: select a bundled example and press `Load sample`, open a single-spectrum JSON, or enter precursor mass **W** and comma-separated fragment masses. The GUI does not open MGF files or the full pilot list directly. `demo_real.json` is a real Casanovo pilot spectrum; the other examples are teaching cases.
 - **2. Method**: `clean` lists valid candidates. `scored` ranks paths using the selected path score. **Tolerance delta** is the full mass tolerance width; the default 0.1 Da allows a difference up to 0.05 Da. Keep the sample's **Mass convention** when solving a prepared example. The candidate-set estimate is not sequencing accuracy: the synthetic option is calibrated on simulated data, and the real-pilot option is experimental.
 - **Optional: make a test spectrum**: enter a peptide and choose how many peaks to omit or add as noise, then press `Simulate`.
-- **Run** solves the current spectrum. **Run all** checks the bundled examples against their known simulated answers.
+- **Run** solves the current spectrum. **Run all examples** checks the bundled examples against their known simulated answers.
 
 ## Results
 
