@@ -16,7 +16,7 @@ The prepared examples and JSON confidence model work offline. Initial sample `de
 - `demo_noisy.json`: PEPTIDE with four added noise observations. Compare clean with scored to explain the different coverage assumptions.
 - `demo_missing.json`: ACD with a missing cleavage, yielding multi-residue ambiguity. Length three is outside the confidence-training scope.
 - `demo_ambiguous.json`: ILIL with a missing cleavage, showing mass-identical alternatives and possible truncation.
-- `demo_real.json`: an actual processed experimental sample. Confidence is suppressed with a domain warning.
+- `demo_real.json`: an actual processed experimental sample. Synthetic-model confidence is suppressed with a domain warning. The separate real-pilot selector can show an experimental score and marks this training scan in-sample.
 
 Exact current candidate previews, counts and truncation are generated in `peptide_dp/results/demo_expected.json`. Avoid claiming any arbitrary first string is top-1.
 
@@ -30,7 +30,7 @@ Exact current candidate previews, counts and truncation are generated in `peptid
 
 **1:20-1:50:** Load `demo_noisy.json` and compare clean/scored. Selecting the filename alone does not load it: press Load sample, then Run. Show `demo_missing.json` to explain missing evidence and longer labels.
 
-**1:50-2:20:** Load `demo_real.json` in physical/scored mode. Explain metadata conversion, unknown fragment charges and the explicit suppression of uncalibrated experimental confidence.
+**1:50-2:20:** Load `demo_real.json` in physical/scored mode. Explain metadata conversion, unknown fragment charges and why synthetic confidence is suppressed. If showing `Real pilot (experimental)`, point out the 8 positive groups, worse-than-prevalence grouped CV Brier, and in-sample warning. Do not call that score validated confidence.
 
 **2:20-2:40:** For the numerical M example, load legacy `clean.json`, approximate convention, clean mode and delta .1. Highlight M(1,0), M(1,2), cross edge x1->y2 and ACD.
 

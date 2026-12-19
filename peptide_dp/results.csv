@@ -1,7 +1,7 @@
 case,algorithm,found,correct,expected_recovery,test_passed,runtime_seconds
-clean.json,clean,ACD,True,True,True,0.0002105003222823143
-clean.json,scored,ACD,True,True,True,0.00018220022320747375
-missing.json,clean,ACD|ADC|AMS|ASM,True,True,True,0.00011700019240379333
-missing.json,scored,ACD|ADC|AMS|ASM,True,True,True,7.720012217760086e-05
-noisy.json,clean,,False,False,True,0.00025200005620718
-noisy.json,scored,ACD,True,True,True,0.00017879996448755264
+clean.json,clean,ACD,True,True,True,0.00019989997963421047
+clean.json,scored,ACD,True,True,True,0.00024610001128166914
+missing.json,clean,ACD|ADC|AMS|ASM,True,True,True,0.0001647999742999673
+missing.json,scored,ACD|ADC|AMS|ASM,True,True,True,0.00020959999528713524
+noisy.json,clean,,False,False,True,0.00046770001063123345
+noisy.json,scored,ACD,True,True,True,0.00035829999251291156

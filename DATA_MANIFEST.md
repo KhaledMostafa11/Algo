@@ -118,6 +118,19 @@ Restore raw working path `peptide_dp/data/raw/casanovo_sample.mgf` from the trac
 
 Large source investigated, not downloaded: https://zenodo.org/records/6791263 , archive size 2408256469 bytes. MassIVE MSV000090982 was investigated, not imported as a complete dataset. No multi-gigabyte archive or Casanovo neural weights are committed.
 
+## New branch diagnostics
+
+No new spectra were added. On `real-data-improvements`, the opt-in Top-K comparison, real-pilot audit, and separate experimental fit are:
+
+| Artifact | Size | SHA-256 | Scope |
+|---|---:|---|---|
+| `peptide_dp/results/topk_experiment.json` | 1,074 bytes | `0fee0757669b305faeb8706985b0980b65ec6f64db9b1fb70eb97d2c96bb46fb` | Replayed frozen synthetic test groups and existing real pilot; no training or data changes |
+| `peptide_dp/results/real_failure_audit.md` | 3,384 bytes | `e5b59ff6acc326c9fab4e3656b106d48ae90ffecc9a6a8936c8261cb01039b3a` | Diagnostic interpretation of existing 103-spectrum pilot |
+| `peptide_dp/ml/confidence_model_real_pilot.json` | 4,157 bytes | `7f3256ab13cb6418ab70e6b2e749e7b0d69fdfa0efb39b46eee6eaa323497bf1` | Separate experimental logistic fit on 102 nonempty real feature rows; 8 positives |
+| `peptide_dp/results/real_model_evaluation.json` | 1,526 bytes | `24f3605ee63c04c61c68f8cce8b44288f949c4667119833a46fea332ed90e92a` | Four-fold peptide-group CV; Brier compared with fold prevalence |
+
+Reproduce the comparison after restoring the ignored synthetic working table: `python tools/restore_handoff_data.py`, then `python tools/compare_topk.py`. The real pilot is reused diagnostic data, not an independent validation set.
+
 ## What is excluded and why
 
 - `.venv/`, `__pycache__/`, `.cache/`, environment/credential files: not project artifacts.
@@ -125,7 +138,7 @@ Large source investigated, not downloaded: https://zenodo.org/records/6791263 , 
 - `peptide_dp/ml/dataset.jsonl*`: ignored working copies/temp generation; exact published copy lives in data/handoff/synthetic_ml.jsonl.gz.
 - `peptide_dp/data/raw/`: ignored working acquisition duplicates; the permitted small exact sample is tracked in data/handoff/.
 - Most `submission/*`: local convenience duplicate PDFs/guides. Canonical report/presentation are tracked under peptide_dp/deliverables/. Only source_code.zip and package_verification.json are exceptions and published.
-- No separately fitted baseline model files, raw per-row synthetic spectra, real-only/mixed estimator, fitted real calibrator or larger raw benchmark exist. Use documented reproduction rather than guessing filenames.
+- The frozen baseline has no separately saved prevalence/score-only estimator or real calibrator. This branch adds a separate experimental real-pilot fit, but no validated real calibrator or larger raw benchmark. Raw per-row synthetic spectra are not stored. Use documented reproduction rather than guessing filenames.
 
 ## Published source ZIP and checksum self-reference
 

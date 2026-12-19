@@ -1,0 +1,53 @@
+{
+  "model": "real_pilot_logistic_experimental",
+  "source_sha256": "2299e64aa193af37d24deae5befb400f9120364a2db7b362e679ac07c89da721",
+  "all_rows": 103,
+  "fit_rows": 102,
+  "positives": 8,
+  "negative_rows": 94,
+  "groups": 99,
+  "positive_groups": 8,
+  "validation": "4-fold grouped by I/L-normalized peptide; no peptide group crosses folds",
+  "model_brier": 0.08243641430205331,
+  "training_fold_prevalence_brier": 0.07228173199638592,
+  "beats_prevalence_baseline": false,
+  "folds": [
+    {
+      "fold": 1,
+      "training_rows": 76,
+      "training_positives": 6,
+      "training_groups": 74,
+      "held_out_rows": 26,
+      "held_out_positives": 2,
+      "held_out_groups": 25
+    },
+    {
+      "fold": 2,
+      "training_rows": 76,
+      "training_positives": 6,
+      "training_groups": 74,
+      "held_out_rows": 26,
+      "held_out_positives": 2,
+      "held_out_groups": 25
+    },
+    {
+      "fold": 3,
+      "training_rows": 77,
+      "training_positives": 6,
+      "training_groups": 75,
+      "held_out_rows": 25,
+      "held_out_positives": 2,
+      "held_out_groups": 24
+    },
+    {
+      "fold": 4,
+      "training_rows": 77,
+      "training_positives": 6,
+      "training_groups": 74,
+      "held_out_rows": 25,
+      "held_out_positives": 2,
+      "held_out_groups": 25
+    }
+  ],
+  "interpretation": "Only eight positive peptide groups are available. Treat the fit and its scores as exploratory; no real-data calibration claim is supported."
+}

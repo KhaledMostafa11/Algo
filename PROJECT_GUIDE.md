@@ -173,7 +173,7 @@ ROC-AUC measures ranking; PR-AUC emphasizes positives. Brier measures squared pr
 
 The pinned Casanovo example contains 128 annotated MGF spectra. Excluding 25 modified/unsupported annotations leaves 103 spectra and 3,863 retained peaks. Only 283,459 bytes were downloaded. The investigated Zenodo archive is 2.4 GB and was not downloaded. This convenience pilot falls below the 500-2,000 target; original species/run provenance was not established here. Preserve the Apache-2.0 license and attribution in `data/CASANOVO_LICENSE.txt` and `real_metadata.json`.
 
-Preprocessing neutralizes precursor m/z from metadata charge, applies fixed mass bounds, retains the strongest 40 peaks and normalizes intensity. It never uses truth to select b/y evidence. Unknown fragment charges, losses and isotopes remain noise. Annotation use is limited to eligibility, labels and overlap checking. Zero training/validation peptide overlaps were found. The pilot is external, never used for selection. Eight positives in this small convenience population do not justify a reliable real/mixed fit, so none is claimed.
+Preprocessing neutralizes precursor m/z from metadata charge, applies fixed mass bounds, retains the strongest 40 peaks and normalizes intensity. It never uses truth to select b/y evidence. Unknown fragment charges, losses and isotopes remain noise. Annotation use is limited to eligibility and labels. The frozen baseline kept the pilot external. A later user-requested experimental logistic fit used the 102 nonempty pilot rows; grouped CV Brier was 0.0824 versus a 0.0723 prevalence baseline, so it is not a reliable real confidence model.
 
 ## 7. Original issues and corrections
 
@@ -192,7 +192,7 @@ Preprocessing neutralizes precursor m/z from metadata charge, applies fixed mass
 | Misleading accuracy terminology | Strict/I-L candidate-set recovery | Per-peptide CSVs |
 | Stale figures and results | Regenerate from measured artifacts | Final PDF/PPTX inspections |
 
-Useful original modules, function names, tests, legacy examples and GUI/CLI features remain the foundation. Physical mass support adapts graph inputs without replacing DP. No unnecessary Top-K engine was added.
+Useful original modules, function names, tests, legacy examples and GUI/CLI features remain the foundation. Physical mass support adapts graph inputs without replacing DP. A bounded experimental Top-K path union exists separately; the default solver remains one-path.
 
 ## 8. Understand final results
 
@@ -200,7 +200,7 @@ See `peptide_dp/results/parameter_sweeps.md` for every measured row and runtime.
 
 On 2,616 nonempty synthetic test rows, logistic Brier=.091613, ROC-AUC=.896239, PR-AUC=.964194 and classifier accuracy=.873853. Constant prevalence Brier=.167155; normalized-score Brier=.165926. The group-bootstrap 95% Brier interval is approximately .083-.102. Full precision/recall/F1, confusion matrices, class balance, reliability and coverage are in `ml/evaluation.json`.
 
-The real pilot recovered 8/103 references; one output was empty. On 102 nonempty outputs, logistic Brier=.848774, worse than constant prevalence=.571355 and normalized score=.435021. ROC-AUC=.765957 does not rescue poor probability calibration. The reliability figure explicitly shows this domain gap. Confidence filtering does not increase DP generation capability. No clinical or representative experimental validation follows.
+The real pilot recovered 8/103 references; one output was empty. On 102 nonempty outputs, the synthetic logistic Brier=.848774, worse than constant prevalence=.571355 and normalized score=.435021. Its ROC-AUC=.765957 does not rescue poor probability calibration. The separate pilot-trained model has four-fold grouped CV Brier=.0824, worse than its .0723 fold-prevalence baseline. Confidence filtering does not increase DP generation capability. No clinical or representative experimental validation follows.
 
 ## 9. Run and reproduce
 

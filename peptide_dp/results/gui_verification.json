@@ -2,5 +2,8 @@
   "confidence_displayed": true,
   "errors": [],
   "remaining_after_callbacks": 0,
-  "screenshot": "deliverables/gui_verified.png"
+  "screenshot": "deliverables/gui_verified.png",
+  "real_model_displayed": true,
+  "real_score_marked_in_sample": true,
+  "real_screenshot": "deliverables/gui_real_model_verified.png"
 }
