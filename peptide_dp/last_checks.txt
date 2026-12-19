@@ -7,43 +7,69 @@ M(0, 0) = 1: empty left and right paths
 M(1,0)=1 because M(0,0)=1 and x0 -> x1 is an edge
 M(1,2)=1 from M(1,0) and y2->y0
 Graph edge x0 -> x1: A
-Graph edge x0 -> y2: CA, SS, AC
-Graph edge x0 -> y0: FAA, AFA, CVS, VCS, CSV, SCV, WC, VSC, SVC, AAF, CW
+Graph edge x0 -> y2: AC, CA, SS
+Graph edge x0 -> y0: CW, WC, ACD, ADC, AMS, ASM, CAD, CDA, CEG, CGE, CSV, CVS, DAC, DCA, DSS, ECG, EGC, GCE, GEC, GMT, GTM, MAS, MGT, MSA, MTG, SAM, SCV, SDS, SMA, SSD, SVC, TGM, TMG, VCS, VSC
 Graph edge x1 -> y2: C
-Graph edge x1 -> y0: MS, DC, CD, SM
+Graph edge x1 -> y0: CD, DC, MS, SM
 Graph edge x2 -> y1: C
 Graph edge y2 -> y0: D
-clean.json   scored PASS table=[[1.0, 0.0, 2.0], [2.0, 0.0, 3.0], [0.0, 0.0, 0.0]] candidates=ACD correct=True
+clean.json   scored PASS table=[[0.0, -inf, 1.0], [1.0, -inf, 2.0], [-inf, -inf, -inf]] candidates=ACD correct=True
 Backtracking and DP steps:
-Q(0,0)=1 (reachable marker)
-Q(1,0) improved to 2.000 via x0 -> x1
-Q(0,2) improved to 2.000 via y2 -> y0
-Q(1,2) improved to 3.000 via y2 -> y0
+Q(0,0)=0; unreachable cells=-inf
+Q(1,0) improved to 1.000 via x0 -> x1
+Q(0,2) improved to 1.000 via y2 -> y0
+Q(1,2) improved to 2.000 via y2 -> y0
 missing.json clean  PASS table=[[1, 0], [1, 0]] candidates=ACD,ADC,AMS,ASM correct=True
 Backtracking and DP steps:
 M(0, 0) = 1: empty left and right paths
 M(1,0)=1 because M(0,0)=1 and x0 -> x1 is an edge
 Graph edge x0 -> x1: A
-Graph edge x0 -> y0: FAA, AFA, CVS, VCS, CSV, SCV, WC, VSC, SVC, AAF, CW
-Graph edge x1 -> y0: MS, DC, CD, SM
-missing.json scored PASS table=[[1.0, 0.0], [2.0, 0.0]] candidates=AMS,ADC,ACD,ASM correct=True
+Graph edge x0 -> y0: CW, WC, ACD, ADC, AMS, ASM, CAD, CDA, CEG, CGE, CSV, CVS, DAC, DCA, DSS, ECG, EGC, GCE, GEC, GMT, GTM, MAS, MGT, MSA, MTG, SAM, SCV, SDS, SMA, SSD, SVC, TGM, TMG, VCS, VSC
+Graph edge x1 -> y0: CD, DC, MS, SM
+missing.json scored PASS table=[[0.0, -inf], [1.0, -inf]] candidates=ACD,ADC,AMS,ASM correct=True
 Backtracking and DP steps:
-Q(0,0)=1 (reachable marker)
-Q(1,0) improved to 2.000 via x0 -> x1
+Q(0,0)=0; unreachable cells=-inf
+Q(1,0) improved to 1.000 via x0 -> x1
 noisy.json   clean  PASS (expected no recovery on noisy input) table=[[1, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]] candidates=- correct=False
 Backtracking and DP steps:
 M(0, 0) = 1: empty left and right paths
 Graph edge x0 -> x3: A
-Graph edge x0 -> y4: CA, SS, AC
-Graph edge x0 -> y0: FAA, AFA, CVS, VCS, CSV, SCV, WC, VSC, SVC, AAF, CW
+Graph edge x0 -> y4: AC, CA, SS
+Graph edge x0 -> y0: CW, WC, ACD, ADC, AMS, ASM, CAD, CDA, CEG, CGE, CSV, CVS, DAC, DCA, DSS, ECG, EGC, GCE, GEC, GMT, GTM, MAS, MGT, MSA, MTG, SAM, SCV, SDS, SMA, SSD, SVC, TGM, TMG, VCS, VSC
 Graph edge x3 -> y4: C
-Graph edge x3 -> y0: MS, DC, CD, SM
+Graph edge x3 -> y0: CD, DC, MS, SM
 Graph edge x4 -> y3: C
 Graph edge y4 -> y0: D
-noisy.json   scored PASS table=[[1.0, 0.0, 0.0, 0.0, 2.0], [0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0], [2.0, 0.0, 0.0, 0.0, 3.0], [0.0, 0.0, 0.0, 0.0, 0.0]] candidates=ACD correct=True
+noisy.json   scored PASS table=[[0.0, -inf, -inf, -inf, 1.0], [-inf, -inf, -inf, -inf, -inf], [-inf, -inf, -inf, -inf, -inf], [1.0, -inf, -inf, -inf, 2.0], [-inf, -inf, -inf, -inf, -inf]] candidates=ACD correct=True
 Backtracking and DP steps:
-Q(0,0)=1 (reachable marker)
-Q(3,0) improved to 2.000 via x0 -> x3
-Q(0,4) improved to 2.000 via y4 -> y0
-Q(3,4) improved to 3.000 via y4 -> y0
+Q(0,0)=0; unreachable cells=-inf
+Q(3,0) improved to 1.000 via x0 -> x3
+Q(0,4) improved to 1.000 via y4 -> y0
+Q(3,4) improved to 2.000 via y4 -> y0
 Integration cases: PASS
+test_all_short_labels_independent (test_regressions.RegressionTests.test_all_short_labels_independent) ... ok
+test_duplicate_pair_identity (test_regressions.RegressionTests.test_duplicate_pair_identity) ... ok
+test_exact_labels (test_regressions.RegressionTests.test_exact_labels) ... ok
+test_il (test_regressions.RegressionTests.test_il) ... ok
+test_invalid (test_regressions.RegressionTests.test_invalid) ... ok
+test_manual_physical (test_regressions.RegressionTests.test_manual_physical) ... ok
+test_mgf_conversion (test_regressions.RegressionTests.test_mgf_conversion) ... ok
+test_model_export_and_scope (test_regressions.RegressionTests.test_model_export_and_scope) ... ok
+test_no_truth_leak (test_regressions.RegressionTests.test_no_truth_leak) ... ok
+test_original_assertions (test_regressions.RegressionTests.test_original_assertions) ... ok
+test_partial_dataset_rejected (test_regressions.RegressionTests.test_partial_dataset_rejected) ... ok
+test_path_validation (test_regressions.RegressionTests.test_path_validation) ... ok
+test_random_missing (test_regressions.RegressionTests.test_random_missing) ... ok
+test_random_spectra_bruteforce (test_regressions.RegressionTests.test_random_spectra_bruteforce) ... ok
+test_returned_metadata (test_regressions.RegressionTests.test_returned_metadata) ... ok
+test_scored_bruteforce (test_regressions.RegressionTests.test_scored_bruteforce) ... ok
+test_scores (test_regressions.RegressionTests.test_scores) ... ok
+test_simulator_orientations (test_regressions.RegressionTests.test_simulator_orientations) ... ok
+test_single_and_empty (test_regressions.RegressionTests.test_single_and_empty) ... ok
+test_tolerance (test_regressions.RegressionTests.test_tolerance) ... ok
+test_truncation (test_regressions.RegressionTests.test_truncation) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.152s
+
+OK

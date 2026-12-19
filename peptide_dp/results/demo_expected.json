@@ -1,0 +1,60 @@
+[
+  {
+    "file": "demo_clean.json",
+    "preview": [
+      "PEPTIDE",
+      "PEPTLDE"
+    ],
+    "candidate_count": 2,
+    "truncated": false
+  },
+  {
+    "file": "demo_noisy.json",
+    "preview": [
+      "PEPTIDE",
+      "PEPTLDE"
+    ],
+    "candidate_count": 2,
+    "truncated": false
+  },
+  {
+    "file": "demo_missing.json",
+    "preview": [
+      "ACD",
+      "CAD",
+      "SSD"
+    ],
+    "candidate_count": 3,
+    "truncated": false
+  },
+  {
+    "file": "demo_ambiguous.json",
+    "preview": [
+      "IIII",
+      "IIIL",
+      "IILI",
+      "IILL",
+      "ILII",
+      "ILIL",
+      "ILLI",
+      "ILLL"
+    ],
+    "candidate_count": 16,
+    "truncated": false
+  },
+  {
+    "file": "demo_real.json",
+    "preview": [
+      "IAHYNKR",
+      "IAHYNKGV",
+      "IAHYNKVG",
+      "IAHYNQR",
+      "IAHYNQGV",
+      "IAHYNQVG",
+      "IAHYNAGR",
+      "IAHYNAGGV"
+    ],
+    "candidate_count": 48,
+    "truncated": false
+  }
+]

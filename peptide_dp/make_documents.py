@@ -1,65 +1,137 @@
-"""Generate the report and 14-slide presentation as PDFs."""
+"""Regenerate the seven-page report and 16:9 presentation PDF from final results.
+
+Run experiments, ML training and tools/build_content.py first. ReportLab is an
+optional authoring dependency; ordinary DP and saved-model inference use stdlib.
+"""
+import csv,json
 from pathlib import Path
-import csv
-from reportlab.lib.pagesizes import letter
+from html import escape
+from reportlab.lib import colors
 from reportlab.lib.styles import getSampleStyleSheet,ParagraphStyle
 from reportlab.platypus import SimpleDocTemplate,Paragraph,Spacer,Table,TableStyle,PageBreak,Image
 from reportlab.graphics.shapes import Drawing,Line,String,Circle
-from reportlab.lib import colors
 
-ROOT=Path(__file__).parent; OUT=ROOT/'deliverables'; OUT.mkdir(exist_ok=True)
-styles=getSampleStyleSheet(); styles.add(ParagraphStyle(name='Cover',parent=styles['Title'],alignment=1,spaceAfter=24)); styles.add(ParagraphStyle(name='Small',parent=styles['BodyText'],fontSize=9,leading=12))
+ROOT=Path(__file__).parent;OUT=ROOT/'deliverables'
+styles=getSampleStyleSheet()
+styles.add(ParagraphStyle(name='Body',fontName='Helvetica',fontSize=10,leading=14,spaceAfter=8))
+styles.add(ParagraphStyle(name='Equation',fontName='Courier',fontSize=8.5,leading=12,spaceAfter=6))
+styles.add(ParagraphStyle(name='Caption',fontName='Helvetica',fontSize=8,leading=10,spaceAfter=8))
+BLUE=colors.HexColor('#153e56')
+
 def footer(canvas,doc):
-    canvas.saveState(); canvas.setFont('Helvetica',8); canvas.drawString(40,22,'SBES 252 | Peptide sequencing project'); canvas.drawRightString(570,22,str(doc.page)); canvas.restoreState()
+    canvas.setFont('Helvetica',8);canvas.setFillColor(BLUE)
+    canvas.drawString(42,23,'SBES 252 - De novo peptide sequencing');canvas.drawRightString(doc.pagesize[0]-42,23,str(doc.page))
+
+def graph_drawing(width=500,height=100):
+    drawing=Drawing(width,height);xs=[25,110,195,280,365,465]
+    drawing.add(Line(xs[0],45,xs[-1],45,strokeColor=BLUE))
+    for x,label,m in zip(xs,['x0','x1','x2','y2','y1','y0'],['0','71.0371','132.0269','174.0463','235.0361','289.0732']):
+        drawing.add(Circle(x,45,4,fillColor=BLUE));drawing.add(String(x-7,64,label,fontSize=10));drawing.add(String(x-17,25,m,fontSize=8))
+    for a,b,aa in [(0,1,'A'),(1,3,'C'),(3,5,'D')]:
+        drawing.add(Line(xs[a],80,xs[b],80,strokeColor=colors.HexColor('#bb4e32')));drawing.add(String((xs[a]+xs[b])/2,87,aa,fontSize=10))
+    return drawing
+
+def table(data,widths=None,font=8):
+    t=Table(data,colWidths=widths,repeatRows=1,hAlign='LEFT')
+    t.setStyle(TableStyle([('FONTNAME',(0,0),(-1,-1),'Helvetica'),('FONTSIZE',(0,0),(-1,-1),font),('LEADING',(0,0),(-1,-1),font+3),('GRID',(0,0),(-1,-1),.3,colors.HexColor('#bac8cf')),('BACKGROUND',(0,0),(-1,0),colors.HexColor('#e7f0f4')),('VALIGN',(0,0),(-1,-1),'TOP'),('BOTTOMPADDING',(0,0),(-1,-1),5)]));return t
 
 def report():
-    doc=SimpleDocTemplate(str(OUT/'peptide_sequencing_report.pdf'),pagesize=letter,rightMargin=48,leftMargin=48,topMargin=48,bottomMargin=40); story=[Paragraph('De Novo Peptide Sequencing from Tandem Mass Spectra',styles['Cover']),Paragraph('SBES 252 | Dynamic programming in a biomedical application',styles['Normal']),Spacer(1,20)]
-    sections=[
-      ('Biomedical Problem Description','Proteins are chains of amino acids. Tandem mass spectrometry breaks peptide molecules at different bonds and measures the masses of the resulting charged fragments. A peak may represent a prefix or complementary suffix, and some fragments may be missing. De novo sequencing infers a peptide sequence from measured masses without requiring that it already appear in a protein database. This matters for novel peptides and sequences altered by biological processes.'),
-      ('Related Work','Database search compares observed spectra with theoretical spectra from known peptide sequences. It can identify known sequences efficiently, but cannot directly return a sequence absent from the database. Chen, Kao, Tepel, Rush, and Church (2001) model de novo sequencing as a path problem in an NC-spectrum graph. Their dynamic programming algorithm handles ambiguity between prefix and suffix ions and gives extensions for noisy data and modifications. Gutenbrunner et al. (2021) describe MaxNovo, a spectrum-graph method integrated into MaxQuant. It searches a weighted directed acyclic graph and combines node and edge weights with rewards for evidence such as complementary ions and protease compatibility.'),
-      ('Formal Problem Definition','Given total peptide mass W, observed ion masses w1 through wk, a mass tolerance delta, and residue masses, construct a graph with complementary nodes N_j and C_j. Their coordinates follow Chen et al.: cord(N0)=0, cord(C0)=W-18, cord(N_j)=w_j-1, and cord(C_j)=W-w_j. A valid reconstruction is a directed path from x0 to y0 that uses exactly one node from each complementary pair. The scored variant seeks a maximum-score path while allowing noisy peak pairs to be omitted.'),
-      ('DP Formulation','The paper defines M(i,j) to indicate whether compatible left and right paths exist from x0 to x_i and y_j to y0 while satisfying the one-node rule for covered indices. It initializes M(0,0)=1 and fills the table with four edge-based updates. For noisy data, Q(i,j) stores the maximum score for compatible partial paths, allowing peak pairs to be omitted. Q(0,0)=1 is a reachability marker, not a score contribution. The scored implementation stores predecessor cells and backtracks from the best final cross edge.'),
-      ('Correctness Argument','A known peptide produces increasing prefix masses and, under the paper’s coordinate transformation, a directed path. Complementary nodes encode the unresolved prefix/suffix interpretation. Each M transition adds an allowed edge and retains the exactly-one condition, so induction over increasing table indices shows every marked state represents compatible partial paths. Conversely, the last edge of a compatible pair must be one of the four recurrence extensions, so no valid state is missed. Backtracking reverses those transitions. Q applies the same reasoning with maximum scores and allows unused pairs.'),
-      ('Complexity Analysis','The four-rule M table has O(k^2)=O(|V|^2) time and space. Backtracking takes O(|V|) time for one path; the basic table method enumerates n paths in O(|V|^2+n|V|). The scored Q recurrence takes O(|V||E|) time and O(|V|^2) space. This implementation stores table predecessors and enumerates alternative witnesses; listing all candidates can take time proportional to the number of paths. It does not implement the paper’s optimized linear-space clean algorithm.'),
-      ('Experiments','The parameter sweep used 50 random peptides of length 5–8 with seed 252. At delta 0.1, scored Q recovered 40/50. At two added noise peaks, Q recovered 32/50 (64%) while clean M recovered 0/50. With three missing ions, recovery fell to 0/50. These are simulated tests, not instrument results. The lower table records the three fixed ACD examples; the noisy case is recovered by Q but not M.'),
-      ('Discussion & Limitations','Isoleucine and leucine have identical residue masses and remain ambiguous. The code follows the approximate coordinate offsets used in the 2001 paper. The simulator does not model isotope distributions, neutral losses, charge states, or the range of real instrument noise. Modified amino-acid detection is not implemented. The clean all-solution DFS can grow with the number of feasible paths; the paper’s optimized clean method is not included.'),
-      ('References','Chen, T., Kao, M.-Y., Tepel, M., Rush, J., & Church, G. M. (2001). A Dynamic Programming Approach to De Novo Peptide Sequencing via Tandem Mass Spectrometry. arXiv:cs/0101016. https://arxiv.org/abs/cs/0101016<br/><br/>Gutenbrunner, P., Kyriakidou, P., Welker, F., & Cox, J. (2021). Spectrum graph-based de-novo sequencing algorithm MaxNovo achieves high peptide identification rates in collisional dissociation MS/MS spectra. bioRxiv. https://doi.org/10.1101/2021.09.04.458985')]
-    for i,(title,body) in enumerate(sections):
-        if i in (2,4,6,7,8): story.append(PageBreak())
-        story.extend([Paragraph(title,styles['Heading2']),Paragraph(body,styles['BodyText']),Spacer(1,8)])
-        if title=='Formal Problem Definition':
-            drawing=Drawing(480,82); drawing.add(Line(20,34,460,34,strokeColor=colors.black))
-            for x,label,mass in zip([35,115,195,275,355,445],['x0','x1','y2','x2','y1','y0'],['0','71','132','174','235','289']):
-                drawing.add(Circle(x,34,4,fillColor=colors.HexColor('#2374ab'))); drawing.add(String(x-8,50,label,fontSize=8)); drawing.add(String(x-10,16,mass,fontSize=7))
-            drawing.add(String(20,1,'Sorted NC-spectrum graph for the ACD example (coordinates in Da)',fontSize=8)); story.append(drawing)
-        if title=='DP Formulation':
-            table=Table([['i\\j','0','1','2'],['0','1','0','0'],['1','1','0','1'],['2','0','0','0']],colWidths=[60]*4)
-            table.setStyle(TableStyle([('GRID',(0,0),(-1,-1),.5,colors.grey),('BACKGROUND',(0,0),(-1,0),colors.HexColor('#dce8f2')),('BACKGROUND',(0,0),(0,-1),colors.HexColor('#dce8f2')),('ALIGN',(0,0),(-1,-1),'CENTER')]))
-            story.extend([Paragraph('Worked M table for the clean ACD example',styles['Heading3']),table])
-        if title=='Experiments':
-            chart=ROOT/'results'/'noise_peaks_accuracy.png'
-            if chart.exists(): story.extend([Image(str(chart),width=300,height=169),Paragraph('Noise sweep chart: bars are 0, 2, 4, and 6 added peaks in that order; vertical values are recovery percentages. Exact values are in the table.',styles['Small'])])
-            with (ROOT/'results'/'parameter_sweeps.csv').open(encoding='utf-8') as stream: sweep=list(csv.DictReader(stream))
-            sweep_rows=[['Sweep','Value','Recovered','Accuracy','Time (s)']]+[[r['sweep'],r['value'],f"{r['recovered']}/{r['n']}",f"{r['accuracy_percent']}%",r['runtime_seconds']] for r in sweep]
-            tab=Table(sweep_rows,repeatRows=1,colWidths=[105,65,70,65,65]); tab.setStyle(TableStyle([('GRID',(0,0),(-1,-1),.35,colors.grey),('BACKGROUND',(0,0),(-1,0),colors.HexColor('#dce8f2')),('FONTSIZE',(0,0),(-1,-1),6)])); story.append(tab)
-    doc.build(story,onFirstPage=footer,onLaterPages=footer); return OUT/'peptide_sequencing_report.pdf'
+    OUT.mkdir(exist_ok=True);r=json.loads((ROOT/'ml/evaluation.json').read_text());m=r['synthetic_test'][r['selected_model']];real=r['real_pilot'];story=[]
+    def p(text,style='Body'):story.append(Paragraph(text,styles[style]))
+    def h(text):p(text,'Heading2')
+    def eq(text):p(escape(text),'Equation')
+    def page():story.append(PageBreak())
+    p('De Novo Peptide Sequencing from Tandem Mass Spectra','Title');p('Dynamic programming with optional supervised candidate-set confidence','Heading2')
+    h('1. Biomedical problem and related work')
+    p('Peptides are chains of amino-acid residues. Tandem mass spectrometry fragments many copies of a selected precursor ion and measures product-ion mass-to-charge ratios. De novo sequencing reconstructs residue order without requiring the exact sequence in a database. Missing fragment observations, uncertain prefix/suffix orientation and noise make reconstruction ambiguous. The application is biomedical because peptide identification supports protein characterization and the study of novel sequences. This project is a teaching implementation and has no clinical validation.')
+    p('Chen et al. [1] formulate reconstruction using complementary nodes and compatible left/right paths. Their basic Boolean table and scored noisy-data recurrence form our core. Their optimized clean algorithm and modification-detection extension are outside this implementation. MaxNovo [2] illustrates weighted spectrum-graph methods. Casanovo [3] learns spectrum-to-sequence mappings with a transformer. Our lightweight ML extension instead estimates the reliability of an existing DP candidate set.')
+    h('2. Formal problem definition')
+    p('Inputs are precursor mass W, observed fragment masses, optional intensities, a full tolerance width delta, a mass convention and the fixed residue mass table. Physical inputs use neutral W and singly charged fragment interpretations. Outputs include a graph, M or Q table, reconstructed paths, bounded sequence candidates and explicit truncation flags. Scored mode can additionally return synthetic-domain confidence. Ground truth is used only for evaluation and training labels.')
+    p('Clean reconstruction requires exactly one interpretation of each observed peak. Scored reconstruction permits omission of peak pairs and maximizes a finite edge-score sum. DP is appropriate because compatible partial paths share subproblems and optimal continuations depend on their endpoint state. Multiple solutions remain possible, including indistinguishable I/L alternatives.')
+    page();h('3. NC-spectrum graph and mass conventions')
+    p('For the original approximate model, endpoints are 0 and W-18, and peak w produces coordinates w-1 and W-w. For physical neutral precursor M, let H=1.007276466621 Da and water=18.010564684 Da. A measured singly charged peak f produces the following coordinates:')
+    eq('b interpretation = f-H; y interpretation = M+H-f; endpoint = M-water')
+    p('For a b-ion f=prefix+H, the first expression equals prefix residue mass. For a y-ion f=suffix+water+H, the second equals M-suffix-water=prefix. Precursor metadata converts m/z to neutral mass by M=z*(m/z-H). No reference sequence is needed for this conversion.')
+    p('Each peak pair is sorted into low/high coordinates. Low coordinates are ordered with a deterministic identity tie-break, and high coordinates use the reversed SAME pair order. Thus x_i and y_i retain the same original peak identity even at equal coordinates. Edges require increasing coordinate, different source peak identities, gap below 400 Da and a matching residue string.')
+    eq('abs(sum(residue masses in label) - edge gap) <= delta/2 + 1e-8 Da')
+    p('The exact bounded label catalogue enumerates every ordered residue string up to the supported mass ceiling, preserving I/L alternatives. Binary search finds all matches; it never accumulates rounded residue bins. Supported h is at most 400 Da and delta is in (0,2] Da. The label catalogue size depends on h and the residue alphabet, and should not be treated as a universal constant for larger mass ceilings.')
+    h('Verified ACD worked example (legacy approximate convention)');story.append(graph_drawing())
+    p('W=307.0732; peaks 72.0371 and 175.0463. The path x0, x1, y2, y0 spells ACD. Node labels and coordinates above come from the final graph implementation. Physical-model synthetic and experimental evaluations use the exact conversion above.','Caption')
+    page();h('4. Dynamic programming formulation')
+    p('M(i,j)=1 iff compatible paths x0 to x_i and y_j to y0 cover exactly one of x_p,y_p for every required index through max(i,j). Base M(0,0)=1; all other cells start at zero. Initialize M(1,0) from edge x0 to x1 and M(0,1) from y1 to y0. For j=2..k and i=0..j-2:')
+    for line in ['M(i,j-1) and E(x_i,x_j)       => M(j,j-1)=1','M(i,j-1) and E(y_j,y_(j-1))   => M(i,j)=1','M(j-1,i) and E(x_(j-1),x_j)   => M(j,i)=1','M(j-1,i) and E(y_j,y_i)       => M(j-1,j)=1']:eq(line)
+    story.append(table([['i / j','0','1','2'],['0','1','0','0'],['1','1','0','1'],['2','0','0','0']],[60]*4,10))
+    p('For ACD, edge x0 to x1 marks M(1,0). Extending the right arm y2 to y0 marks M(1,2); cross edge x1 to y2 joins the arms. Stored predecessors reconstruct the complete path. An empty spectrum uses M(0,0) and a possible direct residue-sum edge, supporting a single-residue peptide.')
+    p('Q(i,j) stores the best score of compatible arms with at most one node per observed peak. Q(0,0)=0 and unreachable states are -infinity, so finite negative scores remain valid. For j=1..k and i=0..j-1, maximize over reachable predecessors p&lt;j:')
+    eq('Q(i,j) = max_p {Q(i,p) + s(y_j,y_p)} for edges y_j -> y_p')
+    eq('Q(j,i) = max_p {Q(p,i) + s(x_p,x_j)} for edges x_p -> x_j')
+    eq('Final score = max_(p,q) {Q(p,q)+s(x_p,y_q)} over cross edges')
+    p('Default s(a,b)=1+0.01*min(intensity(a),intensity(b)), with endpoint intensity zero. Alternative scores prefer shorter minimum residue labels or stronger intensities. Scores express teaching preferences, not biological probabilities. Q retains one best parent per state and returns one selected graph path. Alternative strings expand labels on that path, not Top-K graph paths.')
+    page();h('5. Correctness, complexity and software verification')
+    p('Assuming ordered complementary pairs and correct edges, induction on the largest processed index establishes the clean state invariant. Each transition extends one compatible arm and covers the next required pair. Removing the last extension of a compatible arm yields one of the four predecessor cases, establishing completeness of the uncapped state table. The analogous maximum recurrence gives optimal substructure for Q. Stored parents and a final cross edge reconstruct an increasing path; a final validator checks endpoints, every edge and actual peak identities.')
+    p('This proves graph-level feasibility/optimal score under the stated assumptions. It does not prove the true biological sequence is unique, nor does it guarantee reference inclusion after output caps. Exact mass labels and pair-preserving ties correct two assumptions violated in the original code.')
+    story.append(table([['Component','Bound / qualification'],['Graph nodes / pair ordering','2k+2 nodes; O(k log k) sorting'],['Edge discovery','O(k squared) pairs plus exact label lookup/output'],['Clean table M','O(k squared) time and space, with bounded edge lookup'],['Scored Q','O(kE + k squared) work; O(k squared) table/parents'],['Label catalogue','C_h ordered labels; O(C_h log C_h) indexing'],['Backtracking','Streaming; path/candidate/work budgets expose truncation'],['Diagnostic logs','Additional storage depends on successful updates']],[120,390],8))
+    p('All-path output can be exponential. Clean backtracking streams histories with a default 100,000 predecessor-visit budget and 100-path cap. Clean candidate output defaults to 1,000 strings; scored output defaults to 100. These limits apply to enumeration, not to construction of the full DP table. The computed graph is returned with its predecessor metadata.')
+    h('Actual automated verification')
+    p('The final suite passes 21 regression tests, preserving the original assertions. Independent verification covers 200 random clean DAGs, 1,000 signed-score scored DAGs, and 100 small simulated graphs. Tests include mass boundaries, exact multi-residue labels, I/L, duplicates, no observations, invalid inputs, single residues, truncation, reproducibility, physical conversion and truth-independent inference. Live Tk verification exercised solving, confidence display, step navigation and playback termination with zero error dialogs. See last_checks.txt and results/gui_verification.json.')
+    page();h('6. Corrected experimental analysis')
+    p('A fixed seed (252) generates 100 peptides of length 5-8. Physical-model spectra contain one b or y observation per retained cleavage, constant intensities, uniformly sampled added noise and randomly located missing cleavages. Every sweep uses the same peptide population. These are mathematical synthetic tests rather than instrument simulations. Runtime includes solving and is environment-dependent.')
+    story.append(Image(str(ROOT/'results/noise_peaks_accuracy.png'),width=390,height=206))
+    rows=list(csv.DictReader((ROOT/'results/parameter_sweeps.csv').open()))
+    data=[['Sweep','Setting','Exact','I/L','Empty','Mean set','Capped']]
+    for x in rows:data.append([x['sweep'].replace('algorithm_on_2_noise','2-noise algo'),x['value'],x['strict_recovered'],x['il_recovered'],x['no_candidate'],f"{float(x['mean_candidates']):.1f}",x['truncated']])
+    story.append(table(data,[125,65,46,40,40,55,50],7))
+    p('Every count has denominator 100. Recovery means membership anywhere in the returned candidate set, with strict and I/L-normalized matching reported separately. No top-1 sequence order is asserted. At delta .01 noise-free recovery was 100/100; at .1 it was 94/100 I/L-normalized, partly affected by 13 capped outputs. Two added noise peaks yielded 0/100 clean and 93/100 scored recovery. CSVs retain per-peptide trials, truncation, set size, emptiness and runtime.','Caption')
+    page();h('7. Hybrid DP and ML confidence estimation')
+    p('The bonus asks whether the scored DP candidate set contains the I/L-normalized target peptide. It never replaces DP or reranks candidates. 3,500 unique I/L peptide groups of length 5-10 generate five seeded conditions each (17,500 spectra). Groups are assigned before variant generation: 2,450 train, 525 validation and 525 test. Training excludes empty candidate sets; 9 of 2,625 test inputs were empty and are reported separately.')
+    p('Sixteen inference-time features describe precursor mass, peak spacing/count, graph density/isolation, used-peak fraction, score, candidate length/count/mass residuals, edge ambiguity, multi-residue edges and truncation. Truth, true length, actual noise/missing counts, seed and provenance never enter features. Standardization is fitted on training data only. Validation Brier selects between two regularization strengths and the simpler normalized-score baseline. A prevalence baseline is also evaluated. The test set is untouched during selection.')
+    data=[['Synthetic nonempty test','Brier','ROC-AUC','PR-AUC','Accuracy']]
+    for name,x in r['synthetic_test'].items():data.append([name,f"{x['brier']:.3f}",f"{x['roc_auc']:.3f}",f"{x['pr_auc']:.3f}",f"{x['accuracy']:.3f}"])
+    story.append(table(data,[170,75,75,75,75],9))
+    p(f"Selected logistic regression: n={m['n']}, positive labels={m['positives']}, log loss={m['log_loss']:.3f}. Group-bootstrap 95% Brier interval: 0.083-0.102 (300 resamples). Accuracy predicts the recovery label, not peptide top-1 sequence accuracy. Full precision/recall/F1, confusion matrices, coverage curves and versions are in ml/evaluation.json.")
+    story.append(Image(str(ROOT/'results/ml_reliability.png'),width=510,height=204))
+    p('Left: held-out synthetic reliability. Right: real pilot reveals strong overconfidence. Logistic outputs have evaluated reliability, not a guarantee of perfect calibration. Portable JSON stores scaling and coefficients for offline, dependency-free inference. The GUI suppresses confidence for unsupported settings and experimental spectra.','Caption')
+    page();h('8. Experimental pilot, discussion and limitations')
+    p('A pinned Casanovo public example [3,4] supplies 128 annotated MGF spectra (283,459 bytes). We excluded 25 modified/unsupported annotations, retaining 103 spectra and 3,863 of 6,929 original peaks. This small convenience sample falls below the initial 500-2,000 target and is not a representative nine-species benchmark. The original species/run provenance was not established here. The 2.4 GB Zenodo archive was investigated but not downloaded.')
+    p('Precursor mass is neutralized using metadata charge. Fixed mass bounds, strongest-40 selection and intensity normalization use no reference sequence. Fragment charge is unknown: singly charged b/y interpretations are offered, while multiply charged fragments, isotope peaks, losses and unsupported ions remain noise. Reference annotations are used only for eligibility and evaluation. Training/validation peptide overlap was checked and excluded (zero overlaps).')
+    p('DP recovered the reference in 8/103 candidate sets under both strict and I/L matching. One input had no candidates. On 102 nonempty outputs, synthetic-trained logistic Brier was 0.849, versus 0.571 for training prevalence and 0.435 for the normalized-score baseline. ROC-AUC was 0.766, but severe overconfidence makes these real-domain probabilities unsuitable. No real-data fitting or calibration was performed: eight positives in a convenience pilot do not justify a reliable real confidence model. The GUI explicitly suppresses those percentages.')
+    p('Mass-identical I/L, incomplete cleavage evidence and output caps limit identifiability. The simulator omits fragmentation physics, isotope envelopes, neutral losses and charge distributions. Synthetic reliability does not generalize to experimental spectra. Future work should use a representative labeled instrument benchmark, explicit charge handling, modifications, grouped real calibration and stronger scoring. The project remains an educational sequencing and reliability demonstration.')
+    h('References')
+    for text in ['[1] Chen T et al. A Dynamic Programming Approach to De Novo Peptide Sequencing via Tandem Mass Spectrometry. 2001. https://arxiv.org/abs/cs/0101016',
+                 '[2] Gutenbrunner P et al. Spectrum graph-based de-novo sequencing algorithm MaxNovo. bioRxiv, 2021. doi:10.1101/2021.09.04.458985.',
+                 '[3] Yilmaz M et al. De Novo Mass Spectrometry Peptide Sequencing with a Transformer Model. ICML 2022. https://proceedings.mlr.press/v162/yilmaz22a.html',
+                 '[4] Noble-Lab/casanovo, sample_data/sample_preprocessed_spectra.mgf, commit ec67e980019a721ec91debe1068692ba78e13ac3. Apache-2.0. Download hash and preprocessing: data/real_metadata.json.',
+                 '[5] scikit-learn documentation: LogisticRegression, probability calibration and grouped model evaluation. https://scikit-learn.org/stable/']:
+        p(escape(text),'Caption')
+    doc=SimpleDocTemplate(str(OUT/'peptide_sequencing_report.pdf'),pagesize=(612,792),leftMargin=42,rightMargin=42,topMargin=38,bottomMargin=40)
+    doc.build(story,onFirstPage=footer,onLaterPages=footer);return OUT/'peptide_sequencing_report.pdf'
 
 def slides():
-    file=OUT/'presentation.pdf'; doc=SimpleDocTemplate(str(file),pagesize=letter,rightMargin=58,leftMargin=58,topMargin=65,bottomMargin=45); story=[]
-    deck=[('De novo peptide sequencing','How can fragment masses reveal a peptide sequence?'),('The biomedical problem','Tandem mass spectrometry breaks peptide bonds and measures charged fragments. Peaks may be missing, and each peak could be prefix or suffix evidence.'),('Input and output','Input: total mass W and observed peaks. Output: feasible amino-acid sequence candidates. The worked example uses peptide ACD.'),('Why dynamic programming','Many candidate paths share partial paths. The table stores whether a partial left/right reconstruction works, avoiding repeated work.'),('The NC-spectrum graph','Each peak contributes complementary nodes. Coordinates follow the paper; directed edges connect increasing coordinates when the mass difference matches residues.'),('Feasible path','A valid clean reconstruction runs from x0 to y0 and contains exactly one node from each complementary pair.'),('Table M','M(i,j) records compatible left and right partial paths. Base case M(0,0)=1; four updates extend one side using an allowed graph edge.'),('Worked table and backtracking','For the clean ACD sample, the table records reachable partial states. A final edge joins the two partial paths; predecessor states reconstruct the full path.'),('Noisy data: table Q','Q stores the best partial score and permits unused peak pairs. Edge scores can include intensity evidence or a preference for shorter residue combinations.'),('Complexity','Paper bounds: M table O(|V|^2); scored Q O(|V||E|) time and O(|V|^2) space. Clean path listing can additionally depend on the number of answers.'),('Live demo','Run `python -m peptide_dp.main --gui`; load clean.json and click Run. Then choose noisy.json and scored mode. Expected candidates include ACD.'),('Results','50 fixed-seed simulated peptides: with two noise peaks, Q recovered 32/50 (64%) and M recovered 0/50. At delta 0.1, Q recovered 40/50. See the report CSV for every sweep.'),('Limitations','Spectra are simulated. I/L masses are identical. The code omits modified amino-acid detection and the paper’s optimized clean-space implementation.'),('Questions','Why choose one node per peak? What if several paths fit? Why use DP? What changes when peaks are noisy?')]
-    for i,(title,body) in enumerate(deck):
-        story += [Spacer(1,60),Paragraph(title,styles['Cover']),Paragraph(body,styles['Normal']),Spacer(1,35),Paragraph(f'Speaker {i%5+1} | speaker note: allow 45–60 seconds for this slide.',styles['Small'])]
-        if i==4:
-            drawing=Drawing(480,90); drawing.add(Line(20,40,460,40,strokeColor=colors.black))
-            for x,label in zip([35,115,195,275,355,445],['x0','x1','y2','x2','y1','y0']): drawing.add(Circle(x,40,4,fillColor=colors.HexColor('#2374ab'))); drawing.add(String(x-8,57,label,fontSize=8))
-            story.append(drawing)
-        if i==7:
-            t=Table([['i\\j','0','1','2'],['0','1','0','0'],['1','1','0','1'],['2','0','0','0']],colWidths=[55]*4)
-            t.setStyle(TableStyle([('GRID',(0,0),(-1,-1),.6,colors.grey),('BACKGROUND',(0,0),(-1,0),colors.HexColor('#dce8f2')),('ALIGN',(0,0),(-1,-1),'CENTER')]))
-            story.append(t)
-        if i==11:
-            chart=ROOT/'results'/'noise_peaks_accuracy.png'
-            if chart.exists(): story.extend([Image(str(chart),width=360,height=203),Paragraph('Bars show recovery for 0, 2, 4, and 6 added peaks; exact percentages are in the experiment CSV.',styles['Small'])])
-        if i<len(deck)-1: story.append(PageBreak())
-    doc.build(story,onFirstPage=footer,onLaterPages=footer); return file
-if __name__=='__main__': print(report()); print(slides())
+    """Companion PDF shares verified text with the editable PPTX builder."""
+    from reportlab.pdfgen import canvas
+    from reportlab.lib.utils import ImageReader
+    content=json.loads((OUT/'slide_content.json').read_text());path=OUT/'presentation.pdf';c=canvas.Canvas(str(path),pagesize=(960,540))
+    for i,s in enumerate(content):
+        c.setFillColor(colors.HexColor('#f6fafb'));c.rect(0,0,960,540,fill=1,stroke=0)
+        c.setFillColor(BLUE);c.setFont('Helvetica-Bold',27)
+        title=Paragraph(escape(s['title']),ParagraphStyle('t',fontName='Helvetica-Bold',fontSize=27,leading=32,textColor=BLUE))
+        title.wrap(860,100);title.drawOn(c,48,440)
+        body=s['body'] if isinstance(s['body'],list) else s['body'].split('\n')
+        has_visual=bool(s['figure'] or s['kind'] in ('graph','table','recurrence','scored'))
+        textwidth=425 if has_visual else 820;y=385
+        for line in body:
+            par=Paragraph(escape(line),ParagraphStyle('b',fontName='Helvetica',fontSize=18,leading=25,textColor=BLUE))
+            w,h=par.wrap(textwidth,160);par.drawOn(c,48,y-h);y-=h+22
+        if s['figure']:
+            im=ImageReader(str(ROOT/s['figure']));iw,ih=im.getSize();scale=min(410/iw,300/ih);c.drawImage(im,505,100+(300-ih*scale)/2,width=iw*scale,height=ih*scale)
+        elif s['kind']=='table':
+            t=table([['i / j','0','1','2'],['0','1','0','0'],['1','1','0','1'],['2','0','0','0']],[80]*4,18);t.wrap(360,240);t.drawOn(c,540,210)
+        elif s['kind']=='graph':
+            d=graph_drawing();d.scale(.8,.8);d.drawOn(c,505,220)
+        elif s['kind'] in ('recurrence','scored'):
+            lines=['M(i,j-1) & E(xi,xj) => M(j,j-1)','M(i,j-1) & E(yj,yj-1) => M(i,j)','M(j-1,i) & E(xj-1,xj) => M(j,i)','M(j-1,i) & E(yj,yi) => M(j-1,j)'] if s['kind']=='recurrence' else ['Q(i,j)=max_p Q(i,p)+s(yj,yp)','Q(j,i)=max_p Q(p,i)+s(xp,xj)','Final: max Q(p,q)+s(xp,yq)','Only reachable predecessors are used.']
+            for n,line in enumerate(lines):c.setFont('Courier',12);c.drawString(500,340-n*48,line)
+        c.setFillColor(BLUE);c.setFont('Helvetica',9);c.drawString(48,28,'SBES 252 - Dynamic programming in biomedical applications');c.drawRightString(912,28,str(i+1));c.showPage()
+    c.save();return path
+
+if __name__=='__main__':print(report());print(slides())

@@ -6,10 +6,10 @@ NC-spectrum graph:
  y1 [ 4]   235.036 Da
  y0 [ 5]   289.073 Da
 x0 -> x1: A
-x0 -> y2: CA, SS, AC
-x0 -> y0: FAA, AFA, CVS, VCS, CSV, SCV, WC, VSC, SVC, AAF, CW
+x0 -> y2: AC, CA, SS
+x0 -> y0: CW, WC, ACD, ADC, AMS, ASM, CAD, CDA, CEG, CGE, CSV, CVS, DAC, DCA, DSS, ECG, EGC, GCE, GEC, GMT, GTM, MAS, MGT, MSA, MTG, SAM, SCV, SDS, SMA, SSD, SVC, TGM, TMG, VCS, VSC
 x1 -> y2: C
-x1 -> y0: MS, DC, CD, SM
+x1 -> y0: CD, DC, MS, SM
 x2 -> y1: C
 y2 -> y0: D
 
