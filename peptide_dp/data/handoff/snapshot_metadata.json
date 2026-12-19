@@ -1,0 +1,79 @@
+{
+  "baseline_commit": "1962e12784d6399c1f1e31365061fce002d3d869",
+  "scope": "Frozen data copy and verification replay only; no model fitting, parameter changes or new experiments.",
+  "feature_order": [
+    "precursor_mass",
+    "peak_count",
+    "spacing_mean",
+    "spacing_std",
+    "edge_density",
+    "isolated_fraction",
+    "path_peak_fraction",
+    "score",
+    "normalized_score",
+    "candidate_count",
+    "length_mean",
+    "length_std",
+    "mass_error_mean",
+    "edge_ambiguity_mean",
+    "multi_residue_fraction",
+    "truncated"
+  ],
+  "synthetic": {
+    "spectra": 17500,
+    "strict_unique_peptides": 3500,
+    "il_groups": 3500,
+    "split_spectra": {
+      "train": 12250,
+      "validation": 2625,
+      "test": 2625
+    },
+    "split_groups": {
+      "train": 2450,
+      "validation": 525,
+      "test": 525
+    },
+    "empty": {
+      "train": 38,
+      "validation": 10,
+      "test": 9
+    },
+    "positives": {
+      "train": 9585,
+      "validation": 2030,
+      "test": 2061
+    },
+    "strict_positives": {
+      "train": 9273,
+      "validation": 1975,
+      "test": 2001
+    }
+  },
+  "real": {
+    "raw_spectra": 128,
+    "raw_unique_annotation_strings": 120,
+    "eligible_spectra": 103,
+    "eligible_unique_il_groups": 100,
+    "nonempty": 102,
+    "positives": 8,
+    "strict_positives": 8,
+    "brier_replay": 0.8487743859878525,
+    "partition": "external_test only; no real model fit or calibration"
+  },
+  "input_git_sha256": "1be814796b1019595bc7ff6e1fdf592b4b9f0661ebc1896b4e39e136268cec40",
+  "model_git_sha256": "191e095fea86ad4cd62a2ae81e89778f632efbb8b926959d630f8969bbdb1d9b",
+  "artifacts": {
+    "synthetic_ml.jsonl.gz": {
+      "bytes": 1302988,
+      "sha256": "0c6e98d4a13f52a4ba06495f38af5d7b6c0bed0a17061a84a3223d9f3c39bd12"
+    },
+    "casanovo_sample.mgf": {
+      "bytes": 283459,
+      "sha256": "8e0df940632be956f0e2a6bb079d6ae4a3ba25bb299d7be8e0d7cb361d4bccad"
+    },
+    "real_ml_features.csv": {
+      "bytes": 29570,
+      "sha256": "2299e64aa193af37d24deae5befb400f9120364a2db7b362e679ac07c89da721"
+    }
+  }
+}

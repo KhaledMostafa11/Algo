@@ -4,6 +4,8 @@ __pycache__/
 .env
 .cache/
 build/
-submission/
+submission/*
+!submission/source_code.zip
+!submission/package_verification.json
 peptide_dp/data/raw/
 peptide_dp/ml/dataset.jsonl*

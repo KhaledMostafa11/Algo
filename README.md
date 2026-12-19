@@ -1,48 +1,151 @@
 # De Novo Peptide Sequencing with Dynamic Programming
 
-NC-spectrum graph sequencing with clean/scored DP and optional synthetic candidate-set confidence. DP remains the primary algorithm.
+University SBES 252 project: an NC-spectrum graph with clean Boolean DP, scored
+noisy-spectrum DP, backtracking, Tkinter visualization and optional supervised
+**candidate-set confidence**. DP remains the sequencer.
 
-## Setup (PowerShell, Python 3.10+)
+## Start here for the team/next AI agent
+
+- [AI_HANDOFF.md](AI_HANDOFF.md): self-contained context, algorithms, exact code
+  references, datasets, model contract, measured results and reproduction.
+- [NEXT_AGENT_PROMPT.md](NEXT_AGENT_PROMPT.md): copyable next-agent prompt. Future
+  improvements belong on `real-data-improvements`, preserving `review-and-bonus`.
+- [DATA_MANIFEST.md](DATA_MANIFEST.md): actual artifact paths, sizes, checksums,
+  licensing, publication and restoration instructions.
+- [PROJECT_GUIDE.md](PROJECT_GUIDE.md), [SOURCE_MAP.md](SOURCE_MAP.md),
+  [DISCUSSION_QA.md](DISCUSSION_QA.md), [DEMO_GUIDE.md](DEMO_GUIDE.md),
+  [PRESENTATION_GUIDE.md](PRESENTATION_GUIDE.md), [FINAL_AUDIT.md](FINAL_AUDIT.md).
+
+Scientific baseline: `1962e12784d6399c1f1e31365061fce002d3d869`; handoff commits
+add documentation, portable data and packaging, without algorithm changes,
+model fitting or new parameter experiments. Main remains the original team work.
+
+## Clone and restore the exact prepared data
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
+git clone -b review-and-bonus https://github.com/KhaledMostafa11/Algo.git
+Set-Location Algo
+python tools/restore_handoff_data.py
+python tools/restore_handoff_data.py --verify-only
 ```
 
-The prepared CLI, tests and saved-model inference use the standard library. GUI needs working Tcl/Tk (included in the standard Windows Python installer). The requirements support optional training, figures and PDF authoring. The offline demonstration needs no GPU, network or large dataset.
+The repository supplies the complete **17,500-row compressed synthetic ML table**,
+a **128-spectrum annotated experimental MGF**, the **103 processed real inputs**,
+their feature/label export, generation/split metadata and the saved JSON model.
+Restoration copies checksummed snapshots to the existing ignored working paths;
+it refuses to overwrite different data. No large download or retraining is
+needed to inspect the baseline or run the prepared demo.
+
+## Installation (Windows PowerShell)
+
+Basic CLI, tests and saved-model inference use Python's standard library. The
+GUI needs a Python installation with Tcl/Tk. For optional training/authoring:
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m pip install -r requirements-training.txt
+```
+
+Recorded training used Python 3.11.3, NumPy 2.4.4, SciPy 1.17.1 and scikit-learn
+1.8.0. `requirements-training.txt` pins these numerical packages. Separate exact
+training/authoring environment records are in `peptide_dp/results/`. The prepared
+model does not need sklearn, a GPU, PyTorch, Casanovo or internet at inference.
+
+## Run and load the current model
 
 ```powershell
 python main.py --gui
-python main.py --file peptide_dp/data/demo_clean.json --delta 0.1 --algo scored --confidence
 python main.py --file peptide_dp/data/clean.json --delta 0.1 --algo clean
-python -m peptide_dp.run_all_checks
+python main.py --file peptide_dp/data/demo_clean.json --delta 0.1 --algo scored --confidence
+python main.py --file peptide_dp/data/demo_real.json --delta 0.1 --algo scored --confidence
 python -m unittest discover -s peptide_dp/tests -v
+python -m peptide_dp.run_all_checks
 python -m peptide_dp.gui_smoke
 ```
 
-## Reproduce measured outputs
+`--confidence` automatically loads `peptide_dp/ml/confidence_model.json`; this
+single JSON contains coefficients, intercept, feature order **and** scaler
+means/scales. No separate pickle/joblib/scaler file is missing. In Python, use
+`solve_scored(spectrum,.1)` followed by
+`predict_confidence(spectrum,result,.1)` from `peptide_dp.ml.inference`.
+The confidence scope is physical masses, default scored DP, delta .1 and supported
+predicted lengths. Empty/unsupported inputs show messages; the published real
+pilot suppresses unvalidated experimental probabilities.
+
+`run_all_checks` writes the legacy results CSV; `gui_smoke` updates desktop
+verification artifacts. Run these in a clean copy when preserving every frozen
+result byte. The handoff verification captured the checks without altering the
+baseline CSV. Current results: **21 tests and 1,300 independent graph comparisons
+pass**, and all five prepared scored demos match their saved expected outputs.
+
+## Existing results and scientific limits
+
+Synthetic: 3,500 normalized peptide groups, 17,500 spectra, no split overlap.
+Selected logistic test ROC-AUC **0.8962386**, Brier **0.09161265** versus prevalence
+**0.16715457**, evaluated on 2,616 nonempty test outputs. These classify whether
+the reference appears anywhere in the bounded set, not top-1 peptide accuracy.
+
+Experimental: **128 acquired / 103 eligible spectra**, 100 eligible peptide
+groups, **8/103 candidate-set recovery**, one empty output. Synthetic-trained
+logistic Brier is **0.84877439** on 102 nonempty real outputs. No real model or
+real calibrator was fitted. The small convenience sample is not a representative
+benchmark; original species/run provenance was not established. Improving the
+classifier alone cannot recover sequences absent from DP candidates.
+
+The simulator omits instrument fragmentation/charge/isotope/loss physics. I/L
+are mass-identical. Output/edge limits can omit references. There is no Top-K
+graph-path engine or clinical validation. See the handoff for confirmed facts
+versus hypotheses and the narrower limitations of the confidence guard.
+
+## Reproduce later on a separate branch/output copy
+
+The following commands reproduce existing work; **they are not improvement
+experiments performed during this handoff**. Training/generation/authoring overwrite
+working artifacts, so preserve the published snapshots and create the new branch
+before using them.
 
 ```powershell
-python -m peptide_dp.experiments
+python tools/restore_handoff_data.py
 python -m peptide_dp.real_data
 python -m peptide_dp.ml.dataset --groups 3500 --seed 252
 python -m peptide_dp.ml.train
+python -m peptide_dp.experiments
+python tools/export_handoff_tables.py
 python tools/make_figures.py
 python tools/build_content.py
 python -m peptide_dp.make_documents
 python tools/build_guides.py
+python tools/build_audit.py
 python tools/package_submission.py
 ```
 
-Recorded training used Python 3.11.3. `python -m pip install -r requirements-training.txt` pins the numerical training dependencies; exact training/authoring versions are in `peptide_dp/results/*_environment.json`.
+`real_data` verifies the pinned small MGF (and requests its small upstream license);
+restoration avoids a new spectrum download. Offline, use the supplied processed
+pilot/license. `ml.train` reproduces synthetic and real evaluation and creates the
+nonpersisted comparison baselines. No separate evaluation-only training CLI exists.
+The feature export is a frozen-pipeline verification replay, with no fitting. It requires the baseline Git history; source-ZIP users already have the exported CSV and can skip that Git-dependent export.
 
-`real_data` downloads a pinned 283 KB sample when absent. A processed pilot and license are included. Raw downloads and synthetic feature rows are ignored by Git. The saved model does not require sklearn for inference.
+Prepared report/PPTX/PDF are already included. Optional exact editable-PPTX
+regeneration uses `tools/build_slides.mjs` and an existing `@oai/artifact-tool`
+installation supplied through `ARTIFACT_TOOL_ROOT`; ordinary execution and PDF
+regeneration do not need that private authoring tool.
 
-Prepared deliverables are in `peptide_dp/deliverables`: seven-page report, editable PPTX, 16:9 presentation PDF and verified GUI image. Optional PPTX regeneration uses `tools/build_slides.mjs` and an existing `@oai/artifact-tool` installation supplied through `ARTIFACT_TOOL_ROOT`; ordinary project operation and PDF regeneration do not require it.
+## Submission and preservation
 
-Study `PROJECT_GUIDE.md`, `SOURCE_MAP.md`, `DISCUSSION_QA.md`, `PRESENTATION_GUIDE.md`, `DEMO_GUIDE.md` and `FINAL_AUDIT.md`.
+- [Source ZIP](submission/source_code.zip) and
+  [clean-extraction verification](submission/package_verification.json).
+- [Seven-page report](peptide_dp/deliverables/peptide_sequencing_report.pdf).
+- [Editable 14-slide PPTX](peptide_dp/deliverables/presentation.pptx) and
+  [presentation PDF](peptide_dp/deliverables/presentation.pdf).
+- [Preservation inventory](handoff/baseline_inventory.json) and
+  [current verification](handoff/verification.json).
 
-## Scientific scope
-
-Recovery means membership in a bounded candidate set, reported both strictly and with I/L normalization. No Top-K graph-path or unique biological reconstruction claim is made. Synthetic confidence failed to calibrate on the small experimental pilot, so those inputs suppress percentages. This is not clinical or representative real-data validation. Official team uniqueness, authorship and actual live presentation require human confirmation.
+The source ZIP is refreshed to include handoff data/docs; report/presentation,
+algorithms, weights and numeric results remain unchanged. Working duplicates,
+caches, drafts and virtual environments stay ignored. The public MGF and its
+derivatives retain `peptide_dp/data/CASANOVO_LICENSE.txt`; project-generated data
+have no separately declared standalone license. No credentials or Git LFS are
+required. Team uniqueness/authorship, actual live delivery and Classroom upload
+remain human responsibilities.

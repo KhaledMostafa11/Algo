@@ -131,8 +131,8 @@
     "passed": true,
     "slideCount": 14,
     "sha256": "2ee12a8952e4371bb96bc38ce996e5420502469f1899e5d914544a1c5472a6e2",
-    "runtimeNodeModules": "C:\\Users\\DELL\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\node_modules",
-    "nodeExecutable": "C:\\Users\\DELL\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe"
+    "runtimeNodeModules": "<local-authoring-runtime>/node_modules",
+    "nodeExecutable": "<local-authoring-runtime>/node.exe"
   },
   "nativeTableArithmetic": {
     "performed": true,
@@ -185,5 +185,6 @@
     "sourceChartOwnersExplicitlyDeclared": false,
     "validatorRan": false,
     "passed": true
-  }
+  },
+  "handoff_note": "Machine-specific runtime locations redacted; validation outcomes and final presentation SHA-256 preserved."
 }
