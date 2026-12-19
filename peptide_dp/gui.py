@@ -15,6 +15,19 @@ from .simulator import simulate_spectrum
 
 DATA = Path(__file__).parent / "data"
 SCORES = {"Default": default_score, "Short edges": short_edge_score, "Intensity": intensity_score}
+COLORS = {
+    "background": "#f2f5f6",
+    "panel": "#f7f9fa",
+    "white": "#ffffff",
+    "navy": "#294653",
+    "teal": "#287f83",
+    "text": "#24343b",
+    "muted": "#607078",
+    "border": "#c8d2d6",
+    "path": "#c45445",
+    "active": "#287f83",
+    "highlight": "#f3dfa1",
+}
 
 
 def run_gui():
@@ -23,24 +36,38 @@ def run_gui():
     root.geometry("1180x1040")
     root.minsize(900, 820)
 
+    root.configure(background=COLORS["background"])
     style = ttk.Style(root)
-    style.configure("Hint.TLabel", foreground="#555555")
+    try:
+        style.theme_use("clam")
+    except tk.TclError:
+        pass
+    style.configure(".", font=("Segoe UI", 10), foreground=COLORS["text"], background=COLORS["background"])
+    style.configure("TFrame", background=COLORS["background"])
+    style.configure("TLabel", background=COLORS["background"], foreground=COLORS["text"])
+    style.configure("Hint.TLabel", foreground=COLORS["muted"])
+    style.configure("TLabelframe", background=COLORS["background"], bordercolor=COLORS["border"])
+    style.configure("TLabelframe.Label", background=COLORS["background"],
+                    foreground=COLORS["navy"], font=("Segoe UI", 10, "bold"))
+    style.configure("TButton", padding=(10, 5), background="#e2e9eb", foreground=COLORS["text"])
+    style.map("TButton", background=[("active", "#d5e0e3")])
+    style.configure("Accent.TButton", padding=(12, 5), background=COLORS["teal"], foreground=COLORS["white"])
+    style.map("Accent.TButton", background=[("active", "#20686c")])
+    style.configure("TEntry", fieldbackground=COLORS["white"], foreground=COLORS["text"])
+    style.configure("TCombobox", fieldbackground=COLORS["white"], foreground=COLORS["text"])
+    style.configure("TCheckbutton", background=COLORS["background"], foreground=COLORS["text"])
+    style.configure("TNotebook", background=COLORS["background"], borderwidth=0)
+    style.configure("TNotebook.Tab", padding=(10, 5), background="#e2e9eb", foreground=COLORS["text"])
+    style.map("TNotebook.Tab", background=[("selected", COLORS["white"])])
+    style.configure("Status.TLabel", background="#e1e9eb", foreground=COLORS["muted"], padding=(8, 5))
 
-    header = tk.Canvas(root, height=88, background="#f0f0f0", highlightthickness=0)
+    header = tk.Canvas(root, height=88, background=COLORS["navy"], highlightthickness=0)
     header.pack(fill="x")
-    header_photo = tk.PhotoImage(file=str(DATA / "gui_background.png")).subsample(2, 2)
-
-    def draw_header(event):
-        header.delete("all")
-        image_x = max(650, event.width - 310)
-        header.create_image(image_x, -130, anchor="nw", image=header_photo)
-        header.create_text(16, 29, anchor="w", text="Peptide sequencing",
-                           font=("Segoe UI", 16, "bold"), fill="#202020")
-        header.create_text(16, 60, anchor="w",
-                           text="Choose a spectrum, choose how to solve it, then inspect the candidate paths.",
-                           font=("Segoe UI", 10), fill="#555555")
-
-    header.bind("<Configure>", draw_header)
+    header.create_text(16, 29, anchor="w", text="Peptide sequencing",
+                       font=("Segoe UI", 16, "bold"), fill=COLORS["white"])
+    header.create_text(16, 60, anchor="w",
+                       text="Choose a spectrum, choose how to solve it, then inspect the candidate paths.",
+                       font=("Segoe UI", 10), fill="#d5e2e5")
 
     cases = sorted(p.name for p in DATA.glob("*.json")
                    if p.name not in ("real_pilot.json", "real_metadata.json"))
@@ -111,7 +138,7 @@ def run_gui():
 
     actions = ttk.Frame(root, padding=(14, 2, 14, 8))
     actions.pack(fill="x")
-    ttk.Button(actions, text="Run", command=lambda: run_solver()).pack(side="left")
+    ttk.Button(actions, text="Run", style="Accent.TButton", command=lambda: run_solver()).pack(side="left")
     ttk.Button(actions, text="Run all", command=lambda: run_all()).pack(side="left", padx=6)
 
     content = ttk.Frame(root, padding=(14, 0, 14, 8))
@@ -120,7 +147,7 @@ def run_gui():
     results_box = ttk.LabelFrame(content, text="4. Results and working", padding=6)
     graph_box.pack(side="left", fill="both", expand=True, padx=(0, 6))
     results_box.pack(side="left", fill="both", expand=True, padx=(6, 0))
-    graph_canvas = tk.Canvas(graph_box, background="white", height=130, highlightthickness=0)
+    graph_canvas = tk.Canvas(graph_box, background=COLORS["white"], height=130, highlightthickness=0)
     graph_canvas.pack(fill="both", expand=True)
     ttk.Checkbutton(graph_box, text="Show alternative links (can be dense)", variable=alternatives_var,
                     command=lambda: redraw_graph()).pack(anchor="w", pady=(4, 0))
@@ -132,19 +159,24 @@ def run_gui():
     tabs.add(summary_tab, text="Candidates")
     tabs.add(table_tab, text="DP table")
     tabs.add(log_tab, text="Step-by-step")
-    output = tk.Text(summary_tab, wrap="word", height=8, font=("Segoe UI", 10), padx=8, pady=8)
+    output = tk.Text(summary_tab, wrap="word", height=8, font=("Segoe UI", 10), padx=8, pady=8,
+                     background=COLORS["white"], foreground=COLORS["text"], insertbackground=COLORS["teal"],
+                     selectbackground="#d4e8e8", relief="flat", highlightthickness=1,
+                     highlightbackground=COLORS["border"])
     output.pack(side="left", fill="both", expand=True)
     out_scroll = ttk.Scrollbar(summary_tab, orient="vertical", command=output.yview)
     out_scroll.pack(side="right", fill="y")
     output.configure(yscrollcommand=out_scroll.set)
-    table_text = tk.Text(table_tab, wrap="none", font=("Consolas", 10))
+    table_text = tk.Text(table_tab, wrap="none", font=("Consolas", 10), background=COLORS["white"],
+                         foreground=COLORS["text"], insertbackground=COLORS["teal"], relief="flat")
     table_text.pack(side="left", fill="both", expand=True)
     table_y = ttk.Scrollbar(table_tab, orient="vertical", command=table_text.yview)
     table_x = ttk.Scrollbar(table_tab, orient="horizontal", command=table_text.xview)
     table_y.pack(side="right", fill="y")
     table_x.pack(side="bottom", fill="x")
     table_text.configure(yscrollcommand=table_y.set, xscrollcommand=table_x.set)
-    log = tk.Text(log_tab, wrap="word", font=("Consolas", 9))
+    log = tk.Text(log_tab, wrap="word", font=("Consolas", 9), background=COLORS["white"],
+                  foreground=COLORS["text"], insertbackground=COLORS["teal"], relief="flat")
     log.pack(side="left", fill="both", expand=True)
     log_scroll = ttk.Scrollbar(log_tab, orient="vertical", command=log.yview)
     log_scroll.pack(side="right", fill="y")
@@ -274,7 +306,7 @@ def run_gui():
         table = result["M"] if selected == "clean" else result["Q"]
         table_text.delete("1.0", "end")
         state["cells"] = {}
-        table_text.tag_configure("active", background="#ffe38a")
+        table_text.tag_configure("active", background=COLORS["highlight"])
         table_text.insert("end", "     " + " ".join(f"{j:>5}" for j in range(len(table))) + "\n")
         for i, row in enumerate(table):
             table_text.insert("end", f"{i:>3}  ")
@@ -312,7 +344,7 @@ def run_gui():
         def xpos(node):
             return left + (graph.coords[node] - lo) / span * (right - left)
 
-        graph_canvas.create_line(left, y, right, y, fill="#74808b", width=2)
+        graph_canvas.create_line(left, y, right, y, fill=COLORS["muted"], width=2)
         path_edges = set(zip(path, path[1:]))
         for a, b in graph.edges():
             selected = (a, b) in path_edges
@@ -320,7 +352,7 @@ def run_gui():
             if not (selected or active or alternatives_var.get()):
                 continue
             xa, xb = xpos(a), xpos(b)
-            color = "#1769aa" if active else ("#c04436" if selected else "#c5cbd1")
+            color = COLORS["active"] if active else (COLORS["path"] if selected else "#c5cbd1")
             arc_height = min(75, 16 + (xb - xa) * .18)
             graph_canvas.create_arc(xa, y - arc_height, xb, y + arc_height, start=0, extent=180,
                                     style="arc", outline=color, width=2 if selected or active else 1)
@@ -335,9 +367,9 @@ def run_gui():
             if i not in visible_nodes and not alternatives_var.get():
                 continue
             x = xpos(i)
-            graph_canvas.create_oval(x - 4, y - 4, x + 4, y + 4, fill="#235b78", outline="")
+            graph_canvas.create_oval(x - 4, y - 4, x + 4, y + 4, fill=COLORS["navy"], outline="")
             graph_canvas.create_text(x, y + 15, text=name, font=("Segoe UI", 8))
-            graph_canvas.create_text(x, y + 29, text=f"{coord:.1f}", font=("Segoe UI", 7), fill="#555555")
+            graph_canvas.create_text(x, y + 29, text=f"{coord:.1f}", font=("Segoe UI", 7), fill=COLORS["muted"])
         graph_canvas.create_text(left, 13, anchor="w", text="Selected candidate path", font=("Segoe UI", 9, "bold"))
 
     def redraw_graph():
@@ -346,7 +378,7 @@ def run_gui():
             graph_canvas.delete("all")
             graph_canvas.create_text(16, 18, anchor="nw",
                                     text="Run a spectrum to see fragment masses and the selected path.",
-                                    font=("Segoe UI", 10), fill="#555555")
+                                    font=("Segoe UI", 10), fill=COLORS["muted"])
             return
         result = state["result"]
         path = result.get("paths", [result.get("path", [])])[0] if result.get("paths") else result.get("path", [])
@@ -400,7 +432,7 @@ def run_gui():
         except Exception as exc:
             messagebox.showerror("Could not run all cases", str(exc))
 
-    ttk.Label(root, textvariable=status, relief="sunken", anchor="w", padding=(8, 4)).pack(fill="x", side="bottom")
+    ttk.Label(root, textvariable=status, style="Status.TLabel", anchor="w").pack(fill="x", side="bottom")
     graph_canvas.bind("<Configure>", lambda _event: redraw_graph())
     if cases:
         load_sample()
