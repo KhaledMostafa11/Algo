@@ -113,7 +113,7 @@ The 2.4 GB Zenodo archive and MassIVE/Casanovo documentation were investigated. 
 - I/L is mass-identical; incomplete evidence and capped output can omit the truth.
 - Edge gaps are bounded below 400 Da; modified residues and explicit fragment charge/deisotoping are unsupported.
 - The synthetic simulator and constant intensity distribution do not represent instrument physics.
-- Real confidence generalization failed. No calibrated real probability, real model or clinical validation is claimed.
+- Real confidence generalization failed. A separate real-pilot fit now exists as an experiment; no calibrated real probability or clinical validation is claimed.
 - The small real population is a convenience pilot; original species/run provenance and representative sampling are not verified.
 - Live GUI callbacks were tested; every interactive operation and every possible desktop configuration was not tested.
 - Prepared slide timing fits approximately 12-15 minutes including the demo; actual team delivery still needs rehearsal.
@@ -136,6 +136,10 @@ Study masses -> simulator -> graph -> clean M -> scored Q -> brute-force tests -
 ## Experimental branch addition
 
 `peptide_dp/dp_scored_topk.py` adds an opt-in bounded union of the best five scored Q paths. It preserves the original solver and GUI behavior. `python tools/compare_topk.py` reproduces the comparison in `peptide_dp/results/topk_experiment.json`: synthetic test candidate-set recovery rose from 2,061 to 2,213 rows across 525 peptide groups; the 103-spectrum real pilot rose from 8 to 16, while best-path recovery stayed 8. The 100-candidate cap was reached on 2,271/2,625 synthetic test rows and 67/103 real rows. This is a candidate coverage experiment, not a top-ranked accuracy or calibration result, and the real pilot is reused diagnostic data. The option is not promoted to the default, GUI, report or saved confidence model. The regression suite checks max-path-one parity and the top-three path scores against exhaustive enumeration on a small graph.
+
+## Real-pilot model and GUI update
+
+At the user's request, `python -m peptide_dp.ml.train_real_pilot` fits a separate standard-library logistic model from the pinned real feature CSV. It uses 102 nonempty rows, with 8 positive examples across 8 peptide groups. Four-fold peptide-group CV Brier is 0.08244; the fold-prevalence baseline is 0.07228. The fit does not beat that baseline, so it remains an experimental model score, not validated confidence. The original synthetic model and its results remain unchanged. The GUI model selector displays the real-pilot score only when that option is selected and marks pilot training scans in-sample. `GUI_GUIDE.md` documents every field, panel, button and score message. The updated smoke test checks both synthetic confidence and the real-pilot in-sample notice.
 
 ## Reproduction
 

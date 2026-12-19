@@ -227,7 +227,7 @@ One best parent per cell and one terminal cross edge yield one selected graph pa
 
 Default edge score is `1 + .01*min(endpoint intensities)`, treating auxiliary endpoint intensity as zero. `short_edge_score` is inverse minimum label length; `intensity_score` is `.5 + intensity(a)+intensity(b)`. These are teaching scores, not calibrated biological likelihoods.
 
-Expand labels along the selected path using a bounded Cartesian product. Scored default is 100 strings. **There is no Top-K graph-path implementation.** Several returned strings can be alternative labels on one path. Candidate order is not a validated top-1 biological ranking. I/L normalization maps I to L for grouping/evaluation only; candidate strings retain both.
+Expand labels along the selected path using a bounded Cartesian product. Scored default is 100 strings. The frozen solver has one best path; this branch adds a separate experimental top-five union in `dp_scored_topk.py`, not a replacement. Several returned strings can be alternative labels on one path. Candidate order is not a validated top-1 biological ranking. I/L normalization maps I to L for grouping/evaluation only; candidate strings retain both.
 
 ### Correctness assumptions and complexity
 
@@ -396,7 +396,7 @@ Submission materials: report **7 pages**, presentation **14 landscape slides** w
 
 ## H. Unresolved real-data problem: evidence versus hypotheses
 
-**Confirmed observations:** The real sample has low candidate-set recall (8/103), few positives and many wrong nonempty sets. Synthetic probabilities are strongly overconfident on that population; selected logistic Brier is worse than both required baselines. Source sample provenance is limited, only 100 eligible peptide groups exist, and no real model/calibration was fitted. These observations justify withholding real probability claims.
+**Confirmed baseline observations:** The real sample has low candidate-set recall (8/103), few positives and many wrong nonempty sets. Synthetic probabilities are strongly overconfident on that population; selected logistic Brier is worse than both required baselines. Source sample provenance is limited and only 100 eligible peptide groups exist. A separate experimental real-pilot model was fitted later on the branch; its grouped CV is worse than prevalence and does not justify real confidence claims.
 
 **Supported implementation facts that may contribute, without establishing causation:**
 
@@ -533,3 +533,9 @@ The portable export replay passed against frozen baseline commit `1962e12784d639
 ### Bounded alternate-path experiment
 
 A separate `peptide_dp/dp_scored_topk.py` prototype now unions candidates from the best five Q paths, capped at 100 total candidates. The default `solve_scored` and GUI are unchanged; the saved confidence model is intentionally out of scope for a multi-path union. Reproduction: restore the frozen dataset, then run `python tools/compare_topk.py`. Results are saved in `peptide_dp/results/topk_experiment.json`: on 2,625 synthetic test variants from 525 held-out peptide groups, candidate-set recovery increased from 2,061 to 2,213 rows, while any-variant group recovery increased 494 to 511. On the already examined real pilot, it increased from 8 to 16 of 103; the best-path recovery stayed at 8. The candidate cap was reached on 2,271 synthetic rows and 67 real rows. This does not establish a real-data improvement or top-ranked accuracy. Keep the prototype opt-in; next work should address candidate cap/ranking and independent experimental evaluation before considering default or GUI use. Regression suite now has 22 tests, including max_paths=1 parity and an exhaustive top-three small-graph check.
+
+### Real-pilot model request completed
+
+A later user request asked for a model trained on the prepared real data. To preserve the synthetic baseline, this was fitted as a second, explicitly experimental model rather than replacing `ml/confidence_model.json`. Run `python -m peptide_dp.ml.train_real_pilot` to reproduce it from the pinned `data/handoff/real_ml_features.csv`; the trainer uses only Python's standard library and checks the CSV SHA-256 before fitting. It excludes the one no-candidate row and the synthetic diagnostic-probability column, trains on 102 rows (8 positives across 8 groups), and keeps peptide groups together in four folds. Held-out grouped CV Brier is 0.08244 versus 0.07228 for the fold-training-prevalence baseline, so this model did not beat the simple baseline and is not calibrated. Do not describe its score as validated real confidence.
+
+The model is `peptide_dp/ml/confidence_model_real_pilot.json`; grouped-CV results are `peptide_dp/results/real_model_evaluation.json`. `peptide_dp/ml/inference.py` exposes `predict_real_pilot_score`. The GUI now has a confidence-model selector; the real-pilot option is marked experimental, displays CV comparison, and flags known pilot scans as in-sample. The default synthetic model remains unchanged. `GUI_GUIDE.md` explains every field, panel, button and model message. Verification on this branch: 23 unit tests pass; `python -m peptide_dp.gui_smoke` exercised both synthetic confidence and the real-pilot in-sample warning. The user-run `run_all_checks` and GUI smoke also generated updated `peptide_dp/results.csv`, `deliverables/gui_verified.png` and `results/gui_verification.json`; these are local verification outputs, not changes to DP scoring.

@@ -62,7 +62,7 @@ These answers describe the final implementation and measured evidence.
 
 **27. Are candidates exhaustive?** Only within the supported graph when no limit truncated output. Path, candidate and traversal budgets are explicit.
 
-**28. Are there Top-K graph paths?** No. Clean mode enumerates bounded feasible paths; scored mode selects one graph path, potentially with several label strings.
+**28. Are there Top-K graph paths?** The default scored mode selects one graph path, potentially with several label strings. A separate experimental function unions strings from its best five paths with a 100-candidate cap. It is not in the GUI/default solver and does not establish top-ranked accuracy.
 
 **29. What about one residue or no fragments?** Zero observations are valid. A direct endpoint edge can reconstruct a supported residue or short sequence.
 
@@ -108,9 +108,9 @@ These answers describe the final implementation and measured evidence.
 
 **48. What happened on real data?** DP recovered 8/103 references. One output was empty. Logistic Brier .849 on 102 nonempty outputs shows poor probability transfer despite ROC-AUC .766.
 
-**49. Did you fit real or mixed models?** No. The independent convenience sample has only eight positives. It stays external; a reliable real confidence model is not justified.
+**49. Did you fit real or mixed models?** A separate experimental real-pilot logistic model was later fit from 102 nonempty rows with eight positives across eight peptide groups. Four-fold peptide-group CV Brier is 0.0824 versus 0.0723 for the fold-prevalence baseline. It does not beat that baseline and is not a validated real confidence model. The original synthetic model remains unchanged.
 
-**50. Why suppress real confidence?** External evidence contradicts calibrated use. The GUI shows a warning instead of a misleading percentage.
+**50. Why suppress synthetic confidence on real inputs?** The synthetic model has poor real-pilot calibration. The GUI keeps it suppressed. An optional real-pilot model score is available for inspection, but it is experimental, shows its CV comparison, and flags pilot scans used in training as in-sample.
 
 **51. How was correctness tested?** Twenty-one regression tests, 200 clean random DAGs, 1,000 signed-score scored DAGs, 100 simulated graph comparisons and actual Tk callbacks.
 

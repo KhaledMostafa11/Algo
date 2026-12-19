@@ -12,6 +12,8 @@ noisy-spectrum DP, backtracking, Tkinter visualization and optional supervised
   improvements belong on `real-data-improvements`, preserving `review-and-bonus`.
 - [DATA_MANIFEST.md](DATA_MANIFEST.md): actual artifact paths, sizes, checksums,
   licensing, publication and restoration instructions.
+- [GUI_GUIDE.md](GUI_GUIDE.md): what every GUI control and panel does, with a
+  short sample walkthrough.
 - [PROJECT_GUIDE.md](PROJECT_GUIDE.md), [SOURCE_MAP.md](SOURCE_MAP.md),
   [DISCUSSION_QA.md](DISCUSSION_QA.md), [DEMO_GUIDE.md](DEMO_GUIDE.md),
   [PRESENTATION_GUIDE.md](PRESENTATION_GUIDE.md), [FINAL_AUDIT.md](FINAL_AUDIT.md).
@@ -23,15 +25,17 @@ model fitting or new parameter experiments. Main remains the original team work.
 ## Clone and restore the exact prepared data
 
 ```powershell
-git clone -b review-and-bonus https://github.com/KhaledMostafa11/Algo.git
+git clone -b real-data-improvements https://github.com/KhaledMostafa11/Algo.git
 Set-Location Algo
 python tools/restore_handoff_data.py
 python tools/restore_handoff_data.py --verify-only
 ```
 
-The repository supplies the complete **17,500-row compressed synthetic ML table**,
+`real-data-improvements` builds on the reviewed `review-and-bonus` baseline. The
+repository supplies the complete **17,500-row compressed synthetic ML table**,
 a **128-spectrum annotated experimental MGF**, the **103 processed real inputs**,
-their feature/label export, generation/split metadata and the saved JSON model.
+their feature/label export, generation/split metadata, the synthetic model and
+the separate experimental real-pilot model.
 Restoration copies checksummed snapshots to the existing ignored working paths;
 it refuses to overwrite different data. No large download or retraining is
 needed to inspect the baseline or run the prepared demo.
@@ -71,13 +75,30 @@ means/scales. No separate pickle/joblib/scaler file is missing. In Python, use
 `solve_scored(spectrum,.1)` followed by
 `predict_confidence(spectrum,result,.1)` from `peptide_dp.ml.inference`.
 The confidence scope is physical masses, default scored DP, delta .1 and supported
-predicted lengths. Empty/unsupported inputs show messages; the published real
-pilot suppresses unvalidated experimental probabilities.
+predicted lengths. Empty/unsupported inputs show messages. The synthetic model
+does not produce confidence for the known real pilot; select the separate
+experimental option to inspect the real-pilot model score.
+
+The GUI has a **Confidence model** selector. `Synthetic (default)` uses the
+existing synthetic-trained model. `Real pilot (experimental)` uses a separate
+model fitted from the real feature CSV:
+
+```powershell
+python -m peptide_dp.ml.train_real_pilot
+```
+
+This uses Python's standard library, writes
+`peptide_dp/ml/confidence_model_real_pilot.json` and
+`peptide_dp/results/real_model_evaluation.json`, and leaves the synthetic model
+untouched. It fits 102 nonempty spectra with only 8 positive peptide groups.
+Four-fold peptide-group CV Brier is 0.0824, worse than the fold-prevalence
+baseline 0.0723. The GUI labels this score experimental and marks pilot training
+scans as in-sample. Do not present it as validated real-data confidence.
 
 `run_all_checks` writes the legacy results CSV; `gui_smoke` updates desktop
 verification artifacts. Run these in a clean copy when preserving every frozen
 result byte. The handoff verification captured the checks without altering the
-baseline CSV. Current results: **22 tests and 1,300 independent graph comparisons
+baseline CSV. Current results: **23 tests and 1,300 independent graph comparisons
 pass**, and all five prepared scored demos match their saved expected outputs.
 
 An optional experimental candidate expansion is available as
@@ -97,15 +118,18 @@ the reference appears anywhere in the bounded set, not top-1 peptide accuracy.
 
 Experimental: **128 acquired / 103 eligible spectra**, 100 eligible peptide
 groups, **8/103 candidate-set recovery**, one empty output. Synthetic-trained
-logistic Brier is **0.84877439** on 102 nonempty real outputs. No real model or
-real calibrator was fitted. The small convenience sample is not a representative
-benchmark; original species/run provenance was not established. Improving the
-classifier alone cannot recover sequences absent from DP candidates.
+logistic Brier is **0.84877439** on 102 nonempty real outputs. The separate
+real-pilot model is an experimental fit; its grouped CV Brier is worse than the
+prevalence baseline, so it is not a validated real model or calibrator. The small
+convenience sample is not a representative benchmark; original species/run
+provenance was not established. Improving the classifier alone cannot recover
+sequences absent from DP candidates.
 
 The simulator omits instrument fragmentation/charge/isotope/loss physics. I/L
-are mass-identical. Output/edge limits can omit references. There is no Top-K
-graph-path engine or clinical validation. See the handoff for confirmed facts
-versus hypotheses and the narrower limitations of the confidence guard.
+are mass-identical. Output/edge limits can omit references. An optional bounded
+Top-K experiment is not the default or a validated biological ranking. There is
+no clinical validation. See the handoff for confirmed facts versus hypotheses
+and the limits of both confidence models.
 
 ## Reproduce later on a separate branch/output copy
 

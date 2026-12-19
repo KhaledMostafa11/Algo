@@ -113,6 +113,16 @@ class RegressionTests(unittest.TestCase):
                       total+default_score(graph,a,b))
         visit(graph.X(0),set(),0.0)
         self.assertEqual(bounded['path_scores'],sorted(scores,reverse=True)[:3])
+    def test_real_pilot_model_is_separate_and_marked_in_sample(self):
+        from peptide_dp.ml.inference import predict_real_pilot_score
+        real=json.loads((Path(__file__).parents[1]/'data'/'demo_real.json').read_text())
+        result=solve_scored(real,.1)
+        estimate=predict_real_pilot_score(real,result,.1)
+        self.assertTrue(estimate['available'])
+        self.assertTrue(estimate['in_sample'])
+        self.assertTrue(0<=estimate['score']<=1)
+        synthetic=simulate_spectrum('PEPTIDE',mass_model='physical')
+        self.assertFalse(predict_real_pilot_score(synthetic,solve_scored(synthetic,.1))['available'])
     def test_no_truth_leak(self):
         x=simulate_spectrum('PEPTIDE',noise_peaks=3,seed=4,mass_model='physical');a=solve_scored(x,.1)
         features=extract_features(x,a);x.pop('truth');x.pop('simulation');b=solve_scored(x,.1)

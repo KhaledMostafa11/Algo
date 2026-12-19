@@ -1,7 +1,7 @@
 """Tkinter interface for loading, simulating, solving, and inspecting spectra."""
 import json,re,tkinter as tk
 import threading,queue
-from .ml.inference import predict_confidence
+from .ml.inference import predict_confidence,predict_real_pilot_score
 from pathlib import Path
 from tkinter import ttk,filedialog,messagebox
 from .dp_core import solve_clean,print_backtrack
@@ -28,6 +28,11 @@ def run_gui():
     model_var=tk.StringVar(value='physical')
     ttk.Label(top,text='Mass convention').grid(row=3,column=2)
     ttk.Combobox(top,textvariable=model_var,values=['physical','approximate'],state='readonly',width=16).grid(row=3,column=3,sticky='w')
+    confidence_model=tk.StringVar(value='Synthetic (default)')
+    ttk.Label(top,text='Confidence model').grid(row=3,column=4)
+    ttk.Combobox(top,textvariable=confidence_model,
+                 values=['Synthetic (default)','Real pilot (experimental)'],
+                 state='readonly',width=24).grid(row=3,column=5,sticky='w')
     status=tk.StringVar(value='Load a sample, paste masses, or simulate a peptide.')
     body=ttk.Panedwindow(root,orient='vertical'); body.pack(fill='both',expand=True,padx=8,pady=5)
     upper=ttk.Panedwindow(body,orient='horizontal'); lower=ttk.Panedwindow(body,orient='horizontal'); body.add(upper,weight=3); body.add(lower,weight=2)
@@ -36,8 +41,14 @@ def run_gui():
     table_text=tk.Text(table_frame,width=36,height=16,wrap='none',font=('Consolas',10)); table_text.pack(fill='both',expand=True)
     horizontal=ttk.Scrollbar(table_frame,orient='horizontal',command=table_text.xview);horizontal.pack(fill='x')
     table_text.configure(xscrollcommand=horizontal.set)
-    output=tk.Text(lower,height=12); lower.add(output,weight=2)
-    log=tk.Text(lower,height=12); lower.add(log,weight=3)
+    output_frame=ttk.Frame(lower); lower.add(output_frame,weight=2)
+    output=tk.Text(output_frame,height=12); output.pack(side='left',fill='both',expand=True)
+    output_scroll=ttk.Scrollbar(output_frame,orient='vertical',command=output.yview)
+    output_scroll.pack(side='right',fill='y'); output.configure(yscrollcommand=output_scroll.set)
+    log_frame=ttk.Frame(lower); lower.add(log_frame,weight=3)
+    log=tk.Text(log_frame,height=12); log.pack(side='left',fill='both',expand=True)
+    log_scroll=ttk.Scrollbar(log_frame,orient='vertical',command=log.yview)
+    log_scroll.pack(side='right',fill='y'); log.configure(yscrollcommand=log_scroll.set)
     controls=ttk.Frame(root,padding=8); controls.pack(fill='x')
     state={'spectrum':None,'result':None,'graph':None,'steps':[],'step':0,'cells':{},'busy':False,'timer':None}
     def load_sample():
@@ -81,10 +92,24 @@ def run_gui():
                 graph=value['graph'];state.update(spectrum=data,result=value,graph=graph,steps=value['steps'],step=0)
                 _show_result(selected,value,graph)
                 if selected=='scored':
-                    confidence=predict_confidence(data,value,d)
-                    if confidence['available']:
-                        output.insert('end',f"\nSynthetic candidate-set confidence: {confidence['confidence']:.1%}\nModel: {confidence['model']} {confidence['version']}\n{confidence['scope']}\n")
-                    else:output.insert('end','\nML: '+confidence['message']+'\n')
+                    if confidence_model.get()=='Real pilot (experimental)':
+                        confidence=predict_real_pilot_score(data,value,d)
+                        if confidence['available']:
+                            notice=f"Experimental real-pilot model score: {confidence['score']:.1%}\n"
+                            notice+=f"Training examples: {confidence['training_rows']}; positive peptide groups: {confidence['positive_groups']}\n"
+                            if confidence['cv_brier'] is not None:
+                                notice+=f"Grouped CV Brier: {confidence['cv_brier']:.3f}; prevalence baseline: {confidence['prevalence_brier']:.3f}\n"
+                            if confidence['in_sample']:
+                                notice+='This scan was used for training; this score is in-sample.\n'
+                            notice+=confidence['message']+'\n\n'
+                        else:notice='Real-pilot model: '+confidence['message']+'\n\n'
+                        output.insert('1.0',notice);output.see('1.0')
+                    else:
+                        confidence=predict_confidence(data,value,d)
+                        if confidence['available']:
+                            notice=f"Synthetic candidate-set confidence: {confidence['confidence']:.1%}\nModel: {confidence['model']} {confidence['version']}\n{confidence['scope']}\n\n"
+                        else:notice='ML: '+confidence['message']+'\n\n'
+                        output.insert('1.0',notice);output.see('1.0')
             threading.Thread(target=worker,daemon=True).start();root.after(40,poll)
         except Exception as exc:
             state['busy']=False;messagebox.showerror('Could not solve spectrum',str(exc))

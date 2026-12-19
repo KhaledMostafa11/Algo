@@ -48,11 +48,11 @@ Speaker 4. 60 seconds. Lower Brier is better. Explain reliability as observed re
 
 ## Slide 12: The experimental pilot reveals a domain gap
 
-Speaker 4. 65 seconds. The pinned 283 KB MGF is a convenience sample, below the initial 500-2000 target. Excluded 25 modified/unsupported annotations. Filter peaks using metadata, fixed mass bounds and intensity only. 102 nonempty real outputs had logistic Brier .849, worse than baselines. No real-data training or validated real calibration. Sources: real_metadata.json and ml/evaluation.json.
+Speaker 4. 65 seconds. The pinned 283 KB MGF is a convenience sample, below the initial 500-2000 target. Excluded 25 modified/unsupported annotations. Filter peaks using metadata, fixed mass bounds and intensity only. 102 nonempty real outputs had synthetic-model Brier .849, worse than baselines. A later branch-only real-pilot fit used 8 positive groups; grouped CV Brier .0824 was worse than the .0723 prevalence baseline. It is experimental, not validated calibration. Sources: real_metadata.json, ml/evaluation.json and results/real_model_evaluation.json.
 
 ## Slide 13: Live demo exposes the reconstruction process
 
-Speaker 5. 90-second demo. Run python main.py --gui. Show PEPTIDE/PEPTLDE and candidate count two, then noise and missing examples. Explain the real warning without showing a probability. If the desktop fails, use the verified screenshot and CLI commands in DEMO_GUIDE.md.
+Speaker 5. 90-second demo. Run python main.py --gui. Show PEPTIDE/PEPTLDE and candidate count two, then noise and missing examples. On demo_real, the synthetic model still shows its warning. The optional real-pilot score is available for explanation; identify it as experimental and in-sample. If the desktop fails, use the verified screenshots and CLI commands in DEMO_GUIDE.md.
 
 ## Slide 14: The result is a transparent teaching system
 
