@@ -6,7 +6,7 @@ Run the app from the repository folder:
 python main.py --gui
 ```
 
-The window opens with `demo_clean.json` selected, loaded, and solved so the graph and candidate list are visible right away. Spectrum and method controls are grouped in a scrollable left panel; the graph and result tabs stay visible on the right. The interface uses a dark teal heading and a light work area. The GUI shows the DP solving process; it does not train a model.
+The window opens with `demo_clean.json` selected, loaded, and solved so the graph and candidate list are visible right away. Spectrum and method controls are grouped in a scrollable left panel; the graph and result tabs stay visible on the right. The interface uses a pale blue background, dark headings, white work areas, and a coral Run button. The GUI shows the DP solving process; it does not train a model.
 
 ## The four steps in the window
 

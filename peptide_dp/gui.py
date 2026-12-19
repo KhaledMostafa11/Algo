@@ -16,17 +16,18 @@ from .simulator import simulate_spectrum
 DATA = Path(__file__).parent / "data"
 SCORES = {"Default": default_score, "Short edges": short_edge_score, "Intensity": intensity_score}
 COLORS = {
-    "background": "#f2f5f6",
-    "panel": "#f7f9fa",
+    "background": "#edf3fc",
+    "panel": "#f7faff",
     "white": "#ffffff",
-    "navy": "#294653",
-    "teal": "#287f83",
-    "text": "#24343b",
-    "muted": "#607078",
-    "border": "#c8d2d6",
-    "path": "#c45445",
-    "active": "#287f83",
-    "highlight": "#f3dfa1",
+    "navy": "#172233",
+    "teal": "#326fce",
+    "coral": "#f07d68",
+    "text": "#1d2939",
+    "muted": "#687990",
+    "border": "#d5dfed",
+    "path": "#ed806b",
+    "active": "#326fce",
+    "highlight": "#ffe0d8",
 }
 
 
@@ -46,28 +47,30 @@ def run_gui():
     style.configure("TFrame", background=COLORS["background"])
     style.configure("TLabel", background=COLORS["background"], foreground=COLORS["text"])
     style.configure("Hint.TLabel", foreground=COLORS["muted"])
-    style.configure("TLabelframe", background=COLORS["background"], bordercolor=COLORS["border"])
+    style.configure("TLabelframe", background=COLORS["background"], bordercolor=COLORS["border"],
+                    relief="solid", borderwidth=1)
     style.configure("TLabelframe.Label", background=COLORS["background"],
                     foreground=COLORS["navy"], font=("Segoe UI", 10, "bold"))
-    style.configure("TButton", padding=(10, 5), background="#e2e9eb", foreground=COLORS["text"])
-    style.map("TButton", background=[("active", "#d5e0e3")])
-    style.configure("Accent.TButton", padding=(12, 5), background=COLORS["teal"], foreground=COLORS["white"])
-    style.map("Accent.TButton", background=[("active", "#20686c")])
+    style.configure("TButton", padding=(10, 5), background=COLORS["white"], foreground=COLORS["text"])
+    style.map("TButton", background=[("active", "#e4edfa")])
+    style.configure("Accent.TButton", padding=(12, 6), background=COLORS["coral"], foreground=COLORS["white"])
+    style.map("Accent.TButton", background=[("active", "#df6d58")])
     style.configure("TEntry", fieldbackground=COLORS["white"], foreground=COLORS["text"])
     style.configure("TCombobox", fieldbackground=COLORS["white"], foreground=COLORS["text"])
     style.configure("TCheckbutton", background=COLORS["background"], foreground=COLORS["text"])
     style.configure("TNotebook", background=COLORS["background"], borderwidth=0)
-    style.configure("TNotebook.Tab", padding=(10, 5), background="#e2e9eb", foreground=COLORS["text"])
+    style.configure("TNotebook.Tab", padding=(10, 5), background="#e2eaf5", foreground=COLORS["text"])
     style.map("TNotebook.Tab", background=[("selected", COLORS["white"])])
     style.configure("Status.TLabel", background="#e1e9eb", foreground=COLORS["muted"], padding=(8, 5))
 
-    header = tk.Canvas(root, height=88, background=COLORS["navy"], highlightthickness=0)
+    header = tk.Canvas(root, height=96, background=COLORS["background"], highlightthickness=0)
     header.pack(fill="x")
-    header.create_text(16, 29, anchor="w", text="Peptide sequencing",
-                       font=("Segoe UI", 16, "bold"), fill=COLORS["white"])
-    header.create_text(16, 60, anchor="w",
+    header.create_text(18, 32, anchor="w", text="Peptide sequencing",
+                       font=("Segoe UI", 22, "bold"), fill=COLORS["navy"])
+    header.create_rectangle(18, 48, 70, 51, fill=COLORS["coral"], outline="")
+    header.create_text(18, 73, anchor="w",
                        text="Choose a spectrum, choose how to solve it, then inspect the candidate paths.",
-                       font=("Segoe UI", 10), fill="#d5e2e5")
+                       font=("Segoe UI", 10), fill=COLORS["muted"])
 
     cases = sorted(p.name for p in DATA.glob("*.json")
                    if p.name not in ("real_pilot.json", "real_metadata.json"))
@@ -185,9 +188,9 @@ def run_gui():
                      selectbackground="#d4e8e8", relief="flat", highlightthickness=1,
                      highlightbackground=COLORS["border"])
     output.tag_configure("section", font=("Segoe UI", 10, "bold"), foreground=COLORS["navy"])
-    output.tag_configure("primary", font=("Segoe UI", 15, "bold"), foreground=COLORS["teal"], spacing1=3, spacing3=3)
+    output.tag_configure("primary", font=("Segoe UI", 15, "bold"), foreground=COLORS["coral"], spacing1=3, spacing3=3)
     output.tag_configure("candidate", font=("Segoe UI", 11, "bold"), foreground=COLORS["text"], spacing1=2)
-    output.tag_configure("confidence", foreground=COLORS["muted"], background="#eef4f4", lmargin1=7,
+    output.tag_configure("confidence", foreground=COLORS["muted"], background="#f1f5fb", lmargin1=7,
                          lmargin2=7, rmargin=7, spacing1=4, spacing3=4)
     output.pack(side="left", fill="both", expand=True)
     out_scroll = ttk.Scrollbar(summary_tab, orient="vertical", command=output.yview)
