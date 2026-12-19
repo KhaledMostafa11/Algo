@@ -24,14 +24,23 @@ def run_gui():
     root.minsize(900, 820)
 
     style = ttk.Style(root)
-    style.configure("Title.TLabel", font=("Segoe UI", 16, "bold"))
     style.configure("Hint.TLabel", foreground="#555555")
 
-    header = ttk.Frame(root, padding=(14, 12, 14, 4))
+    header = tk.Canvas(root, height=88, background="#f0f0f0", highlightthickness=0)
     header.pack(fill="x")
-    ttk.Label(header, text="Peptide sequencing", style="Title.TLabel").pack(anchor="w")
-    ttk.Label(header, text="Choose a spectrum, choose how to solve it, then inspect the candidate paths.",
-              style="Hint.TLabel").pack(anchor="w", pady=(3, 0))
+    header_photo = tk.PhotoImage(file=str(DATA / "gui_background.png")).subsample(2, 2)
+
+    def draw_header(event):
+        header.delete("all")
+        image_x = max(650, event.width - 310)
+        header.create_image(image_x, -130, anchor="nw", image=header_photo)
+        header.create_text(16, 29, anchor="w", text="Peptide sequencing",
+                           font=("Segoe UI", 16, "bold"), fill="#202020")
+        header.create_text(16, 60, anchor="w",
+                           text="Choose a spectrum, choose how to solve it, then inspect the candidate paths.",
+                           font=("Segoe UI", 10), fill="#555555")
+
+    header.bind("<Configure>", draw_header)
 
     cases = sorted(p.name for p in DATA.glob("*.json")
                    if p.name not in ("real_pilot.json", "real_metadata.json"))
@@ -109,8 +118,8 @@ def run_gui():
     content.pack(fill="both", expand=True)
     graph_box = ttk.LabelFrame(content, text="3. Spectrum graph", padding=6)
     results_box = ttk.LabelFrame(content, text="4. Results and working", padding=6)
-    graph_box.pack(fill="x", pady=(0, 6))
-    results_box.pack(fill="both", expand=True)
+    graph_box.pack(side="left", fill="both", expand=True, padx=(0, 6))
+    results_box.pack(side="left", fill="both", expand=True, padx=(6, 0))
     graph_canvas = tk.Canvas(graph_box, background="white", height=130, highlightthickness=0)
     graph_canvas.pack(fill="both", expand=True)
     ttk.Checkbutton(graph_box, text="Show alternative links (can be dense)", variable=alternatives_var,
@@ -293,7 +302,7 @@ def run_gui():
 
     def _draw_graph(graph, path, active_edge=None):
         graph_canvas.delete("all")
-        width = max(graph_canvas.winfo_width(), 740)
+        width = max(graph_canvas.winfo_width(), 360)
         height = max(graph_canvas.winfo_height(), 180)
         y = height * .48
         left, right = 35, width - 30
