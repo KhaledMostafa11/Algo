@@ -66,7 +66,8 @@ def run():
                     print(evidence);root.after(200,root.destroy)
                 root.after(50,real_finished)
             root.after(100,finished)
-        root.mainloop=lambda:(root.after(250,check),original_loop())
+        # Let the GUI's automatic first sample solve finish before changing its method.
+        root.mainloop=lambda:(root.after(1000,check),original_loop())
         return root
     gui.tk.Tk=factory
     try:gui.run_gui()

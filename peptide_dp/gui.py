@@ -396,4 +396,6 @@ def run_gui():
     if cases:
         load_sample()
     root.after_idle(redraw_graph)
+    if cases:
+        root.after(150, run_solver)
     root.mainloop()
