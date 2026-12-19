@@ -8,35 +8,19 @@ python main.py --gui
 
 The window opens with `demo_clean.json` selected and loaded. The GUI shows the DP solving process; it does not train a model.
 
-## Controls across the top
+## The four steps in the window
 
-- **W**: neutral mass of the precursor peptide.
-- **Peaks**: comma-separated observed fragment masses. `Open JSON...` loads a prepared one-spectrum JSON file; the GUI does not open MGF files or the full 103-spectrum pilot list directly.
-- **delta**: full mass tolerance width for matching a graph edge to a residue string. The default is 0.1 Da, so a match may differ by up to 0.05 Da.
-- **Algorithm**: `clean` runs the Boolean M dynamic program; `scored` runs the noisy-spectrum Q dynamic program and selects a highest-scoring graph path.
-- **Score**: used only by `scored`. `Default` gives each edge a point plus a small intensity bonus. `Short edges` favors shorter residue labels. `Intensity` favors edges touching stronger peaks. Leave this on `Default` for the saved synthetic confidence model.
-- **Peptide to simulate**: peptide letters for a teaching spectrum. The default is `ACD`.
-- **Missing count**: number of simulated fragment ions to leave out.
-- **Noise count**: number of random peaks to add to a simulated spectrum.
-- **Sample**: a prepared JSON example. Choose one and press `Load sample` to fill the mass and peak fields. `demo_real.json` is a real Casanovo pilot spectrum; the other demo cases are teaching examples.
-- **Mass convention**: `physical` uses proton and water mass corrections. `approximate` uses the legacy simplified coordinates. Loading a sample selects its convention automatically. Keep the supplied setting when running a prepared sample.
-- **Confidence model**: `Synthetic (default)` uses the synthetic-trained model when its input conditions match. `Real pilot (experimental)` uses the separate fit to the small annotated real pilot and marks scores from pilot training scans as in-sample.
+- **1. Spectrum**: select a bundled example and press `Load sample`, open a single-spectrum JSON, or enter precursor mass **W** and comma-separated fragment masses. The GUI does not open MGF files or the full pilot list directly. `demo_real.json` is a real Casanovo pilot spectrum; the other examples are teaching cases.
+- **2. Method**: `clean` lists valid candidates. `scored` ranks paths using the selected path score. **Tolerance delta** is the full mass tolerance width; the default 0.1 Da allows a difference up to 0.05 Da. Keep the sample's **Mass convention** when solving a prepared example. The candidate-set estimate is not sequencing accuracy: the synthetic option is calibrated on simulated data, and the real-pilot option is experimental.
+- **Optional: make a test spectrum**: enter a peptide and choose how many peaks to omit or add as noise, then press `Simulate`.
+- **Run** solves the current spectrum. **Run all** checks the bundled examples against their known simulated answers.
 
-## Main panels
+## Results
 
-- **Graph, upper left**: dots are possible fragment positions. Arcs are mass-compatible residue links. Red arcs show the selected path; pale arcs show other possible links.
-- **DP table, upper right**: `clean` displays M reachability cells. `scored` displays Q scores. `-inf` means that no path reached the cell. The yellow cell follows the current step in the log.
-- **Result, lower left**: model notice first, then candidate sequences, path score and output cap status. It has a scrollbar for long candidate lists. A candidate list is a set of possibilities; it does not prove that every candidate is biologically correct.
-- **DP log, lower right**: recurrence updates and the selected path. It has a scrollbar; use the step controls to follow how the result was built.
-
-## Buttons
-
-- **Open JSON...**: load one spectrum saved as a JSON object with `W` and `peaks`.
-- **Load sample**: load the selected prepared example.
-- **Simulate**: create a spectrum from the peptide and missing/noise counts above.
-- **Run**: solve the current spectrum.
-- **Run all**: solve each prepared example using the selected algorithm and show candidate recovery against the example annotations.
-- **Previous step**, **Next step**, **Play**: move through or animate the DP log and highlight the related table cell/path edge.
+- **Spectrum graph**: dots are possible fragment positions and arcs are residue links. Red arcs show one selected candidate path. Alternative links are hidden initially; check `Show alternative links` to display them.
+- **Candidates**: model note (when available), candidate sequences, path score, and whether output was truncated. A candidate list contains possibilities; it does not confirm which peptide is biologically correct.
+- **DP table**: `clean` shows M reachability cells; `scored` shows Q scores. `-inf` means no path reached that cell.
+- **Step-by-step**: recurrence updates and backtracking. Use `Previous step`, `Next step`, and `Play`; the current cell and graph edge are highlighted where available.
 
 ## Suggested demo
 
