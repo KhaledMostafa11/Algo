@@ -11,7 +11,9 @@ Optional screenshot verification uses Pillow: `python -m peptide_dp.gui_smoke`.
 
 The supplied design is retained: a blue header, rounded white cards, coral Run
 button, scrollable sidebar, residue chips, graph and segmented result tabs.
-The opening clean PEPTIDE example is solved automatically. Method and simulation
+The window starts at a 1920×1080 target when the screen allows, is capped to the
+available display area, and stays resizable with the normal Windows title-bar
+controls. The opening clean PEPTIDE example is solved automatically. Method and simulation
 controls below the fold are reachable by the sidebar scrollbar or mouse wheel.
 
 ## Inputs and controls

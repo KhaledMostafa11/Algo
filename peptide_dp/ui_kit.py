@@ -274,7 +274,7 @@ def apply_theme(kit):
     # text fields and drop-downs
     fr = S(10)
     fs = lambda fill, ring=None: str(kit.stretchy(fr, fill, c["white"], ring or c["border"], 2.0 if ring else 1.0))
-    st.element_create("Field.field", "image", fs(c["field"]), ("focus", fs(c["white"], c["blue"])),
+    st.element_create("Field.field", "image", fs(c["field"]), ("focus", fs(c["field"], c["blue"])),
                       ("readonly", fs(c["field"])), border=(fr, fr, fr, fr),
                       padding=(S(10), S(7), S(10), S(7)), sticky="nswe")
     st.layout("Field.TEntry", [("Field.field", {"sticky": "nswe", "children": [
@@ -290,11 +290,13 @@ def apply_theme(kit):
     st.configure("Field.TCombobox", fieldbackground=flat, background=flat, foreground=c["text"],
                  arrowcolor=c["muted"], bordercolor=flat, lightcolor=flat, darkcolor=flat, arrowsize=S(14),
                  selectbackground=flat, selectforeground=c["text"], insertcolor=c["navy"])
-    st.map("Field.TCombobox", fieldbackground=[("readonly", flat), ("focus", c["white"])],
-           background=[("readonly", flat), ("active", flat), ("focus", c["white"])],
-           selectbackground=[("readonly", flat)], selectforeground=[("readonly", c["text"])],
-           lightcolor=[("focus", c["white"])], darkcolor=[("focus", c["white"])],
-           bordercolor=[("focus", c["white"])], arrowcolor=[("focus", c["blue"])])
+    st.map("Field.TCombobox", fieldbackground=[("readonly", flat), ("focus", flat)],
+           background=[("readonly", flat), ("active", flat), ("focus", flat)],
+           foreground=[("disabled", c["muted"]), ("readonly", c["text"]), ("focus", c["text"])],
+           selectbackground=[("readonly", flat), ("focus", flat)],
+           selectforeground=[("readonly", c["text"]), ("focus", c["text"])],
+           lightcolor=[("focus", c["blue"])], darkcolor=[("focus", c["blue"])],
+           bordercolor=[("focus", c["blue"])], arrowcolor=[("focus", c["blue"])])
     root.option_add("*TCombobox*Listbox.background", c["white"])
     root.option_add("*TCombobox*Listbox.foreground", c["text"])
     root.option_add("*TCombobox*Listbox.selectBackground", c["coral_soft"])

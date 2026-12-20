@@ -60,14 +60,13 @@ def run_gui():
     kit = Kit(root, C)
     S, F = kit.S, kit.font
     screen_w, screen_h = root.winfo_screenwidth(), root.winfo_screenheight()
-    start_w = max(720, min(S(1360), screen_w - 40))
-    start_h = max(560, min(S(900), screen_h - 80))
-    root.geometry(f"{start_w}x{start_h}+0+0")
+    start_w = max(720, min(S(1920), screen_w - S(40)))
+    start_h = max(560, min(S(1080), screen_h - S(80)))
+    x = max(0, (screen_w - start_w) // 2)
+    y = max(0, (screen_h - start_h) // 2)
+    root.geometry(f"{start_w}x{start_h}+{x}+{y}")
     root.minsize(min(S(1040), start_w), min(S(740), start_h))
-    try:
-        root.state("zoomed")
-    except tk.TclError:
-        pass
+    root.resizable(True, True)
     root.configure(background=C["background"])
     apply_theme(kit)
 
