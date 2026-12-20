@@ -1,59 +1,203 @@
-# Presentation guide (about 12-15 minutes)
+# Presenter guide: final HTML presentation
 
-14 slides including cover. Rehearse the 90-second live demo inside the time limit.
+Primary deck: submission/Peptide_Sequencing_Presentation.html. 16 slides, 16:9, fully offline.
+Target: 13 min 20 sec of content + about 20 sec of handoffs = 13 min 40 sec. The live demo is included, not additional. Actual rehearsal timing remains unverified.
 
-## Slide 1: De novo peptide sequencing
+| Presenter | Slides | Content time | Focus |
+|---|---|---|---|
+| Member 1 | 1–3 | 2:30 | Biomedical background and problem definition |
+| Member 2 | 4–6 | 2:40 | Pipeline and graph construction |
+| Member 3 | 7–9 | 2:50 | DP rationale and formulations |
+| Member 4 | 10–12 | 2:40 | Table execution, backtracking and verification |
+| Member 5 | 13–16 | 2:40 | Experiments, live demo, limitations and one AI bonus slide |
 
-Opening, 35 seconds. Ask how fragment masses can reveal the order of amino acids. Our existing team graph/DP implementation is the foundation. The bonus estimates reliability after sequencing. Sources: Chen et al. 2001, https://arxiv.org/abs/cs/0101016.
+## Presentation controls
 
-## Slide 2: Fragment masses provide incomplete sequence evidence
+Open the HTML directly in Edge/Chrome/Firefox. Arrow keys or Space move slides. Home/End jump to the beginning/end. On slide 10, use its Previous/Next update/Reset buttons for the actual DP trace. N toggles presenter notes, F toggles fullscreen, P opens print. Navigation buttons and progress are always available. Escape exits fullscreen. Notes are also embedded offline in the HTML.
 
-45 seconds. Explain a precursor as the selected intact peptide ion and a fragment as a smaller product ion. Prefix b-ions and suffix y-ions provide complementary sequence evidence. I/L masses coincide. We do not infer protein function or claim clinical validation.
+Print uses one complete 16:9 slide per page and the final DP table. Enable background graphics in the browser print dialog if needed. Existing 14-slide PPTX/PDF remain unchanged; this guide describes the new HTML. Legacy timed notes remain in slide_content.json and the native PPTX notes.
 
-## Slide 3: The input determines a set of peptide candidates
+## Slide 1: De Novo Peptide Sequencing from Tandem Mass Spectra Using Dynamic Programming
 
-40 seconds. Distinguish neutral precursor mass from measured m/z. Real input conversion uses precursor charge from metadata. The optional ML model does not supply sequence evidence or change DP paths.
+**Member 1 · 30 seconds**
 
-## Slide 4: Two interpretations represent each observed peak
+Our question is how fragment masses can reveal an unknown peptide sequence. We turn the spectrum into a graph, solve compatible partial paths with dynamic programming, and reconstruct bounded candidate sequences. Our program exposes the table and backtracking so we can explain every stage.
 
-65 seconds. Endpoints are zero and M minus water. Derive b from prefix+proton and y from suffix+water+proton. Pair-preserving ordering handles tied coordinates. Approximate paper coordinates remain available for legacy examples. Source: graph.py and masses.py.
+**Understand:** State the project question. DP is the core algorithm. Member labels are placeholders because team names were not verified.
 
-## Slide 5: Clean DP covers every observed peak once
+**Evidence:** Official SBES 252 project statement; final project report, pp. 1–7
 
-60 seconds. State the covered-index invariant, not simply longest path. Read the four recurrence equations from the slide. Explain that noisy peaks make exactly-one coverage too restrictive. Sources: dp_core.compute_M, Chen section 3.
+## Slide 2: From a peptide to a tandem mass spectrum
 
-## Slide 6: A small table reconstructs ACD
+**Member 1 · 60 seconds**
 
-65 seconds. Work through the actual table. Coordinates are 0,71.0371,132.0269,174.0463,235.0361,289.0732. Point to the row and column labels. This is a verified approximate-model example, separate from physical-mass ML training.
+An amino acid is a building block and a peptide is an ordered chain. Residue masses exclude terminal water. The mass spectrometer selects an intact charged precursor and fragments many copies. Prefix b-ions and suffix y-ions offer partial sequence evidence. The schematic only explains the process. Real observations include ion charges and many other products, so raw m/z needs the declared mass convention.
 
-## Slide 7: Scored DP can omit unsupported peaks
+**Understand:** Peptide versus residue; neutral mass versus m/z; precursor; product ion; b/y orientation.
 
-60 seconds. Read the Q updates on the slide. Signed finite scores are now supported. Scores encode a teaching preference for supported edges, with an intensity term. They are not probabilities. Default GUI remains one-path. An opt-in five-path experiment preserves best-path recovery and enlarges the bounded candidate union.
+**Evidence:** Project report §1–3; masses.py; real_data.py
 
-## Slide 8: Independent enumeration checks DP correctness
+## Slide 3: The reconstruction problem
 
-50 seconds. Explain that brute force enumerates paths while DP shares subproblems. Correctness tests establish agreement for tested graphs, not biological uniqueness. Time: M O(k squared), Q O(kE), plus graph and bounded label indexing. Enumeration remains output sensitive with explicit budgets.
+**Member 1 · 60 seconds**
 
-## Slide 9: Scored DP tolerates added synthetic noise
+We know masses, not the sequence. The output is a set of explanations, and a valid graph path need not identify one unique biological peptide. Missing cleavage evidence can create multi-residue edges. Isoleucine and leucine cannot be distinguished by this mass evidence alone. De novo identification supports protein characterization and novel-sequence studies; this teaching project has no clinical validation.
 
-55 seconds. Read the axes and denominator. The corrected simulator uses one observation per cleavage and randomized missing positions. At delta .01, noise-free candidate-set recovery was 100/100. Wider tolerance increases ambiguity and truncation. Source: results/parameter_sweeps.csv.
+**Understand:** Inputs/outputs; candidate-set recovery versus unique identification; noise/missing evidence; I/L ambiguity.
 
-## Slide 10: ML estimates reliability after DP finishes
+**Evidence:** Project report §1–2 and §8; PROJECT_GUIDE.md §1
 
-60 seconds. Define label one: the truth is in the candidate set after I/L normalization. Empty outputs are reported separately and excluded from classifier fitting. Never use truth length, actual noise count, missing count or seeds as features. Logistic coefficients and scaling are saved as portable JSON.
+## Slide 4: The complete sequencing pipeline
 
-## Slide 11: Logistic regression improves synthetic reliability
+**Member 2 · 45 seconds**
 
-60 seconds. Lower Brier is better. Explain reliability as observed recovery versus predicted probability. The group-bootstrap 95% Brier interval is .083-.102. Model selection used validation groups only. Confidence can filter outputs but does not improve DP recovery itself. Source: ml/evaluation.json.
+Prepared JSON or the simulator enters shared validation and graph construction. Clean mode computes M; noisy mode computes Q. Backtracking gives paths, and label expansion produces strings. The desktop renders the actual returned objects. Real data is prepared with metadata and intensity rules before solving. Reference annotations only determine eligibility and later evaluation labels.
 
-## Slide 12: The experimental pilot reveals a domain gap
+**Understand:** Shared backend; metadata-only preprocessing; no ground-truth leakage.
 
-65 seconds. The pinned 283 KB MGF is a convenience sample, below the initial 500-2000 target. Excluded 25 modified/unsupported annotations. Filter peaks using metadata, fixed mass bounds and intensity only. 102 nonempty real outputs had logistic Brier .849, worse than baselines. A separate pilot logistic fit now uses 102 nonempty rows with eight positive groups. Four-fold grouped CV Brier .0824 is worse than fold-prevalence .0723. No validated real calibration. Saved Top-K diagnostic: synthetic union recovery 2061 to 2213/2625 and reused-pilot recovery 8 to 16/103. This pilot is not independent validation. Sources: results/real_model_evaluation.json and results/topk_experiment.json. Sources: real_metadata.json and ml/evaluation.json.
+**Evidence:** graph.build_graph; dp_core.solve_clean; dp_scored.solve_scored; real_data.convert_spectrum
 
-## Slide 13: Live demo exposes the reconstruction process
+## Slide 5: NC-spectrum graph construction
 
-90-second demo. Run python main.py --gui. Show PEPTIDE/PEPTLDE and candidate count two, then noise and missing examples. Show the optional real-pilot score with its in-sample and failed-baseline warnings. It is an experimental score, not validated confidence. If the desktop fails, use the verified screenshot and CLI commands in DEMO_GUIDE.md.
+**Member 2 · 65 seconds**
 
-## Slide 14: The result is a transparent teaching system
+For physical inputs f minus proton mass is a b interpretation. W plus proton mass minus f is a y interpretation. The backend sorts low and high interpretations together and retains original peak IDs, including ties. A directed edge must increase in mass, avoid reusing a peak identity and match an exact summed residue mass within half the full tolerance width. Exact multi-residue labels are allowed below the supported 400 Da ceiling.
 
-45 seconds. Summarize what the project demonstrates and where evidence ends. The simulator is not an instrument model. Review PROJECT_GUIDE.md and DISCUSSION_QA.md before discussion. Sources: Chen et al. 2001; Yilmaz et al. ICML 2022; pinned Casanovo sample; final test and experiment records.
+**Understand:** Pair identity versus node order; H/water; full tolerance width; exact mass sums; directed acyclic graph.
+
+**Evidence:** graph.py: SpectrumGraph and build_graph; masses.py: constants and labels_for_mass; Chen et al. (2001)
+
+## Slide 6: A spectrum becomes a labeled graph
+
+**Member 2 · 50 seconds**
+
+Here we deliberately use the existing tiny approximate-model example, not a physical spectrum. Each observation generates low/high coordinates. Read the labeled path: the first gap matches A, the middle matches C, and the last matches D. The x1/y1 pair belongs to the first observed peak, and x2/y2 to the second. We choose x1 and y2, using each observation once.
+
+**Understand:** Compute coordinates/gaps; identify complementary pairs; keep legacy and physical conventions separate.
+
+**Evidence:** example.py; actual solve_clean output embedded at build time; AMINO_MASSES
+
+## Slide 7: Why dynamic programming?
+
+**Member 3 · 45 seconds**
+
+Brute force repeats work across paths. Dynamic programming keeps the boundary information needed to continue compatible left and right arms. M answers whether a state is reachable, while Q retains the best score for that state. Because extensions depend on the state, we can reuse the result. This speeds state computation but does not make unrestricted output enumeration cheap.
+
+**Understand:** Overlapping subproblems; feasible versus optimal state; state computation versus output complexity.
+
+**Evidence:** dp_core.compute_M; dp_scored.compute_Q; brute_force.py
+
+## Slide 8: Clean DP: compatible arms and four extensions
+
+**Member 3 · 65 seconds**
+
+M records compatible left and right arms. It covers every peak index up to the larger index exactly once. The empty arms make M zero-zero true. The j equals one extensions are seeded explicitly. The four rules extend either arm while preserving compatibility. The Boolean table is built bottom-up in increasing maximum index. Complete backtracking additionally checks that every observed peak is used once.
+
+**Understand:** State invariant; all four rules; j=1 seeds; bottom-up order; exactly-one coverage.
+
+**Evidence:** dp_core.compute_M and validate_path(exactly_one=True); project report §4; Chen et al. (2001)
+
+## Slide 9: Scored DP: omit noise and maximize support
+
+**Member 3 · 60 seconds**
+
+The noisy solver can skip unsupported peak pairs. Q uses negative infinity for unreachable states so even signed finite scorers work. For each larger index, extend either arm using accepted edges and reachable states. Default scoring rewards an edge plus a small intensity bonus. A final cross edge joins the arms. The best graph score chooses one path, not a uniquely correct biological sequence.
+
+**Understand:** Q recurrence and index domains; −infinity versus zero; finite scores; final join; one best graph path.
+
+**Evidence:** dp_scored.compute_Q, default_score and backtrack_Q; project report §4
+
+## Slide 10: Build the actual M table, one update at a time
+
+**Member 4 · 60 seconds**
+
+Initialize M zero-zero to one. Press Next update: x0 to x1 adds A and sets M one-zero. Press again: the y2 to y0 edge adds D to the right arm and sets M one-two. The C cross edge joins x1 to y2. We reconstruct ACD. The table contains successful reachability updates, not counts of peptides. Previous and Reset let us revisit the exact same solver trace.
+
+**Understand:** Explain each cell and predecessor; identify which edge belongs to each arm; final cross-edge join.
+
+**Evidence:** Generated from solve_clean({W:307.0732, peaks:[72.0371,175.0463]}, δ=.1); dp_core.compute_M
+
+## Slide 11: Backtracking turns compatible arms into candidates
+
+**Member 4 · 45 seconds**
+
+Read the stored witnesses backwards, but order their edges by mass to obtain a connected path. C is the cross edge that joins the A left arm to the D right arm. Path validation checks endpoints, accepted edges and original observation identities. The larger clean demo returns PEPTIDE and PEPTLDE because the I/L masses coincide. Multiple strings can come from a single graph path.
+
+**Understand:** Predecessor witnesses; cross-edge join; path validation; label expansion; I/L; truncation.
+
+**Evidence:** dp_core.backtrack_M, validate_path, path_to_sequences; actual demo_expected.json
+
+## Slide 12: Correctness, complexity and independent checks
+
+**Member 4 · 55 seconds**
+
+Induct on the largest processed index. A valid recurrence extends compatible arms, while removing the final extension provides the converse. Maximization gives the analogous score argument. M uses quadratic table work; Q work depends on accepted edges. These are table bounds, with graph and exact-label indexing separate. Catalogue size C_h has indexing O(C_h log C_h), and cached labels plus logs require storage. Enumeration can be exponential and is bounded by path, candidate and predecessor-work limits. Independent brute force agrees on the tested small cases. Tests establish functional agreement, not universal biological identification.
+
+**Understand:** Inductive invariant; graph/table/output cost separation; exact-label catalogue; test scope and limitations.
+
+**Evidence:** Project report §5; tests/test_regressions.py; tests/test_gui_bridge.py; last_checks.txt
+
+## Slide 13: Noise is tolerated; missing evidence remains difficult
+
+**Member 5 · 45 seconds**
+
+At two noise peaks, clean DP recovers zero of 100 references while scored DP recovers 93. Increasing added noise from zero to six changes scored recovery from 94 to 91 percent. Missing three cleavages is much harder: only 15 percent recovery. The tolerance sweep also shows that wider matching increases ambiguity and caps can hide references. These are mathematical synthetic experiments using the same seed and peptide population. No simulated result establishes real-instrument performance.
+
+**Understand:** Denominators; candidate-set recovery; cap effects; clean/scored coverage; synthetic scope.
+
+**Evidence:** Saved results/parameter_sweeps.csv and individual_trials.csv; experiments.py; seed 252
+
+## Slide 14: Live GUI demonstration
+
+**Member 5 · 65 seconds**
+
+Spend about ten seconds orienting the audience: inputs and methods are on the left, the actual graph and results on the right. Then perform the fifty-second live sequence. PEPTIDE gives two I/L alternatives. Show the table, reset replay and advance a cell. Play and Pause demonstrate controlled replay. The missing-fragment example returns ACD, CAD and SSD, illustrating multi-residue ambiguity. Avoid reading the full candidate log. If desktop access fails, use the screenshot and state that it is a previously verified run.
+
+**Understand:** Know all live controls; exact expected outputs; actual graph/table consistency; screenshot fallback.
+
+**Evidence:** deliverables/gui_verified.png; results/gui_verification.json; results/demo_expected.json
+
+## Slide 15: Conclusions and scientific boundaries
+
+**Member 5 · 25 seconds**
+
+Our contribution is an inspectable teaching system: mass-consistent graphs, DP and validated backtracking. I/L ambiguity, missing evidence and unmodeled ion chemistry remain difficult. The default real pilot recovers eight of 103 references, so this convenience sample does not establish general real-world performance. The final slide presents the optional bonus.
+
+**Understand:** Graph feasibility versus biological truth; real-pilot size/domain; output limitations.
+
+**Evidence:** Project report §8; ml/evaluation.json real_pilot; results/real_failure_audit.md
+
+## Slide 16: Optional bonus: AI confidence estimation
+
+**Member 5 · 25 seconds**
+
+DP still generates the sequences. Logistic regression estimates whether the bounded candidate set contains the reference, using inference-time features. Synthetic evaluation separates peptide groups. The separate experimental pilot did not beat prevalence in grouped CV and marks training scans in-sample. This supports a limited reliability demonstration, not a validated real-data confidence claim.
+
+**Understand:** Candidate-set label; inference-time features; synthetic/real separation; limited exploratory pilot.
+
+**Evidence:** ml/features.py; ml/inference.py; saved ml/evaluation.json; results/real_model_evaluation.json
+
+## Presenter handoffs
+
+- Member 1 to Member 2: “We have defined the missing and ambiguous evidence. Now we turn those masses into a graph.”
+- Member 2 to Member 3: “The graph gives possible residue links. We now need a systematic way to combine compatible links.”
+- Member 3 to Member 4: “These recurrences define the computation. Let us follow their actual table updates on ACD.”
+- Member 4 to Member 5: “We have checked graph correctness. We will now examine recovery under noisy and incomplete evidence.”
+
+## Live GUI demonstration: 50 seconds inside slide 14
+
+Prepare the app before the talk: `python main.py --gui`. Keep the HTML in another window.
+
+1. Load demo_clean.json, set scored / Default / delta .1, and Run. Expected: PEPTIDE and PEPTLDE, two candidates, no truncation.
+2. Show the returned graph and DP table. Open Step-by-step, Reset, Next, Play and Pause. Intermediate Q values use the solver log precision.
+3. Load demo_missing.json, keep scored / Default / delta .1 and Run. Expected: ACD, CAD and SSD, three candidates, no truncation.
+4. Return to the HTML before slide 15. If the desktop fails, use the actual embedded verified screenshot and describe these expected outputs without pretending to run it live.
+
+Optional Q&A: demo_noisy.json gives PEPTIDE/PEPTLDE in scored mode; demo_ambiguous.json gives 16 strings; demo_real.json gives 48 strings including IAHYNKR. Do not expand the timed demo to include all cases. The real-pilot model is experimental and in-sample for its training scans.
+
+## Scientific references
+
+- Chen T et al. A Dynamic Programming Approach to De Novo Peptide Sequencing via Tandem Mass Spectrometry. 2001. https://arxiv.org/abs/cs/0101016
+- Official SBES 252 project statement (two pages), project report (seven pages), PROJECT_GUIDE.md and SOURCE_MAP.md.
+- Saved experiment CSVs, model evaluation JSONs and GUI verification receipt cited on the relevant slides.
+- Casanovo public sample attribution/license: peptide_dp/data/real_metadata.json and CASANOVO_LICENSE.txt.

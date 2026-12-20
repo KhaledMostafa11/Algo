@@ -178,3 +178,13 @@ python -c "import hashlib,subprocess; print(hashlib.sha256(subprocess.check_outp
 ```
 
 The manifest itself and the source archive are not given impossible self-hashes. handoff/baseline_inventory.json additionally records pre-handoff local and Git hashes for all 90 scientific-baseline files. No algorithm/model/evaluation artifact was changed by this handoff.
+
+## Final HTML presentation delivery
+
+The current primary presentation is the self-contained 16-slide HTML deck. The existing 14-slide PPTX/PDF remain byte-preserved. The five-presenter guide targets 13:40 including the GUI demo and handoffs. Browser verification used actual offline Edge renders, checked every slide, controls, fullscreen and solver-derived DP states, and produced a 16-page print check. No algorithm, model fitting or saved scientific experiment changed.
+
+| Artifact | Bytes | SHA-256 (LF text) |
+|---|---:|---|
+| submission/Peptide_Sequencing_Presentation.html | 189442 | 97a0efdad9fd171a2578dc3ed51949a4eaff85bbc838077f18e639f228678004 |
+| peptide_dp/results/html_presentation_verification.json | 3383 | d00d36a26be1a61c6d1f035b9ff1da6114f76781d8c194c8d2084b555c079021 |
+| PRESENTATION_GUIDE.md | 14817 | 0c80b2d132190dcaaccff9adf9c4fb4b5ead2b60d0943b522231da14b8f43085 |

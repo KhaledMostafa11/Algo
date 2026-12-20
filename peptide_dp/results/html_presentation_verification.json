@@ -1,0 +1,141 @@
+{
+  "html_sha256": "97a0efdad9fd171a2578dc3ed51949a4eaff85bbc838077f18e639f228678004",
+  "browser": "158.0.4370.61",
+  "offline": true,
+  "slide_count": 16,
+  "slides": [
+    {
+      "slide": 1,
+      "title": "De Novo Peptide Sequencingfrom Tandem Mass SpectraUsing Dynamic Programming",
+      "body_height": 304.8882751464844,
+      "issues": []
+    },
+    {
+      "slide": 2,
+      "title": "From a peptide to a tandem mass spectrum",
+      "body_height": 569.6070556640625,
+      "issues": []
+    },
+    {
+      "slide": 3,
+      "title": "The reconstruction problem",
+      "body_height": 569.6070556640625,
+      "issues": []
+    },
+    {
+      "slide": 4,
+      "title": "The complete sequencing pipeline",
+      "body_height": 569.6070556640625,
+      "issues": []
+    },
+    {
+      "slide": 5,
+      "title": "NC-spectrum graph construction",
+      "body_height": 569.6070556640625,
+      "issues": []
+    },
+    {
+      "slide": 6,
+      "title": "A spectrum becomes a labeled graph",
+      "body_height": 569.6070556640625,
+      "issues": []
+    },
+    {
+      "slide": 7,
+      "title": "Why dynamic programming?",
+      "body_height": 569.6070556640625,
+      "issues": []
+    },
+    {
+      "slide": 8,
+      "title": "Clean DP: compatible arms and four extensions",
+      "body_height": 569.6070556640625,
+      "issues": []
+    },
+    {
+      "slide": 9,
+      "title": "Scored DP: omit noise and maximize support",
+      "body_height": 569.6070556640625,
+      "issues": []
+    },
+    {
+      "slide": 10,
+      "title": "Build the actual M table, one update at a time",
+      "body_height": 569.6070556640625,
+      "issues": []
+    },
+    {
+      "slide": 11,
+      "title": "Backtracking turns compatible arms into candidates",
+      "body_height": 569.6070556640625,
+      "issues": []
+    },
+    {
+      "slide": 12,
+      "title": "Correctness, complexity and independent checks",
+      "body_height": 569.6070556640625,
+      "issues": []
+    },
+    {
+      "slide": 13,
+      "title": "Noise is tolerated; missing evidence remains difficult",
+      "body_height": 569.6070556640625,
+      "issues": []
+    },
+    {
+      "slide": 14,
+      "title": "Live GUI demonstration",
+      "body_height": 569.6070556640625,
+      "issues": []
+    },
+    {
+      "slide": 15,
+      "title": "Conclusions and scientific boundaries",
+      "body_height": 569.6070556640625,
+      "issues": []
+    },
+    {
+      "slide": 16,
+      "title": "Optional bonus: AI confidence estimation",
+      "body_height": 569.6070556640625,
+      "issues": []
+    }
+  ],
+  "page_errors": [],
+  "network_requests": [],
+  "keyboard_and_buttons": "PASS",
+  "presenter_notes": "PASS",
+  "print_keyboard_and_button": "PASS",
+  "dp_replay_and_final_table": "PASS",
+  "fullscreen": "PASS",
+  "viewports": [
+    {
+      "width": 1280,
+      "height": 720,
+      "stage_fits": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "stage_fits": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "stage_fits": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "stage_fits": true
+    }
+  ],
+  "print_pdf": "build/html-presentation-print.pdf",
+  "embedded_images": "PASS",
+  "transitions": "0.24s, 0.24s, 0.24s",
+  "reduced_motion": "PASS",
+  "passed": true,
+  "print_page_count": 16,
+  "print_aspect_ratio": 1.77746,
+  "print_final_dp_state": "PASS"
+}

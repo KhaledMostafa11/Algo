@@ -7,5 +7,6 @@ build/
 submission/*
 !submission/source_code.zip
 !submission/package_verification.json
+!submission/Peptide_Sequencing_Presentation.html
 peptide_dp/data/raw/
 peptide_dp/ml/dataset.jsonl*

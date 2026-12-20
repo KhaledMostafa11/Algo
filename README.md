@@ -1,12 +1,33 @@
 # De Novo Peptide Sequencing with Dynamic Programming
 
+## Final HTML presentation
+
+Open [Peptide_Sequencing_Presentation.html](submission/Peptide_Sequencing_Presentation.html)
+directly in a browser. It is a self-contained **16-slide**, 16:9 offline deck with
+actual DP replay, saved-result charts, embedded GUI screenshot and presenter notes.
+The target duration is **13 minutes 40 seconds**, including the short live GUI demo
+and handoffs. [PRESENTATION_GUIDE.md](PRESENTATION_GUIDE.md) assigns five presenters
+and gives scripts, expected outputs and transitions. Exactly one final slide covers AI.
+
+```powershell
+Start-Process -FilePath '.\submission\Peptide_Sequencing_Presentation.html'
+```
+
+Arrow keys / Space navigate; N opens notes; F toggles fullscreen; P prints.
+Slide 10 has separate Previous / Next update / Reset controls. Print lays out one
+complete slide per page. Everything works without CDNs, web fonts or network calls.
+The existing 14-slide PPTX/PDF remain available unchanged in `peptide_dp/deliverables/`.
+The source ZIP includes the HTML and this presenter guide. Rebuild the HTML with
+`python -B tools/build_html_presentation.py`; this calls the tiny worked example
+and reads saved results without training or rerunning parameter experiments.
+
 ## Current integration (2026-12-20)
 
 The current source is `final-gui-integration`, based on merged team commit
 `1894e4e` from updated `main`. The older `review-and-bonus` branch was not merged
 again. `backup/final-gui-integration-start-1894e4e` preserves the starting point.
-Local integration commits are authorized; pushing and merging into main await
-the user's final review. Historical handoff receipts describe their own snapshots.
+The user authorized publication of `final-gui-integration`. Main and PR creation or
+merging remain outside this task. Historical handoff receipts describe their own snapshots.
 
 The teammate's separate experimental real-pilot model and bounded Top-K prototype
 remain intact. The redesigned GUI calls the existing clean/scored solvers and both

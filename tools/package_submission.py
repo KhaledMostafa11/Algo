@@ -7,6 +7,7 @@ EXCLUDED={'.git','.venv','__pycache__','build','submission','.codex','.agents','
 
 def included(path):
     rel=path.relative_to(ROOT)
+    if rel.as_posix()=='submission/Peptide_Sequencing_Presentation.html':return True
     return not any(part in EXCLUDED for part in rel.parts) and not path.name.startswith('dataset.jsonl') and path.name!='training_log.txt' and path.suffix not in ('.pyc','.pyo','.tmp')
 
 def package():
