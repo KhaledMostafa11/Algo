@@ -40,7 +40,7 @@ def package():
     (OUT/'package_verification.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
     for name in ('peptide_sequencing_report.pdf','presentation.pdf','presentation.pptx'):
         shutil.copyfile(ROOT/'peptide_dp'/'deliverables'/name,OUT/name)
-    for name in ('README.md','FINAL_AUDIT.md','PROJECT_GUIDE.md','DISCUSSION_QA.md','DEMO_GUIDE.md','PRESENTATION_GUIDE.md','GUI_GUIDE.md','INTEGRATION_REPORT.md','AI_HANDOFF.md','DATA_MANIFEST.md','SOURCE_MAP.md'):
+    for name in ('README.md','FINAL_AUDIT.md','PROJECT_GUIDE.md','DISCUSSION_QA.md','DEMO_GUIDE.md','PRESENTATION_GUIDE.md','GUI_GUIDE.md','DATA_MANIFEST.md','SOURCE_MAP.md'):
         if (ROOT/name).exists():shutil.copyfile(ROOT/name,OUT/name)
     print({k:v for k,v in result.items() if k!='commands'});return result
 

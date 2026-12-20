@@ -64,7 +64,7 @@ add('The experimental pilot reveals a domain gap',[
     '65 seconds. The pinned 283 KB MGF is a convenience sample, below the initial 500-2000 target. Excluded 25 modified/unsupported annotations. Filter peaks using metadata, fixed mass bounds and intensity only. 102 nonempty real outputs had logistic Brier .849, worse than baselines. A separate pilot logistic fit now uses 102 nonempty rows with eight positive groups. Four-fold grouped CV Brier .0824 is worse than fold-prevalence .0723. No validated real calibration. Saved Top-K diagnostic: synthetic union recovery 2061 to 2213/2625 and reused-pilot recovery 8 to 16/103. This pilot is not independent validation. Sources: results/real_model_evaluation.json and results/topk_experiment.json. Sources: real_metadata.json and ml/evaluation.json.')
 add('Live demo exposes the reconstruction process',[
     'Load demo_clean.json, choose scored and run.',
-    'Inspect graph, replayed table updates and the AI results tab.',
+    'Inspect the graph, replayed table updates and candidate-set confidence.',
     'Compare noisy, missing and real examples.'],
     '90-second demo. Run python main.py --gui. Show PEPTIDE/PEPTLDE and candidate count two, then noise and missing examples. Show the optional real-pilot score with its in-sample and failed-baseline warnings. It is an experimental score, not validated confidence. If the desktop fails, use the verified screenshot and CLI commands in DEMO_GUIDE.md.','', 'deliverables/gui_verified.png')
 add('The result is a transparent teaching system',[

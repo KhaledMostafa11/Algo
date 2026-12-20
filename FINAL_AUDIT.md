@@ -1,28 +1,11 @@
 # Final audit and official compliance
 
-## Current integration (2026-12-20)
-
-The current source is `final-gui-integration`, based on merged team commit
-`1894e4e` from updated `main`. The older `review-and-bonus` branch was not merged
-again. `backup/final-gui-integration-start-1894e4e` preserves the starting point.
-Local integration commits are authorized; pushing and merging into main await
-the user's final review. Historical handoff receipts describe their own snapshots.
-
-The teammate's separate experimental real-pilot model and bounded Top-K prototype
-remain intact. The redesigned GUI calls the existing clean/scored solvers and both
-model predictors. It adds editable intensities, simulator orientation/error/seed,
-an AI results tab, real log-based table replay, recorded predecessor witnesses,
-Pause/Reset, asynchronous batch checks and explicit ambiguity/domain warnings.
-See `INTEGRATION_REPORT.md` for exact verification and preserved scientific results.
 
 
-## Scope and Git boundary
 
-Official source: `SBES 252 - Project 2.pdf`, two pages, copied byte-for-byte from the supplied PDF. DP remains the primary algorithm. Existing team modules, APIs, legacy examples and tests are the foundation. The team previously merged main at 1894e4e. This integration stays on final-gui-integration and performs no push or merge into main. See `git log --oneline` for local implementation/deliverable commits.
+## Scope and project contents
 
-The statement calls GUI visualization mandatory. ML, real data, Top-K, modified-residue detection and the optimized clean algorithm are not mandatory statement requirements. The user separately requested the implemented lightweight confidence bonus and a real-data attempt.
-
-The statement writes Saturday, 22/12/2026, 11:59 pm. December 22, 2026 is Tuesday. Preserve this source discrepancy and have the team confirm the intended deadline with the course. Do not silently change either component.
+Official source: `SBES 252 - Project 2.pdf`, two pages, copied byte-for-byte from the supplied PDF. Dynamic programming remains the primary algorithm. The project includes the GUI, prepared spectra, optional candidate-set confidence model, reports and test evidence.
 
 ## Official requirement matrix
 

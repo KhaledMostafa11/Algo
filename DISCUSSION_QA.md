@@ -1,19 +1,6 @@
 # Discussion questions and answers
 
-## Current integration (2026-12-20)
 
-The current source is `final-gui-integration`, based on merged team commit
-`1894e4e` from updated `main`. The older `review-and-bonus` branch was not merged
-again. `backup/final-gui-integration-start-1894e4e` preserves the starting point.
-Local integration commits are authorized; pushing and merging into main await
-the user's final review. Historical handoff receipts describe their own snapshots.
-
-The teammate's separate experimental real-pilot model and bounded Top-K prototype
-remain intact. The redesigned GUI calls the existing clean/scored solvers and both
-model predictors. It adds editable intensities, simulator orientation/error/seed,
-an AI results tab, real log-based table replay, recorded predecessor witnesses,
-Pause/Reset, asynchronous batch checks and explicit ambiguity/domain warnings.
-See `INTEGRATION_REPORT.md` for exact verification and preserved scientific results.
 
 
 These answers describe the final implementation and measured evidence.
@@ -146,11 +133,11 @@ can produce several strings, and clean enumeration is not a ranker.
 Intermediate displays replay those rounded log values; the last step uses exact
 returned Q. The GUI never executes a second DP algorithm to invent table states.
 
-**What changed after the original handoff?** The teammate added a separate real
-pilot fit and an opt-in bounded five-path Q experiment. The pilot fit did not
+**What is experimental in the project?** The real-pilot model and opt-in bounded
+five-path Q experiment are exploratory. The pilot fit did not
 beat prevalence in grouped CV. Top-K improved saved candidate-set inclusion but
 requires new validation/calibration before using confidence on its union.
 
-**Did GUI integration retrain or improve sequencing accuracy?** No. The saved
-scientific artifacts and algorithms remain unchanged. Verification establishes
-interface/backend parity and control behavior, not a new biological result.
+**Does the confidence model improve sequencing?** No. Dynamic programming
+produces candidates; the confidence model estimates reference inclusion in that
+set. Verification checks the interface and backend behavior, not a new biological result.

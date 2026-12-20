@@ -131,7 +131,7 @@
     "title": "Live demo exposes the reconstruction process",
     "body": [
       "Load demo_clean.json, choose scored and run.",
-      "Inspect graph, replayed table updates and the AI results tab.",
+      "Inspect the graph, replayed table updates and candidate-set confidence.",
       "Compare noisy, missing and real examples."
     ],
     "notes": "90-second demo. Run python main.py --gui. Show PEPTIDE/PEPTLDE and candidate count two, then noise and missing examples. Show the optional real-pilot score with its in-sample and failed-baseline warnings. It is an experimental score, not validated confidence. If the desktop fails, use the verified screenshot and CLI commands in DEMO_GUIDE.md.",

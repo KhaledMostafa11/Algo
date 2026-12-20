@@ -57,9 +57,9 @@ Step-by-step also lists actual reconstructed paths and recorded predecessor
 witnesses. Play advances once per 450 ms. Pause cancels the timer; Reset and
 manual navigation also cancel it. Playback stops at the final step.
 
-## AI results
+## Confidence
 
-The persistent summary announces availability; the AI results tab contains model
+The persistent summary announces availability; the Confidence tab contains model
 name/version, domain, scope, saved evaluation and warnings. It predicts recovery
 anywhere in the bounded default candidate set. It cannot rank individual peptides.
 

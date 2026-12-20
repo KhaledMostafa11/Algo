@@ -170,7 +170,7 @@ add(5,'Conclusions and scientific boundaries','DP provides an inspectable recons
     'Our contribution is an inspectable teaching system: mass-consistent graphs, DP and validated backtracking. I/L ambiguity, missing evidence and unmodeled ion chemistry remain difficult. The default real pilot recovers eight of 103 references, so this convenience sample does not establish general real-world performance. The final slide presents the optional bonus.',
     'Graph feasibility versus biological truth; real-pilot size/domain; output limitations.',
     'Project report §8; ml/evaluation.json real_pilot; results/real_failure_audit.md')
-add(5,'Optional bonus: AI confidence estimation','DP generates the candidate set. Logistic regression estimates its reliability.',
+add(5,'Optional bonus: Candidate-set confidence','DP generates the candidate set. Logistic regression estimates its reliability.',
     '<div class="bonus-pipeline reveal"><div><h3>Spectrum</h3><p>Observed mass evidence</p></div><i>→</i><div><h3>Dynamic programming</h3><p>Candidate sequences + graph</p></div><i>→</i><div><h3>Logistic regression</h3><p>Candidate-set confidence</p></div></div><div class="two-col bonus-notes"><div><h3>Synthetic investigation</h3><p>Uses features available at inference time.<br>Evaluation separates peptide groups.</p></div><div><h3>Experimental pilot</h3><p>Separate, limited model.<br>Grouped CV did not beat prevalence.<br>Training scans are marked in-sample.</p></div></div><p class="callout">Confidence estimates concern reference inclusion in the set. They do not select a unique peptide or establish real-world sequencing accuracy.</p>',25,
     'DP still generates the sequences. Logistic regression estimates whether the bounded candidate set contains the reference, using inference-time features. Synthetic evaluation separates peptide groups. The separate experimental pilot did not beat prevalence in grouped CV and marks training scans in-sample. This supports a limited reliability demonstration, not a validated real-data confidence claim.',
     'Candidate-set label; inference-time features; synthetic/real separation; limited exploratory pilot.',
@@ -205,7 +205,7 @@ guide=['# Presenter guide: final HTML presentation','',
        'Primary deck: submission/Peptide_Sequencing_Presentation.html. 16 slides, 16:9, fully offline.',
        'Target: 13 min 20 sec of content + about 20 sec of handoffs = 13 min 40 sec. The live demo is included, not additional. Actual rehearsal timing remains unverified.','',
        '| Presenter | Slides | Content time | Focus |','|---|---|---|---|']
-focus=['Biomedical background and problem definition','Pipeline and graph construction','DP rationale and formulations','Table execution, backtracking and verification','Experiments, live demo, limitations and one AI bonus slide']
+focus=['Biomedical background and problem definition','Pipeline and graph construction','DP rationale and formulations','Table execution, backtracking and verification','Experiments, live demo, limitations and an optional confidence model']
 for member in range(1,6):
     indices=[i+1 for i,s in enumerate(SLIDES) if s['member']==member]
     seconds=sum(s['seconds'] for s in SLIDES if s['member']==member)

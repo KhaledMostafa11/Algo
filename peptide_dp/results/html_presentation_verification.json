@@ -1,5 +1,5 @@
 {
-  "html_sha256": "97a0efdad9fd171a2578dc3ed51949a4eaff85bbc838077f18e639f228678004",
+  "html_sha256": "88a0196534c3f923934787b0f69d4bd54ea576814b92e2e51fe007718cf33da3",
   "browser": "158.0.4370.61",
   "offline": true,
   "slide_count": 16,
@@ -96,7 +96,7 @@
     },
     {
       "slide": 16,
-      "title": "Optional bonus: AI confidence estimation",
+      "title": "Optional bonus: Candidate-set confidence",
       "body_height": 569.6070556640625,
       "issues": []
     }

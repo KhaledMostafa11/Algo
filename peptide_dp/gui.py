@@ -106,7 +106,7 @@ def run_gui():
     orientation_var = tk.StringVar(value="alternating")
     error_var = tk.StringVar(value="0")
     seed_var = tk.StringVar(value="252")
-    ai_status = tk.StringVar(value="AI: run scored DP to inspect model availability.")
+    ai_status = tk.StringVar(value="Model: run scored DP to see the confidence estimate.")
     peaks_var = tk.StringVar(value="72.0371,175.0463")
     delta_var = tk.StringVar(value="0.1")
     algo = tk.StringVar(value="clean")
@@ -340,7 +340,7 @@ def run_gui():
     panes.rowconfigure(0, weight=1)
     panes.columnconfigure(0, weight=1)
     tab_frames = {}
-    for key, text in (("candidates", "Candidates"), ("table", "DP table"), ("log", "Step-by-step"), ("ai", "AI results")):
+    for key, text in (("candidates", "Candidates"), ("table", "DP table"), ("log", "Step-by-step"), ("ai", "Confidence")):
         ttk.Radiobutton(tab_bar, text=text, value=key, variable=tab_var, style="Seg.TRadiobutton",
                         cursor="hand2", command=lambda: tab_frames[tab_var.get()].tkraise()).pack(
             side="left", padx=(0, S(4)))
@@ -540,14 +540,14 @@ def run_gui():
                         else:
                             notice = "ML: " + confidence["message"] + "\n\n"
                     tiles["model"].set(estimate, label=tile_label)
-                    ai_status.set((("AI: experimental, in-sample training scan; CV worse than prevalence. See AI results."
+                    ai_status.set((("Experimental score: this scan was used for training; grouped CV was worse than prevalence. See Confidence."
                                     if confidence.get("in_sample") else
-                                    "AI: experimental pilot score; CV worse than prevalence. See AI results.")
+                                    "Experimental pilot score: grouped CV was worse than prevalence. See Confidence.")
                                    if selected_model == "Real pilot (experimental)" else
-                                   "AI: synthetic candidate-set estimate; open AI results for scope.")
-                                  if confidence["available"] else "AI unavailable: " + confidence["message"])
+                                   "Synthetic candidate-set estimate; see Confidence for its scope.")
+                                  if confidence["available"] else "Model unavailable: " + confidence["message"])
                     ai_output.delete("1.0", "end")
-                    ai_output.insert("end", "AI RESULTS — " + selected_model + "\n\n" + notice + confidence.get('evaluation_text', '') + "\n" +
+                    ai_output.insert("end", "CONFIDENCE — " + selected_model + "\n\n" + notice + confidence.get('evaluation_text', '') + "\n" +
                         "DP supplies the candidates. This model does not rank individual sequences.\n"
                         "Training annotations are not inference features. No generalization to real spectra is established.")
                     output.insert("end", "\nModel estimate\n", "section")
@@ -602,7 +602,7 @@ def run_gui():
             log.insert("end", "Path: " + " -> ".join(graph.names[n] for n in result["path"])
                        if result["path"] else "No path")
         log.insert("end", "\n\nRecorded predecessor witnesses:\n" + "\n".join(predecessor_lines(result, selected)))
-        ai_status.set("AI unavailable: clean DP; choose scored to inspect candidate-set estimates.")
+        ai_status.set("Model unavailable: choose scored DP to inspect candidate-set estimates.")
         ai_output.delete("1.0", "end")
         ai_output.insert("end", ai_status.get())
         # summary card

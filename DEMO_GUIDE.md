@@ -1,19 +1,6 @@
 # Live demo guide
 
-## Current integration (2026-12-20)
 
-The current source is `final-gui-integration`, based on merged team commit
-`1894e4e` from updated `main`. The older `review-and-bonus` branch was not merged
-again. `backup/final-gui-integration-start-1894e4e` preserves the starting point.
-Local integration commits are authorized; pushing and merging into main await
-the user's final review. Historical handoff receipts describe their own snapshots.
-
-The teammate's separate experimental real-pilot model and bounded Top-K prototype
-remain intact. The redesigned GUI calls the existing clean/scored solvers and both
-model predictors. It adds editable intensities, simulator orientation/error/seed,
-an AI results tab, real log-based table replay, recorded predecessor witnesses,
-Pause/Reset, asynchronous batch checks and explicit ambiguity/domain warnings.
-See `INTEGRATION_REPORT.md` for exact verification and preserved scientific results.
 
 
 ## Startup
@@ -75,14 +62,14 @@ Likely questions: Why one node per peak? Why omit noise? Why I/L? What is the sc
 
 1. Launch the app. Point to the automatically solved clean example and two I/L
    alternatives. Choose scored / Default / delta .1 and Run.
-2. Show Candidates and the returned graph path. Open AI results for synthetic
+2. Show Candidates and the returned graph path. Open Confidence for synthetic
    candidate-set confidence and its saved evaluation scope.
 3. Reset in Step-by-step, advance a few updates, open DP table, then Play/Pause.
    The log supplies real transitions and predecessor witnesses.
 4. Load demo_noisy.json and Run scored. Explain why clean may fail. Load
    demo_missing.json for multi-residue ambiguity and demo_ambiguous.json for I/L.
 5. Load demo_real.json, Run scored with synthetic model: read the domain warning.
-   Select Real pilot (experimental), Run, then show AI results and the persistent
+   Select Real pilot (experimental), Run, then show Confidence and the persistent
    in-sample/failed-baseline warning. This is not validated real confidence.
 
 Use the four verified PNG screenshots if desktop presentation fails. The 14-slide

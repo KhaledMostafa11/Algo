@@ -9,7 +9,7 @@ Target: 13 min 20 sec of content + about 20 sec of handoffs = 13 min 40 sec. The
 | Member 2 | 4–6 | 2:40 | Pipeline and graph construction |
 | Member 3 | 7–9 | 2:50 | DP rationale and formulations |
 | Member 4 | 10–12 | 2:40 | Table execution, backtracking and verification |
-| Member 5 | 13–16 | 2:40 | Experiments, live demo, limitations and one AI bonus slide |
+| Member 5 | 13–16 | 2:40 | Experiments, live demo, limitations and an optional confidence model |
 
 ## Presentation controls
 
@@ -167,7 +167,7 @@ Our contribution is an inspectable teaching system: mass-consistent graphs, DP a
 
 **Evidence:** Project report §8; ml/evaluation.json real_pilot; results/real_failure_audit.md
 
-## Slide 16: Optional bonus: AI confidence estimation
+## Slide 16: Optional bonus: Candidate-set confidence
 
 **Member 5 · 25 seconds**
 

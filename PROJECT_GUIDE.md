@@ -1,19 +1,6 @@
 # Project guide and discussion study roadmap
 
-## Current integration (2026-12-20)
 
-The current source is `final-gui-integration`, based on merged team commit
-`1894e4e` from updated `main`. The older `review-and-bonus` branch was not merged
-again. `backup/final-gui-integration-start-1894e4e` preserves the starting point.
-Local integration commits are authorized; pushing and merging into main await
-the user's final review. Historical handoff receipts describe their own snapshots.
-
-The teammate's separate experimental real-pilot model and bounded Top-K prototype
-remain intact. The redesigned GUI calls the existing clean/scored solvers and both
-model predictors. It adds editable intensities, simulator orientation/error/seed,
-an AI results tab, real log-based table replay, recorded predecessor witnesses,
-Pause/Reset, asynchronous batch checks and explicit ambiguity/domain warnings.
-See `INTEGRATION_REPORT.md` for exact verification and preserved scientific results.
 
 
 ## 1. Biomedical background
