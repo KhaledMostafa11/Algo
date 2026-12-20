@@ -17,6 +17,20 @@ Open the HTML directly in Edge/Chrome/Firefox. Arrow keys or Space move slides. 
 
 Print uses one complete 16:9 slide per page and the final DP table. Enable background graphics in the browser print dialog if needed. Existing 14-slide PPTX/PDF remain unchanged; this guide describes the new HTML. Legacy timed notes remain in slide_content.json and the native PPTX notes.
 
+## Code discussion split
+
+Each member should be ready to explain the files in their row, trace one example through the code, and answer one question about the limits of that part. Names can be added once the team agrees on them.
+
+| Member | Files | What to explain |
+|---|---|---|
+| 1 | `peptide_dp/masses.py`, `simulator.py`, `real_data.py` | How residue masses and tolerances work; how a spectrum is simulated or converted from the experimental MGF; what preprocessing keeps or removes. |
+| 2 | `peptide_dp/graph.py` | How each observed peak creates complementary prefix/suffix nodes; how edges get residue labels; why repeated observations and I/L ambiguity matter. |
+| 3 | `peptide_dp/dp_core.py`, `dp_scored.py`, `dp_scored_topk.py`, `brute_force.py` | The clean M table, scored Q table, backtracking, the optional Top-K experiment, and how small cases are checked independently. |
+| 4 | `peptide_dp/main.py`, `gui.py`, `gui_bridge.py`, `ui_kit.py`, `gui_smoke.py` | How input reaches the solver; how the graph, candidates and DP trace are shown; how the interface validates edits and handles playback. |
+| 5 | `peptide_dp/ml/`, `experiments.py`, `run_all_checks.py`, `tests/`, `tools/` | What candidate-set confidence means, how model evaluation and parameter sweeps work, what the tests cover, and how the project materials are built. |
+
+**Simple flow for the discussion:** Member 1 explains the spectrum and mass rules; Member 2 turns it into a graph; Member 3 solves the graph; Member 4 shows the result in the program; Member 5 explains the evaluation and optional confidence estimate. The model estimates whether the reference is somewhere in the returned candidate set; it does not create or sequence candidates.
+
 ## Slide 1: De Novo Peptide Sequencing from Tandem Mass Spectra Using Dynamic Programming
 
 **Member 1 · 30 seconds**
