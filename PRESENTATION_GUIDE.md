@@ -21,6 +21,8 @@ Print uses one complete 16:9 slide per page and the final DP table. Enable backg
 
 Each member should be ready to explain the files in their row, trace one example through the code, and answer one question about the limits of that part. Names can be added once the team agrees on them.
 
+Printable copy: [Code discussion assignments PDF](peptide_dp/deliverables/code_discussion_assignments.pdf). Rebuild it with `python tools/build_code_discussion_pdf.py`.
+
 | Member | Files | What to explain |
 |---|---|---|
 | 1 | `peptide_dp/masses.py`, `simulator.py`, `real_data.py` | How residue masses and tolerances work; how a spectrum is simulated or converted from the experimental MGF; what preprocessing keeps or removes. |

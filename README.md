@@ -41,6 +41,7 @@ python -m peptide_dp.gui_smoke
 - [Demo walkthrough](DEMO_GUIDE.md)
 - [Discussion questions](DISCUSSION_QA.md)
 - [Presentation guide](PRESENTATION_GUIDE.md)
+- [Five-member code discussion assignments (PDF)](peptide_dp/deliverables/code_discussion_assignments.pdf)
 - [HTML presentation](submission/Peptide_Sequencing_Presentation.html)
 - [Final audit](FINAL_AUDIT.md)
 - [PDF report](peptide_dp/deliverables/peptide_sequencing_report.pdf)
