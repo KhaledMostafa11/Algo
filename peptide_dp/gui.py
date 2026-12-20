@@ -59,8 +59,15 @@ def run_gui():
     C = COLORS
     kit = Kit(root, C)
     S, F = kit.S, kit.font
-    root.geometry(f"{min(S(1360), root.winfo_screenwidth() - 60)}x{min(S(900), root.winfo_screenheight() - 90)}")
-    root.minsize(S(1040), S(740))
+    screen_w, screen_h = root.winfo_screenwidth(), root.winfo_screenheight()
+    start_w = max(720, min(S(1360), screen_w - 40))
+    start_h = max(560, min(S(900), screen_h - 80))
+    root.geometry(f"{start_w}x{start_h}+0+0")
+    root.minsize(min(S(1040), start_w), min(S(740), start_h))
+    try:
+        root.state("zoomed")
+    except tk.TclError:
+        pass
     root.configure(background=C["background"])
     apply_theme(kit)
 
@@ -576,9 +583,7 @@ def run_gui():
         state["display_table"] = [row[:] for row in table]
         render_table(table)
         output.delete("1.0", "end")
-        output.insert("end", "SEQUENCING RESULT\n", "section")
-        output.insert("end", f"{selected.title()} algorithm\n\n")
-        output.insert("end", "Candidate sequences\n", "section")
+        output.insert("end", "CANDIDATE SEQUENCES\n", "section")
         if result["sequences"]:
             for index, sequence in enumerate(result["sequences"], start=1):
                 output.insert("end", f"{index}. {sequence}\n", "primary" if index == 1 else "candidate")
@@ -587,12 +592,9 @@ def run_gui():
         path_score = result.get("score")
         score_text = f"{path_score:.2f}" if isinstance(path_score, (int, float)) else "n/a"
         truncated = "yes" if result.get("truncated", False) else "no"
-        output.insert("end", f"\nPath score: {score_text}\nRuntime (solve + optional inference): {state['runtime']:.3f} s\n")
-        output.insert("end", "Candidate order is not a biological ranking. I/L and multi-residue edge labels may be ambiguous.\n")
-        output.insert("end", "One graph path is shown; its edge labels may expand to several sequences.\n")
-        output.insert("end", f"Candidates returned: {len(result['sequences'])}; output truncated: {truncated}\n")
-        output.insert("end", "\nThe graph shows one candidate path. Open DP table or Step-by-step to inspect the calculation.\n",
-                      "confidence")
+        output.insert("end", f"\nPath score: {score_text}    ·    Runtime: {state['runtime']:.3f} s\n")
+        output.insert("end", f"Candidates: {len(result['sequences'])}    ·    Output truncated: {truncated}\n")
+        output.insert("end", "Order is not a biological ranking; I/L can be ambiguous.\n", "confidence")
         log.delete("1.0", "end")
         log.insert("end", "\n".join(result["steps"]) + "\n\nBacktracking:\n")
         if selected == "clean":
